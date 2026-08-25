@@ -129,7 +129,7 @@ So "NuGet timed out" often means **CI did not produce the package in time** (or 
 
 ## Check GitHub Actions (recommended)
 
-Open **Actions** (`/workspaces/2/actions`) for the same workspace. Filter **failed** (red chip) and **Refresh**.
+Open **Actions** for the same workspace. Filter **failed** (red chip) and **Refresh**.
 
 ![Actions - failed Build workflows on library-update](screenshots/workspace2-library-update-actions-failed.png)
 
@@ -228,7 +228,7 @@ This workspace recovered via **TapeImage tag upgrade** (Fetch -> checkout **0.2.
 
 After [Phase 3 diagnosis](#step-3-diagnose-a-partial-push), the fix is to align frozen **TapeImage** with the APIs your Level 2 consumers need, then run **Push Updated** again so builds succeed, packages land on the NuGet feed, and Level 3 pushes complete.
 
-All steps below were done in GrayMoon on **MezzoRecovery** (`/workspaces/2`).
+All steps below were done in GrayMoon on **MezzoRecovery**, a real multi-repo project.
 
 ## Starting recovery state
 
@@ -280,7 +280,7 @@ After the job completes:
 
 ## Step 5 - Verify on Actions
 
-Open **Actions** (`/workspaces/2/actions`). Filter **success** and **Refresh**.
+Open **Actions**. Filter **success** and **Refresh**.
 
 All **Build** workflows on `library-update` should be **success** (contrast with the failed run in [phase 3](#step-3-diagnose-a-partial-push)):
 

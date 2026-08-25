@@ -1,6 +1,5 @@
-Route: `/workspaces/{id}/files`
 
-Walkthrough workspace: **MezzoRecovery** (`/workspaces/2`).
+Walkthrough workspace: **MezzoRecovery**, a real multi-repo project.
 
 **Version files** are ordinary repo files you pin in GrayMoon (`.env`, JSON, Dockerfiles, release metadata, etc.) plus an optional **version pattern**. The pattern maps line prefixes in the file to workspace repository names. GrayMoon then:
 
@@ -38,7 +37,7 @@ File-config tokens are merged into the same dependency-level sort as csproj `Pac
 
 ### 1. Open Files
 
-Go to `/workspaces/2/files`. Start with no pinned files.
+Open the workspace **Files** page. Start with no pinned files.
 
 ![Empty Files](screenshots/workspace2-files-empty.png)
 
@@ -183,7 +182,7 @@ After save:
 
 ## Effect on repository levels
 
-Open Repositories (`/workspaces/2`). **MezzoRecovery** moves up (here **Level 4**) because `API_VERSION={MezzoRecovery.Api}` adds a **file** edge onto Api (already a high-level consumer). The self-token `{MezzoRecovery}` does not add a graph edge.
+Open **Repositories**. **MezzoRecovery** moves up (here **Level 4**) because `API_VERSION={MezzoRecovery.Api}` adds a **file** edge onto Api (already a high-level consumer). The self-token `{MezzoRecovery}` does not add a graph edge.
 
 ![MezzoRecovery on Level 4 with file dep badge tooltip](screenshots/workspace2-files-dep-badge-tooltip.png)
 
@@ -208,7 +207,7 @@ Badge text may show **"2 of 1"** when the file also references its own repositor
 
 ### 10. Files → Update
 
-On `/workspaces/2/files`, click **Update**.
+On the **Files** page, click **Update**.
 
 GrayMoon calls `UpdateFileVersions` for each configured file: for every matching line, replace the middle value with the workspace SemVer for that token. Overlay may show progress then **Checking file versions...**.
 
@@ -223,7 +222,7 @@ API_VERSION=0.1.0-main.41
 
 ### 11. Inspect on Changes
 
-Open `/workspaces/2/changes`. Click **Refresh** if the tree is empty. Expand MezzoRecovery → `docker` → `.env`.
+Open **Changes**. Click **Refresh** if the tree is empty. Expand MezzoRecovery → `docker` → `.env`.
 
 ![Changes diff after Update](screenshots/workspace2-files-changes-env-diff.png)
 

@@ -1,8 +1,7 @@
-Route: `/workspaces/{id}/actions`
 
 GitHub Actions workflows for every repository in the workspace, on the repo's current branch. Status is live-polled while runs are active.
 
-MezzoRecovery (`/workspaces/2`) on **`main`**: **15 workflows**, all last-run **success**. The **success 15** chip is the status filter (only statuses that currently exist are shown). On a **feature branch** such as **`tape-density`**, expect **success**, **none**, and **running** chips together after push - see [None filter on a feature branch](#none-filter-on-a-feature-branch).
+**MezzoRecovery** (a real multi-repo project) on **`main`**: **15 workflows**, all last-run **success**. The **success 15** chip is the status filter (only statuses that currently exist are shown). On a **feature branch** such as **`tape-density`**, expect **success**, **none**, and **running** chips together after push - see [None filter on a feature branch](#none-filter-on-a-feature-branch).
 
 ![MezzoRecovery Actions filters](screenshots/workspace2-actions-filters.png)
 
@@ -193,7 +192,7 @@ While a workflow is running for the current branch, the extra row under that wor
 
 ## Failed workflow (workspace 1)
 
-Workspace 1 (`/workspaces/1`, GrayMoon + GrayMoon.Desktop on `functionality-documentation`) is the mixed-status case: **failed 1**, **success 1**, **none 3**. Header **Re-run** is red because a failed row exists.
+The GrayMoon workspace (GrayMoon + GrayMoon.Desktop on `functionality-documentation`) is the mixed-status case: **failed 1**, **success 1**, **none 3**. Header **Re-run** is red because a failed row exists.
 
 ![Workspace 1 Actions filters](screenshots/workspace1-actions-filters.png)
 

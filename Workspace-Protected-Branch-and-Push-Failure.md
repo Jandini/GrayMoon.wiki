@@ -1,8 +1,8 @@
-Route: Changes (`/workspaces/{id}/changes`) then Repositories (`/workspaces/{id}`)
+Open this from **Changes**, then **Repositories**.
 
 This walkthrough shows what happens when you commit on the **default branch** and try to push a **protected** GitHub branch, then how GrayMoon recovers: **Undo Push Commits** (keep changes), a **single-repo** feature branch, push, and create a PR.
 
-Workspace: **MezzoRecovery** (`/workspaces/2`). Only **MezzoRecovery** has the env edit; the other 10 repos stay on `main` the whole time.
+Workspace: **MezzoRecovery**, a real multi-repo project. Only **MezzoRecovery** has the env edit; the other 10 repos stay on `main` the whole time.
 
 | Part | Goal |
 | --- | --- |
@@ -42,7 +42,7 @@ Click **Proceed**. The commit lands locally. Working tree is clean; the notifica
 
 ### Repositories grid before push
 
-Back on Repositories (`/workspaces/2`):
+Back on **Repositories**:
 
 - MezzoRecovery: branch **main**, divergence **0 | 1**, yellow **create**, commits **↑1 ↓0**
 - Header **Push** is yellow

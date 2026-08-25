@@ -1,4 +1,3 @@
-Route: `/agent`
 
 Install, update, uninstall, and inspect the host-side GrayMoon Agent Windows service. The [top-bar badge](Shared-Chrome#agent-status-badge) is the same connection state.
 

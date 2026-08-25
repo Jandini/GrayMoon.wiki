@@ -1,10 +1,9 @@
-Route: `/workspaces/{id}`
 
 This is the main workspace grid. Opening a workspace from [Workspaces](App-Workspaces) lands here and switches the sidebar to workspace items ([Shared chrome](Shared-Chrome#sidebar-navigation)).
 
 ![Workspace Repositories](screenshots/workspace-repositories.png)
 
-The screenshots above are a two-repo workspace (GrayMoon). A larger workspace looks the same, with more **Level** groups. **MezzoRecovery** (`/workspaces/2`) has 11 repositories: Level 1 libraries and shared tooling, Level 2 packages that consume those libraries, and Level 3 services / standalone tools that consume the packages.
+The screenshots above are a two-repo workspace (GrayMoon). A larger workspace looks the same, with more **Level** groups. **MezzoRecovery** - a real multi-repo project used throughout these docs - has 11 repositories: Level 1 libraries and shared tooling, Level 2 packages that consume those libraries, and Level 3 services / standalone tools that consume the packages.
 
 ![MezzoRecovery repositories](screenshots/workspace2-repositories.png)
 
@@ -162,7 +161,7 @@ One **Push** sends every repo that has outgoing commits or no upstream. Overlay:
 
 ### Sync (split)
 
-On MezzoRecovery (`/workspaces/2`, 11 repositories) the primary starts as blue **Sync**. The caret opens **Fetch**, **Sync**, and **Restore**. The button turns **red** when the workspace is out of sync.
+On **MezzoRecovery** (11 repositories) the primary starts as blue **Sync**. The caret opens **Fetch**, **Sync**, and **Restore**. The button turns **red** when the workspace is out of sync.
 
 ![Sync as primary](screenshots/workspace2-sync-button.png)
 

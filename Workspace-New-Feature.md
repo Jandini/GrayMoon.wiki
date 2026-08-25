@@ -1,6 +1,4 @@
-New Feature
-
-Route: Repositories, header **Branch** caret, **New Feature**.
+Open this from **Repositories**: header **Branch** caret, **New Feature**.
 
 One wizard. One job. It is **New Branch + Update Only + synchronized Push Only** without opening those three flows yourself. Use it when you want a feature branch on every workspace repo, `.csproj` versions bumped to that branch, and everything pushed, in order.
 

@@ -1,8 +1,6 @@
-New Branch
-
 Same dialog as [Switch Branch](Workspace-Switch-Branch). Two tabs. Workspace-wide: every repository in the workspace gets the new branch. **New Feature** is a different wizard: branch plus update plus synchronized push. Full write-up: [New Feature](Workspace-New-Feature). Jumping to a branch that already exists is [Switch Branch](Workspace-Switch-Branch).
 
-On MezzoRecovery (`/workspaces/2`, 11 repos) the header **Branch** caret opens:
+On **MezzoRecovery** (a real multi-repo project, 11 repos) the header **Branch** caret opens:
 
 ![Branch menu](screenshots/workspace2-branch-menu.png)
 

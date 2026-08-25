@@ -1,6 +1,4 @@
-c To Default
-
-Route: Repositories, header **Branch** caret, **Sync To Default**.
+Open this from **Repositories**: header **Branch** caret, **Sync To Default**.
 
 Every repository that is not already on its default branch (`main` here) is moved back to that default, the branch you were on is removed, and default is pulled so local matches origin. That is stronger than [Switch Branch](Workspace-Switch-Branch). Switch Branch only checks out another existing name and leaves the old branch in place. Sync To Default is how you **abandon** the current feature branch across the workspace.
 
@@ -20,7 +18,7 @@ The workspace-wide walkthrough below is reason 1 for all 11 repos at once. [Per 
 
 ## Open it
 
-On MezzoRecovery (`/workspaces/2`, 11 repos) the **Branch** caret opens:
+On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret opens:
 
 ![Branch menu with Sync To Default](screenshots/workspace2-sync-to-default-menu.png)
 

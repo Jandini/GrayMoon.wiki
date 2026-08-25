@@ -11,8 +11,6 @@ Workspace folders are created under **Settings -> Root Path**. **Add Workspace**
 
 ## Install the Agent
 
-Route: `/` then `/agent`
-
 The App runs in Docker and never touches the host disk. The Agent is a Windows service on this machine: it clones, fetches, writes hooks, and talks to the App over SignalR. A clean Docker install (or after uninstall) starts with the top-bar badge **offline**.
 
 Home is the first place you see that. The Agent tile button is red **Install Agent**, and the top-bar badge is red **offline**.
@@ -110,8 +108,6 @@ That stops and deletes `GrayMoonAgent` and removes `C:\Program Files\GrayMoon`. 
 
 ## Add connectors
 
-Route: `/connectors`
-
 **Working connectors are required.** GrayMoon cannot fetch the repository catalog, clone from GitHub, check package availability during push, or load GitHub Actions until every connector you need is **Active** with status **OK**. Inactive switches or red **Error** badges block those operations until you fix the token or URL and re-test. See [Connectors](App-Connectors#inactive-connectors-and-error-status) for activation and testing.
 
 GrayMoon talks to GitHub (catalog, clone URLs, Actions) and to NuGet feeds (package availability during synchronized push) through **connectors**. A clean install starts empty.
@@ -177,10 +173,7 @@ Active switches stay on after a successful test. Keep both rows **OK** before mo
 
 A used connector in **Error** is what turns Home **Manage Connectors** red.
 
-
 ## Fetch repositories
-
-Route: `/repositories`
 
 Requires step 2 from [getting started](): at least one **Active** GitHub connector with **OK** status. Fetch is blocked if connectors are missing, inactive, or in **Error**.
 
@@ -207,8 +200,6 @@ You can Fetch again later to pick up new repos, topic changes, and renames. A ye
 A workspace is a named folder under Settings **Root Path**, plus a set of catalog repositories GrayMoon should manage together. The first **Sync** clones every missing folder as a **sibling** under that workspace path.
 
 ## Add workspace Demo
-
-Route: `/workspaces`
 
 A clean install shows **0 workspaces** / **No workspaces found. Add your first workspace to get started.** Agent must be **online** and Root Path must be set.
 
@@ -275,7 +266,7 @@ Workspaces now shows Demo with **11** repos and **0** projects. Projects stay 0 
 
 ## Workspace grid before clone
 
-Click **Demo**. Sidebar switches to workspace pages. Route: `/workspaces/1`.
+Click **Demo**. Sidebar switches to workspace pages.
 
 ![Not cloned, no levels](screenshots/setup-demo-not-cloned.png)
 

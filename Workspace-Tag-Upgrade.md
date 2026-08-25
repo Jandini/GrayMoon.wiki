@@ -1,8 +1,8 @@
-Route: Repositories (`/workspaces/{id}`)
+Open this from **Repositories**.
 
 When a repository is **pinned to a tag** (see [Frozen on the Repositories grid](Workspace-Repository-Branch-Management#frozen-on-the-repositories-grid)), GrayMoon keeps watching origin for **newer tags**. After someone publishes a higher release on GitHub, a workspace **Fetch** pulls those tags down and the grid shows a yellow **upgrade** badge in the PR column. Click it to open the branch dialog on **Tags**, pick the newest tag, and **Check out**.
 
-This walkthrough uses **MezzoRecovery.TapeDrive** on MezzoRecovery (`/workspaces/2`): pinned to tag **0.1.0**, then a **0.2.0** release tag is published on GitHub.
+This walkthrough uses **MezzoRecovery.TapeDrive** on **MezzoRecovery** (a real multi-repo project): pinned to tag **0.1.0**, then a **0.2.0** release tag is published on GitHub.
 
 ## Fetch vs Sync - what you need for tag upgrades
 

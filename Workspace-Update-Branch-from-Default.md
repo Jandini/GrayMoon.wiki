@@ -1,8 +1,8 @@
-Route: Repositories (`/workspaces/{id}`), divergence badge - yellow **behind** count on a feature branch.
+Open this from **Repositories**: divergence badge - yellow **behind** count on a feature branch.
 
 When any feature branch falls behind the workspace default (`main` here), GrayMoon shows a yellow number in the **behind | ahead** pair. One click opens **Update Branch**, which fetches `origin/<default>` and merges it into your **current** branch. The flow is the same for every feature branch name and every workspace that clones the repo - not only the walkthrough below. No push - you stay in control of when the merge result leaves your machine.
 
-Primary walkthrough: **GrayMoon** (`/workspaces/1`). Branch `functionality-documentation` was **1** commit behind `main` and **13** ahead. Complementary clone of the same repos: **workspace** (`/workspaces/9`) - see [Same feature branch in another workspace](#same-feature-branch-in-another-workspace).
+Primary walkthrough: **GrayMoon**. Branch `functionality-documentation` was **1** commit behind `main` and **13** ahead. A second clone of the same repos in another workspace shows the same badge - see [Same feature branch in another workspace](#same-feature-branch-in-another-workspace).
 
 ## Where it is
 
@@ -80,7 +80,7 @@ You now have the latest from `main` on your feature branch. Push when ready (hea
 
 Update Branch is per clone, not per GitHub branch name. A second workspace that points at the same repositories can sit on the **same** feature branch and still show yellow behind until **that** working copy merges `origin/<default>`.
 
-Complementary example: **workspace** (`/workspaces/9`) - also GrayMoon + GrayMoon.Desktop. GrayMoon is on `functionality-documentation` with yellow **`1`** | **`13`** (Desktop stays on `main` at `0 | 0`). Same actionable behind badge as `/workspaces/1`; this clone simply has not run Update Branch yet.
+Complementary example: a second workspace cloning the same repos - also GrayMoon + GrayMoon.Desktop. GrayMoon is on `functionality-documentation` with yellow **`1`** | **`13`** (Desktop stays on `main` at `0 | 0`). Same actionable behind badge; this clone simply has not run Update Branch yet.
 
 ![Yellow 1 behind on functionality-documentation in workspace 9](screenshots/workspace9-update-branch-behind-badge.png)
 

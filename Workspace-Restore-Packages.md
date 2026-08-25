@@ -1,4 +1,4 @@
-Route: Repositories (`/workspaces/{id}`), header **Sync** caret -> **Restore**.
+Open this from **Repositories**: header **Sync** caret -> **Restore**.
 
 GrayMoon runs a forced, cache-bypassing `dotnet restore` across workspace `.csproj` files so local NuGet state matches the package versions GrayMoon just wrote into those projects. That matters because IDEs and plain `dotnet restore` often keep serving **cached** packages until you reload the project manually.
 

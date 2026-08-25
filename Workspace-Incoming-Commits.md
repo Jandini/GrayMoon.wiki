@@ -1,8 +1,8 @@
-Route: Repositories (`/workspaces/{id}`), commits badge - red **`↑N ↓M`** when **incoming** (`↓M`) is greater than zero.
+Open this from **Repositories**: commits badge - red **`↑N ↓M`** when **incoming** (`↓M`) is greater than zero.
 
 When `origin/<your-branch>` has commits your local clone does not, GrayMoon turns the commits badge **red** and replaces the yellow header **Push** with a red **Pull**. That is upstream collaboration on the **same** branch (teammate push, or another machine / workspace clone that pushed). It is not [Update branch from default](Workspace-Update-Branch-from-Default) (yellow divergence **behind** on a feature branch vs `main`).
 
-Walkthrough workspace: **workspace** (`/workspaces/9`). **GrayMoon** is on **`main`** with red **`↑0 ↓1`** (one commit on `origin/main` not pulled yet). **GrayMoon.Desktop** stays green **`↑0 ↓0`**. Header **Push** has become red **Pull**.
+Walkthrough workspace: a second clone of the GrayMoon repos in another workspace. **GrayMoon** is on **`main`** with red **`↑0 ↓1`** (one commit on `origin/main` not pulled yet). **GrayMoon.Desktop** stays green **`↑0 ↓0`**. Header **Push** has become red **Pull**.
 
 ## Starting state - before Pull
 

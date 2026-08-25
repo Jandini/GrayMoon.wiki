@@ -1,10 +1,10 @@
-Route: Repositories, header **Branch** caret, **Switch Branch**.
+Open this from **Repositories**: header **Branch** caret, **Switch Branch**.
 
 One list. One **Check out**. Every repository in the workspace moves to the same branch. That is the point: you do not walk the grid checking out 11 repos by hand.
 
 It shares a dialog with [New Branch](Workspace-New-Branch) (two tabs). It does **not** create a branch, rewrite `.csproj` files, or push. For branch + update + synchronized push, use [New Feature](Workspace-New-Feature).
 
-On MezzoRecovery (`/workspaces/2`, 11 repos) the **Branch** caret opens:
+On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret opens:
 
 ![Branch menu with Switch Branch](screenshots/workspace2-switch-branch-menu.png)
 

@@ -1,8 +1,7 @@
-Route: `/workspaces/{id}/packages`
 
 NuGet **package projects** in the workspace: `.csproj` files that produce a package id (typically `IsPackable` / a `<PackageId>`). This is not the Repositories grid and not every project - only the libraries you publish so other workspace repos can `<PackageReference>` them.
 
-GrayMoon's own workspace has no packable projects, so the page is empty there. **MezzoRecovery** (`/workspaces/2`) has five:
+GrayMoon's own workspace has no packable projects, so the page is empty there. **MezzoRecovery** (a real multi-repo project) has five:
 
 ![MezzoRecovery packages](screenshots/workspace2-packages.png)
 

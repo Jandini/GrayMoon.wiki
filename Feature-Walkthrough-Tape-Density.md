@@ -15,19 +15,16 @@ This is Phase 1 of the `tape-density` multi-repo walkthrough.
 
 In this phase we prepare the “demo baseline context” only:
 
-- where the demo workspace lives (`MezzoRecovery`, workspace id `2`)
+- where the demo workspace lives (`MezzoRecovery`, a real multi-repo project)
 - what GrayMoon shows for repositories (branch/status grid + dependency-level grouping)
 - what GrayMoon shows for dependencies (graph + dependency-aware filtering)
 - the exact dependency subgraphs you want to reference later in the demo: `agent`, `api`, `tapetools`
 
 No feature creation, no commits, and no PR work happens in Phase 1.
 
-## Demo workspace: `MezzoRecovery` (workspace 2)
+## Demo workspace: `MezzoRecovery`
 
-- Workspace name: **MezzoRecovery**
-- Workspace id: **2**
-- Route: `/workspaces/2`
-- URL: `http://localhost:8384/workspaces/2`
+This walkthrough runs on **MezzoRecovery**, a real multi-repo project (11 repositories across 3 dependency levels) used throughout these docs.
 
 GrayMoon models a workspace as a set of repositories plus a dependency graph between them.
 
@@ -113,7 +110,7 @@ Before starting Phase 2:
 - [Step 1: Prepare the workspace](#step-1-prepare-the-workspace) is complete.
 - The [Agent](Getting-Started#install-the-agent) badge is green **online**.
 - [Connectors](App-Connectors) are **Active** with **OK** status (GitHub + NuGet).
-- Workspace **MezzoRecovery** (`/workspaces/2`) is on the default branch (`main`) with a clean grid (no leftover `tape-density` branch from a prior run).
+- Workspace **MezzoRecovery** is on the default branch (`main`) with a clean grid (no leftover `tape-density` branch from a prior run).
 
 If you need to reset, use **Switch Branch** back to `main` on every repo, or run **Sync To Default** from the Branch menu.
 
@@ -132,7 +129,7 @@ Reference: [New Feature](Workspace-New-Feature) (full UI and phase details).
 
 ## Step 1 - Confirm the starting grid
 
-Open `/workspaces/2`. Every repository should show branch **main**, divergence `0 | 0`, and blue **in sync**.
+Open **Repositories**. Every repository should show branch **main**, divergence `0 | 0`, and blue **in sync**.
 
 ![Starting grid on main before New Feature](screenshots/workspace2-tape-density-before.png)
 
@@ -227,7 +224,7 @@ GrayMoon work for branch setup is **done**. You implement the tape-density featu
 
 ## What GrayMoon has already done
 
-After **New Feature** completed in Phase 2, MezzoRecovery looks like this on **Repositories** (`/workspaces/2`):
+After **New Feature** completed in Step 2, MezzoRecovery looks like this on **Repositories**:
 
 - All **11 repositories** are on branch **`tape-density`** (same name everywhere).
 - Dependency versions were updated and committed per level, then **synchronized push** ran so NuGet consumers can resolve branch packages.
@@ -293,7 +290,7 @@ Implementation choices stay in your plan and AI session. GrayMoon shows **whethe
 
 ## Git Changes before you write code
 
-Open **Changes** (`/workspaces/2/changes`). With clean working trees you should see:
+Open **Changes**. With clean working trees you should see:
 
 ![Empty Changes on tape-density before implementation](screenshots/workspace2-tape-density-changes-empty.png)
 
@@ -511,7 +508,7 @@ The card is hidden on **Repositories** because the same header buttons are alrea
 
 ## GitHub Actions before push (baseline)
 
-Open **Actions** (`/workspaces/2/actions`) before pushing to capture the "all green" baseline on **`tape-density`**:
+Open **Actions** before pushing to capture the "all green" baseline on **`tape-density`**:
 
 ![Actions before push - all success](screenshots/workspace2-tape-density-actions-before-push.png)
 
@@ -656,7 +653,7 @@ From here you can:
 - Return to **Repositories** to confirm **`↑0 ↓0`** and open **Create PRs...** (next walkthrough step)
 - Open **Changes** - still **No changes** while CI runs; unpushed work is already on origin
 
-No full page reload is required; enhanced navigation keeps the circuit (and any background job keyed to `/workspaces/2`) alive.
+No full page reload is required; enhanced navigation keeps the circuit (and any background job for this workspace) alive.
 
 ### Why this step matters
 
@@ -739,8 +736,6 @@ For the remaining Level 1 repos, use their per-repo `create` badges.
 At the end, the Repositories grid shows green PR badges with the created PR numbers for every impacted repo.
 
 ![Repositories after all PRs created](screenshots/workspace2-tape-density-repos-after-all-prs-created-final.png)
-
-
 
 ## Next step: merge and Sync to Default (Level 1)
 

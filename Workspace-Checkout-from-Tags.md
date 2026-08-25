@@ -1,4 +1,4 @@
-Route: Repositories (`/workspaces/{id}`).
+Open this from **Repositories**.
 
 After workflows like [library-update](Feature-Walkthrough-Library-Update) or [tag upgrade](Workspace-Tag-Upgrade), some Level 1 repos may stay **frozen on release tags** while the rest of the workspace is on `main`. GrayMoon suppresses divergence, PR, and commit badges on those rows until you check out a branch again.
 
@@ -9,7 +9,7 @@ This page shows two ways to move tag-pinned repos back to the default branch (`m
 
 Both paths only run `git checkout` - they do not delete branches, rewrite `.csproj` files, or push. For abandoning a feature branch entirely, use [Sync To Default](Workspace-Sync-to-Default) instead.
 
-Walkthrough workspace: **MezzoRecovery** (`/workspaces/2`). Starting state after [Phase 5](Feature-Walkthrough-Library-Update#step-6-merge-and-sync-back-to-default): four Level 1 repos on tags (**TapeDrive** / **TapeImage** `0.2.0`, **Website** / **DockerBase** `1.0.0`); all other repos already on `main`.
+Walkthrough workspace: **MezzoRecovery**, a real multi-repo project. Starting state after [Phase 5](Feature-Walkthrough-Library-Update#step-6-merge-and-sync-back-to-default): four Level 1 repos on tags (**TapeDrive** / **TapeImage** `0.2.0`, **Website** / **DockerBase** `1.0.0`); all other repos already on `main`.
 
 ## Starting state
 

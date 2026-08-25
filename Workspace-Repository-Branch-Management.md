@@ -1,4 +1,4 @@
-Route: Repositories (`/workspaces/{id}`), click a row **Branch** cell.
+Open this from **Repositories**: click a row **Branch** cell.
 
 This dialog manages **one repository** at a time. It is separate from workspace-wide branch actions in the header **Branch** menu:
 
@@ -8,7 +8,7 @@ This dialog manages **one repository** at a time. It is separate from workspace-
 | **All repos** | Header **Branch** caret -> **Switch Branch** / **New Branch** | [Switch Branch](Workspace-Switch-Branch), [New Branch](Workspace-New-Branch) |
 | **Feature workflow** | Header **Branch** caret -> **New Feature** | [New Feature](Workspace-New-Feature) |
 
-Walkthrough repos on MezzoRecovery (`/workspaces/2`): **MezzoRecovery.TapeImage** and **MezzoRecovery.TapeDrive** (tag **0.1.0**); **MezzoRecovery.Website** and **MezzoRecovery.DockerBase** (GitHub release tag **1.0.0**).
+Walkthrough repos on **MezzoRecovery** (a real multi-repo project): **MezzoRecovery.TapeImage** and **MezzoRecovery.TapeDrive** (tag **0.1.0**); **MezzoRecovery.Website** and **MezzoRecovery.DockerBase** (GitHub release tag **1.0.0**).
 
 ## Open the dialog
 

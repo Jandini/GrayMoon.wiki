@@ -1,4 +1,3 @@
-Route: `/workspaces/{id}/dependencies`
 
 Optional query: `?level={n}` or `?repo={repositoryId}` (used from level-header / "Show dependencies" links).
 

@@ -1,10 +1,10 @@
-Route: Repositories (`/workspaces/{id}`) - click the **dependencies** badge on a repository row.
+Open this from **Repositories**: click the **dependencies** badge on a repository row.
 
 **Custom dependencies** are user-declared ordering edges between workspace repositories. They are merged with csproj `PackageReference` edges (and version-file token edges, when configured) before Kahn's level sort. Use them when a repo has **no package reference** to another workspace repo, but you still want it to wait on that repo for Update, synchronized Push, and PR merge order.
 
 Typical reason: bubble a repo that holds documentation, solution/config files, or release metadata to a **higher** level so its feature-branch PRs close **last**. Merge / Sync To Default still walks **lowest level first**, then higher levels - packages and libraries land before consumers, and the bubbled repo lands after everything it depends on.
 
-Walkthrough workspace: **MezzoRecovery** (`/workspaces/2`).
+Walkthrough workspace: **MezzoRecovery**, a real multi-repo project used throughout these docs.
 
 ## Levels with and without dependencies
 

@@ -1,4 +1,3 @@
-Route: `/repositories`
 
 This is the **global catalog** of GitHub repositories discovered through connectors. It is not the per-workspace Repositories grid.
 

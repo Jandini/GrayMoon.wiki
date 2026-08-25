@@ -1,4 +1,3 @@
-Route: `/workspaces/{id}/changes`
 
 Combined git status for **every repository in the workspace**: one tree, one commit box, one Monaco diff. Stage, unstage, and commit without opening each repo in a separate IDE window.
 
@@ -12,7 +11,7 @@ The two-repo GrayMoon workspace looks like this (new markdown file selected):
 
 ![Changes: markdown file selected](screenshots/workspace-changes-md-diff.png)
 
-The walkthrough below is MezzoRecovery (`/workspaces/2`, 11 repos) on `new-branch-demo` after [New Branch](Workspace-New-Branch) and [Update Only / Push Only](Workspace-Repositories#update-vs-push-updated). Working trees started clean.
+The walkthrough below is **MezzoRecovery** (a real multi-repo project, 11 repos) on `new-branch-demo` after [New Branch](Workspace-New-Branch) and [Update Only / Push Only](Workspace-Repositories#update-vs-push-updated). Working trees started clean.
 
 ## MezzoRecovery: review comments across 1, then 2, then 5 repos
 

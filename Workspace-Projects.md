@@ -1,4 +1,3 @@
-Route: `/workspaces/{id}/projects`
 
 ![Workspace Projects](screenshots/workspace-projects.png)
 

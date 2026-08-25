@@ -1,4 +1,3 @@
-Route: `/connectors`
 
 ![Connectors with active connectors and OK status](screenshots/connectors.png)
 

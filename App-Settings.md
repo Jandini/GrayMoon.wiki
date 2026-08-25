@@ -1,4 +1,3 @@
-Route: `/settings`
 
 ![Settings](screenshots/settings.png)
 
