@@ -1,60 +1,50 @@
-# GrayMoon wiki
+Welcome to the **GrayMoon** user guide. GrayMoon helps .NET teams work across many repositories as one coordinated workspace: clone related services and packages together, branch across all of them at once, roll out shared package updates safely, and push in dependency order so CI does not fail waiting on a package that is not published yet.
 
-GrayMoon helps .NET teams work across many repositories as one coordinated workspace. Clone related services and packages together, create feature branches in one place, update shared package versions safely, and push in dependency order so CI does not fail waiting on packages that are not published yet.
-
-This wiki is the user guide for the GrayMoon web UI (and GrayMoon Desktop, which wraps the same UI).
+![GrayMoon home page](screenshots/home.png)
 
 ## Start here
 
 | If you want to... | Go to |
 | --- | --- |
-| Understand what GrayMoon does | [What is GrayMoon?](What-is-GrayMoon.md) |
-| Run the App in Docker | [Install the App](Install-the-App.md) |
-| Get from a clean install to a cloned workspace | [Getting started](Getting-Started.md) |
-| Learn the shared UI (sidebar, search, overlays, notifications) | [Layout](Layout.md) and [Shared chrome](Shared-Chrome.md) |
-| Work inside a workspace (branches, update, push, PRs, Actions) | [Workspace](Workspace.md) |
-| Follow a full multi-repo feature example | [Library-update walkthrough](Walkthroughs/Library-Update.md) or [Tape-density walkthrough](Walkthroughs/Tape-Density.md) |
+| Understand what GrayMoon does | [What is GrayMoon?](What-is-GrayMoon) |
+| Run the App in Docker | [Install the App](Install-the-App) |
+| Go from a clean install to a cloned workspace | [Getting Started](Getting-Started) |
+| Learn the shared UI (sidebar, search, overlays, notifications) | [Layout](Layout) and [Shared Chrome](Shared-Chrome) |
+| Work inside a workspace (branches, updates, push, pull requests, Actions) | [Workspace Overview](Workspace-Overview) |
+| Follow a complete real-world example | [Feature Walkthrough: Tape Density](Feature-Walkthrough-Tape-Density) or [Feature Walkthrough: Library Update](Feature-Walkthrough-Library-Update) |
 
-## How GrayMoon is put together
+## What a workspace looks like
+
+A workspace groups related repositories, clones them side by side on disk, and sorts them into dependency levels so updates and pushes happen in the right order:
+
+![Workspace repositories grid](screenshots/workspace2-repositories.png)
+
+## How GrayMoon fits together
 
 GrayMoon is two parts. Keep both running for full functionality.
 
-1. **GrayMoon App** - web UI and orchestration, usually in Docker on port `8384`.
-2. **GrayMoon Agent** - a service on your machine that runs git and filesystem work. The App never touches your disk directly.
+1. **GrayMoon App** - the web UI and orchestration engine, usually running in Docker on port `8384`.
+2. **GrayMoon Agent** - a small service on your machine that does the actual git and filesystem work. The App itself never touches your disk.
 
-You also need **working connectors** (GitHub and NuGet as needed). Each one must be **Active** with status **OK** before fetch, clone, push, package checks, or GitHub Actions features will work.
+You also need **working connectors** (GitHub, and NuGet if you publish packages). Each one must be **Active** with status **OK** before fetch, clone, push, package checks, or GitHub Actions will work.
 
-## Typical day
+## A typical day
 
-1. Install the Agent (Administrator PowerShell; a user password is required on Windows).
+1. Install the Agent (Administrator PowerShell; a Windows user password is required once).
 2. Add connectors, turn them **Active**, and confirm **OK**.
 3. Fetch repositories from GitHub into the catalog.
-4. Create a workspace and select the repositories you need.
-5. **Sync** to clone them under your workspace root path.
-6. Create or switch a feature branch across selected repositories.
+4. Create a workspace and pick the repositories you need.
+5. **Sync** to clone them all under your workspace root path.
+6. Create or switch a feature branch across every selected repository.
 7. Run dependency or version updates when packages drift.
-8. Keep working in your IDE. GrayMoon tracks checkout, commit, push, and merge through the Agent even when the UI is closed (as long as App and Agent are running).
+8. Keep working in your IDE - GrayMoon keeps tracking commits, pushes, and merges through the Agent even when the browser is closed.
 
 ## Browse by area
 
-### App pages (sidebar when you are not in a workspace)
+**Outside a workspace** (first-level sidebar): [Home](App-Home) - [Workspaces](App-Workspaces) - [Repository Catalog](App-Repository-Catalog) - [Connectors](App-Connectors) - [Agent](App-Agent) - [Settings](App-Settings)
 
-- [Home](App/Home.md)
-- [Workspaces](App/Workspaces.md)
-- [Repository catalog](App/Repository-Catalog.md)
-- [Connectors](App/Connectors.md)
-- [Agent](App/Agent.md)
-- [Settings](App/Settings.md)
+**Inside a workspace**: [Repositories](Workspace-Repositories) - [Changes](Workspace-Changes) - [Projects](Workspace-Projects) - [Packages](Workspace-Packages) - [Files](Workspace-Files) - [Dependencies](Workspace-Dependencies) - [Actions](Workspace-Actions)
 
-### Inside a workspace
+**Common workflows**: [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [New Feature](Workspace-New-Feature) - [Sync to Default](Workspace-Sync-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
 
-Open a workspace and the sidebar switches to workspace tools: [Repositories](Workspace/Repositories.md), [Changes](Workspace/Changes.md), [Projects](Workspace/Projects.md), [Packages](Workspace/Packages.md), [Files](Workspace/Files.md), [Dependencies](Workspace/Dependencies.md), and [Actions](Workspace/Actions.md).
-
-Common workflows from the Repositories page:
-
-- Branches: [New Branch](Workspace/New-Branch.md), [Switch Branch](Workspace/Switch-Branch.md), [New Feature](Workspace/New-Feature.md), [Sync to Default](Workspace/Sync-to-Default.md)
-- Updates and push: [Restore packages](Workspace/Restore-Packages.md), [Undo Push Commits](Workspace/Undo-Push-Commits.md), [Incoming commits](Workspace/Incoming-Commits.md)
-- Tags and pins: [Checkout from tags](Workspace/Checkout-from-Tags.md), [Tag upgrade](Workspace/Tag-Upgrade.md)
-- Ordering: [Custom dependencies](Workspace/Custom-Dependencies.md)
-
-Screenshots for every page live in this wiki under `screenshots/` so the main GrayMoon repository does not store large image files.
+Use the sidebar on the right to jump straight to any page. Every page includes real screenshots from a running GrayMoon instance.

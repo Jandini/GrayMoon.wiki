@@ -1,0 +1,40 @@
+Opening a workspace from [Workspaces](App-Workspaces) replaces the first-level sidebar with workspace navigation. The top bar shows the workspace name - click it to return to the Workspaces list.
+
+Examples in these pages use **GrayMoon** (a small two-repo workspace) and **MezzoRecovery** (eleven repos: services, libraries, and tools that share packages).
+
+## Pages
+
+| Page | What it is for |
+| --- | --- |
+| [Repositories](Workspace-Repositories) | Main grid: branches, versions, deps, push, PRs |
+| [Changes](Workspace-Changes) | Multi-repo staged/unstaged changes and commit |
+| [Projects](Workspace-Projects) | `.csproj` inventory for the workspace |
+| [Packages](Workspace-Packages) | Package references and registry view |
+| [Files](Workspace-Files) | Pinned files and version-token configs (for example `.env`) |
+| [Dependencies](Workspace-Dependencies) | Dependency graph across workspace repos |
+| [Actions](Workspace-Actions) | GitHub Actions for the current branch |
+
+## Common workflows
+
+| Workflow | Doc |
+| --- | --- |
+| Restore NuGet packages (fresh, no cache) | [Restore packages](Workspace-Restore-Packages) |
+| Create a branch across repos | [New Branch](Workspace-New-Branch) |
+| Switch branch or pin a tag | [Switch Branch](Workspace-Switch-Branch) |
+| Bring a feature branch up to date with default | [Update branch from default](Workspace-Update-Branch-from-Default) |
+| Pull incoming commits | [Incoming commits](Workspace-Incoming-Commits) |
+| Declare extra ordering edges | [Custom dependencies](Workspace-Custom-Dependencies) |
+| Branch + optional update + push in one wizard | [New Feature](Workspace-New-Feature) |
+| After merge: return everyone to default | [Sync to Default](Workspace-Sync-to-Default) |
+| Reset local outgoing commits before push | [Undo Push Commits](Workspace-Undo-Push-Commits) |
+| Leave a tag pin and return to main | [Checkout from tags](Workspace-Checkout-from-Tags) |
+| Notice a newer tag and upgrade the pin | [Tag upgrade](Workspace-Tag-Upgrade) |
+| Manage branches per repository | [Repository branch management](Workspace-Repository-Branch-Management) |
+| What happens when push fails on a protected default branch | [Protected branch and push failure](Workspace-Protected-Branch-and-Push-Failure) |
+
+## End-to-end walkthroughs
+
+| Walkthrough | Focus |
+| --- | --- |
+| [Library-update](Feature-Walkthrough-Library-Update) | Dependency-only rollout with some repos frozen on tags |
+| [Tape-density](Feature-Walkthrough-Tape-Density) | Full feature lifecycle: prepare, implement, push, PRs, merge |

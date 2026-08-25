@@ -1,10 +1,8 @@
-# Shared chrome and repeating features
-
 These controls appear across pages. Page docs reference this file instead of repeating the same mechanics.
 
 ## Sidebar navigation
 
-The left sidebar is always present. Collapsing it (icons only) is documented with a screenshot in [Layout](Layout.md).
+The left sidebar is always present. Collapsing it (icons only) is documented with a screenshot in [Layout](Layout).
 
 - **Brand** - moon icon + "GrayMoon" at the top. Clicking it goes to Home (`/`). Hidden when the sidebar is collapsed.
 - **Toggle sidebar** - chevron button at the bottom of the sidebar. Collapses the sidebar to icons only (labels hide). Click again to expand. Preference is persisted as `Sidebar.Collapsed`.
@@ -44,7 +42,7 @@ Right of the content area:
 - **App version** - informational version string next to the GitHub icon (for example `0.1.0-upstream-fix.261`).
 - **Agent status badge** - see below.
 
-GrayMoon Desktop can hide this entire top bar (tray toggle). That control is not in the web UX. The sidebar brand row stays in the DOM and is hidden with CSS (`page--topbar-hidden`) when the desktop top bar is off. See [Layout](Layout.md).
+GrayMoon Desktop can hide this entire top bar (tray toggle). That control is not in the web UX. The sidebar brand row stays in the DOM and is hidden with CSS (`page--topbar-hidden`) when the desktop top bar is off. See [Layout](Layout).
 
 ## Agent status badge
 
@@ -56,7 +54,7 @@ Always visible in the top-right. Clicking it usually navigates to `/agent`.
 | Online, jobs queued | `running` | green | Go to Agent page |
 | Connecting | `connecting` | gray | Go to Agent page |
 | Offline | `offline` | red | Go to Agent page |
-| Version mismatch | `update` | red | Starts an in-place agent self-update (does not navigate first). See [Agent - Self-update from the badge](App/Agent.md#self-update-from-the-badge). |
+| Version mismatch | `update` | red | Starts an in-place agent self-update (does not navigate first). See [Agent - Self-update from the badge](App-Agent#self-update-from-the-badge). |
 | Update in progress | `updating` | blue | Disabled visually while the update command runs |
 
 Tooltips:
@@ -153,7 +151,7 @@ One card covers **every repository in that workspace** that still needs action (
 
 ![Notification after Agent tracked an outside-visible commit](screenshots/workspace-notification-agent-tracking.png)
 
-The counts come from the [Agent](App/Agent.md#live-git-tracking), not from the browser. Git hooks notify the Agent on commit / checkout / merge / push even when you run git in another tool. GrayMoon stays current; you can sit on Changes (**No changes** in the working tree) and still see unpushed commits on the card.
+The counts come from the [Agent](App-Agent#live-git-tracking), not from the browser. Git hooks notify the Agent on commit / checkout / merge / push even when you run git in another tool. GrayMoon stays current; you can sit on Changes (**No changes** in the working tree) and still see unpushed commits on the card.
 
 If you push that commit **outside** GrayMoon, the Agent's `pre-push` hook updates the counts. The repo row drops off; when the workspace has nothing left to push, pull, or update, the card disappears.
 
@@ -164,18 +162,18 @@ Each card shows:
   - `dependency updates pending`
   - `incoming commits to pull`
   - `commits ready to push` (outgoing commits and/or a branch with no upstream, and no incoming)
-- Per-repo rows: repo name, unmatched-deps badge (`N of M`, hover shows package `current -> new`), and [commits badges](Workspace/Repositories.md#commits-badge-out-in) (same meaning as the Repositories grid).
+- Per-repo rows: repo name, unmatched-deps badge (`N of M`, hover shows package `current -> new`), and [commits badges](Workspace-Repositories#commits-badge-out-in) (same meaning as the Repositories grid).
 - "... and more" link if more repos exist than the card lists.
 
 In the screenshot after committing on a new branch:
 
 - **GrayMoon** - yellow `↑2` (two outgoing commits, no incoming). Incoming is omitted when the branch has no upstream yet; otherwise a clean pair is `↑N ↓0`.
 - **GrayMoon.Desktop** - yellow cloud-up (new branch, nothing to count as outgoing yet, **Push to set upstream**).
-- Yellow **Push** (split). One click pushes every listed repo in one job (sets upstream where needed). Caret: **Undo Push Commits** (local reset to origin; see [Undo Push Commits](Workspace/Undo-Push-Commits.md)).
+- Yellow **Push** (split). One click pushes every listed repo in one job (sets upstream where needed). Caret: **Undo Push Commits** (local reset to origin; see [Undo Push Commits](Workspace-Undo-Push-Commits)).
 
 Primary actions (depend on state):
 
-- **Push Updated** (yellow) with split menu: Level N Only, Update Only, Update Files, Push Only, **Undo Push Commits** (when outgoing commits exist; [Undo Push Commits](Workspace/Undo-Push-Commits.md)).
+- **Push Updated** (yellow) with split menu: Level N Only, Update Only, Update Files, Push Only, **Undo Push Commits** (when outgoing commits exist; [Undo Push Commits](Workspace-Undo-Push-Commits)).
 - **Push** (yellow) when there is nothing to update and no incoming: push all listed repos at once.
 - **Pull** (red) when any listed repo has incoming commits.
 - **Update** (red) when unmatched deps exist together with incoming commits.

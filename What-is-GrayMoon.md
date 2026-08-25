@@ -1,5 +1,3 @@
-# What is GrayMoon?
-
 GrayMoon is a .NET multi-repository orchestration tool for teams that build with microservices and shared packages.
 
 If a shared library changes and dozens of repositories need updates, GrayMoon can drive that rollout from one place instead of editing each repo by hand.
@@ -40,6 +38,6 @@ The **App** (Docker) owns the web UI, database, and orchestration. The **Agent**
 
 ## Next steps
 
-1. [Install the App](Install-the-App.md)
-2. [Getting started](Getting-Started.md) - Agent, connectors, fetch, first workspace
-3. [Workspace](Workspace.md) - day-to-day multi-repo work
+1. [Install the App](Install-the-App)
+2. [Getting started](Getting-Started) - Agent, connectors, fetch, first workspace
+3. [Workspace](Workspace-Overview) - day-to-day multi-repo work
