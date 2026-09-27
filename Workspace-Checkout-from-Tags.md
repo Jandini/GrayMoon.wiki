@@ -7,7 +7,7 @@ This page shows two ways to move tag-pinned repos back to the default branch (`m
 1. **Per-repo** - click one tag, open the branch dialog, check out `main` for that clone only.
 2. **Workspace-wide** - header **Branch** caret, **Switch Branch**, select `main`, and **uncheck Skip repos on tags** so tagged repos are included in the checkout.
 
-Both paths only run `git checkout` - they do not delete branches, rewrite `.csproj` files, or push. For abandoning a feature branch entirely, use [Sync To Default](Workspace-Sync-to-Default) instead.
+Both paths only run `git checkout` - they do not delete branches, rewrite `.csproj` files, or push. For abandoning a feature branch entirely, use [Return to Default](Workspace-Return-to-Default) instead.
 
 Walkthrough workspace: **MezzoRecovery**, a real multi-repo project. Starting state after [Phase 5](Feature-Walkthrough-Library-Update#step-6-merge-and-sync-back-to-default): four Level 1 repos on tags (**TapeDrive** / **TapeImage** `0.2.0`, **Website** / **DockerBase** `1.0.0`); all other repos already on `main`.
 
@@ -77,7 +77,7 @@ When at least one repo is on a tag, the footer shows **Skip repos on tags**. It 
 
 With the box **checked**, tagged repos are **excluded** from the checkout. **Check out** moves only repos already on a branch (here, the eight repos already on `main` - a no-op). **TapeDrive**, **TapeImage**, **Website**, and **DockerBase** stay on their tags.
 
-That default matches [New Feature](Workspace-New-Feature) and [New Branch](Workspace-New-Branch): release-pinned repos are left alone unless you opt in.
+That default matches [Prepare Workspace](Workspace-Prepare-Workspace) and [New Branch](Workspace-New-Branch): release-pinned repos are left alone unless you opt in.
 
 ### Step 4 - Uncheck Skip repos on tags
 
@@ -108,12 +108,12 @@ Run header **Sync** -> **Fetch** or a full **Sync** if you want remote tips and 
 | --- | --- |
 | Unfreeze one repo for a quick fix | Per-repo dialog (Method 1) |
 | Move every tag-pinned repo to `main` after a feature lands | Workspace **Switch Branch** with **Skip repos on tags** off (Method 2) |
-| Start a new feature but keep some repos on release tags | Workspace **New Feature** / **Switch Branch** with **Skip repos on tags** **on** (default) |
-| Drop a feature branch and delete it | [Sync To Default](Workspace-Sync-to-Default) - not Switch Branch |
+| Prepare a workspace branch but keep some repos on release tags | Workspace **Prepare Workspace** / **Switch Branch** with **Skip repos on tags** **on** (default) |
+| Drop a feature branch and delete it | [Return to Default](Workspace-Return-to-Default) - not Switch Branch |
 
 ## Related docs
 
 - [Switch Branch](Workspace-Switch-Branch) - workspace-wide checkout, common branch list, Fetch
 - [Repository branch management](Workspace-Repository-Branch-Management) - per-repo Locals / Remotes / Tags / New Branch
 - [Tag upgrade](Workspace-Tag-Upgrade) - moving **to** a newer tag (opposite direction)
-- [New Feature - Skip repos on tags](Workspace-New-Feature) - why tagged repos are skipped by default
+- [Prepare Workspace - Skip repos on tags](Workspace-Prepare-Workspace) - why tagged repos are skipped by default

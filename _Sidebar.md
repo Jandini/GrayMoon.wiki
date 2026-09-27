@@ -28,8 +28,8 @@
 **Workspace workflows**
 * [New Branch](Workspace-New-Branch)
 * [Switch Branch](Workspace-Switch-Branch)
-* [New Feature](Workspace-New-Feature)
-* [Sync to Default](Workspace-Sync-to-Default)
+* [Prepare Workspace](Workspace-Prepare-Workspace)
+* [Return to Default](Workspace-Return-to-Default)
 * [Restore Packages](Workspace-Restore-Packages)
 * [Update Branch from Default](Workspace-Update-Branch-from-Default)
 * [Incoming Commits](Workspace-Incoming-Commits)
@@ -40,6 +40,6 @@
 * [Repository Branch Management](Workspace-Repository-Branch-Management)
 * [Protected Branch and Push Failure](Workspace-Protected-Branch-and-Push-Failure)
 
-**Feature walkthroughs**
+**Walkthroughs**
 * [Tape Density (full lifecycle)](Feature-Walkthrough-Tape-Density)
 * [Library Update (deps only)](Feature-Walkthrough-Library-Update)

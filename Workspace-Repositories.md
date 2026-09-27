@@ -36,11 +36,11 @@ Primary **Branch** opens the Branch modal on the **New Branch** tab. The caret o
 
 ![Branch menu](screenshots/workspace-branch-menu.png)
 
-- **New Feature** - wizard: new branch, optional dependency update, synchronized push. [New Feature](Workspace-New-Feature).
+- **Prepare Workspace** - wizard: new branch, optional dependency update, synchronized push. [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - same dialog as the primary button ([New Branch](Workspace-New-Branch)).
 - **Switch Branch** - same dialog, **Switch Branch** tab. [Switch Branch](Workspace-Switch-Branch).
 - **Create PRs...** - open the new-PR modal for every eligible repo.
-- **Sync To Default** - abandon the current feature branch across the workspace: checkout default, delete that branch, pull latest. [Sync to Default](Workspace-Sync-to-Default).
+- **Return to Default** - abandon the current feature branch across the workspace: checkout default, delete that branch, pull latest. [Return to Default](Workspace-Return-to-Default).
 
 ### Update vs Push Updated
 
@@ -129,7 +129,7 @@ Later, before Level 3, the same overlay showed **Level 3**, **Found 3 of 4 packa
 
 ![Push wait Found 3 of 4 packages](screenshots/workspace2-push-only-waiting-packages.png)
 
-Together, **Update Only** then **Push Only** is what the primary **Push Updated** button does in one click. [New Feature](Workspace-New-Feature) is that pair plus creating the branch first.
+Together, **Update Only** then **Push Only** is what the primary **Push Updated** button does in one click. [Prepare Workspace](Workspace-Prepare-Workspace) is that pair plus creating the branch first.
 
 When this push finished, every commits badge was green `↑0 ↓0` (upstream exists, nothing left to push). Header **Push** went back to outline. Divergence on the updated repos stayed `0 | 1` (the deps commit is on the remote branch, still one commit ahead of `main`). **create** stays until a PR is opened. Green dep counts stay: packages match.
 
@@ -212,7 +212,7 @@ Full write-up (why it exists, automatic restore during push, IDE cache behavior)
 
 ## New Branch
 
-Workspace-wide create / switch lives in one dialog. Full write-up (MezzoRecovery `new-branch-demo`): [New Branch](Workspace-New-Branch). **New Feature** (branch + update + synchronized push in one job) is [New Feature](Workspace-New-Feature).
+Workspace-wide create / switch lives in one dialog. Full write-up (MezzoRecovery `new-branch-demo`): [New Branch](Workspace-New-Branch). **Prepare Workspace** (branch + update + synchronized push in one job) is [Prepare Workspace](Workspace-Prepare-Workspace).
 
 ## Grid grouping: dependency levels
 
@@ -223,7 +223,7 @@ Each level header:
 - Title **Level N** (or **No dependencies**).
 - Diagram icon - opens the Dependencies page filtered to that level.
 - Share icon - copy open PR URLs for the level.
-- Rewind - sync this level to default branch. Workspace-wide discard is the header **Branch** caret **Sync To Default** ([Sync to Default](Workspace-Sync-to-Default)); the level rewind skips unmerged ahead commits.
+- Rewind - sync this level to default branch. Workspace-wide discard is the header **Branch** caret **Return to Default** ([Return to Default](Workspace-Return-to-Default)); the level rewind skips unmerged ahead commits.
 - Up/down arrows - sync commits for the level.
 - Git icon - open PRs for the level.
 - Repeat arrows - synchronize every repo in the level.
@@ -302,14 +302,14 @@ GrayMoon runs locally and **cannot receive GitHub webhooks**, so PR badges do no
 | Trigger | Scope | Calls GitHub PR API? |
 | --- | --- | --- |
 | **Hover open-PR badge** | One repo | Yes - status and mergeability tint. Throttled 10 s per repo. |
-| **Level N `<<` Sync to default** | Repos in that level | Yes - **first step** before fetch and dialog. No separate refresh needed before clicking. |
-| **Branch -> Sync To Default** | All eligible repos | Yes - during fetch prep before dialog. |
+| **Level N `<<` Return to Default** | Repos in that level | Yes - **first step** before fetch and dialog. No separate refresh needed before clicking. |
+| **Branch -> Return to Default** | All eligible repos | Yes - during fetch prep before dialog. |
 | **Header Sync** (Sync menu) | All or selected repos | Yes - via persist after full git sync. Slower than hover or per-level rewind. |
 | **F5 (reload page)** | Whole page | No - re-reads persisted SQLite rows only. |
 | **Header Fetch** | All repos | No - `git fetch` only; PR badges unchanged unless already persisted. |
 | **After Create PRs** | Created repos | Yes - automatic when bulk create finishes. |
 
-Walkthrough examples: [library-update phase 5](Feature-Walkthrough-Library-Update#step-6-merge-and-sync-back-to-default), [Sync To Default](Workspace-Sync-to-Default#refreshing-pr-status).
+Walkthrough examples: [library-update phase 5](Feature-Walkthrough-Library-Update#step-6-merge-and-sync-back-to-default), [Return to Default](Workspace-Return-to-Default#refreshing-pr-status).
 
 ### Dependencies badge
 
@@ -350,14 +350,14 @@ Disabled while a job runs or the row is on a tag.
 ## Modals the user can reach from this page
 
 - Select repositories (from the subtitle count)
-- New Feature
+- Prepare Workspace
 - New Branch (workspace-wide) / Switch Branch (workspace-wide [Switch Branch](Workspace-Switch-Branch), or per-row branch dialog - [Repository branch management](Workspace-Repository-Branch-Management))
 - New Pull Request (one repo, one level, or all)
 - Update branch from default - [Update branch from default](Workspace-Update-Branch-from-Default)
 - Update dependencies (workspace, level-only, or single repo)
 - Custom dependencies (which workspace repos this repo should wait on)
 - Push with dependencies
-- Confirm / default-branch warning / [Sync To Default](Workspace-Sync-to-Default) options (delete remote / local branches)
+- Confirm / default-branch warning / [Return to Default](Workspace-Return-to-Default) options (delete remote / local branches)
 - Version-files commit (when file tokens were rewritten)
 - Undo push
 - Operation error

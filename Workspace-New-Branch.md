@@ -1,13 +1,13 @@
-Same dialog as [Switch Branch](Workspace-Switch-Branch). Two tabs. Workspace-wide: every repository in the workspace gets the new branch. **New Feature** is a different wizard: branch plus update plus synchronized push. Full write-up: [New Feature](Workspace-New-Feature). Jumping to a branch that already exists is [Switch Branch](Workspace-Switch-Branch).
+Same dialog as [Switch Branch](Workspace-Switch-Branch). Two tabs. Workspace-wide: every repository in the workspace gets the new branch. **Prepare Workspace** is a different wizard: branch plus update plus synchronized push. Full write-up: [Prepare Workspace](Workspace-Prepare-Workspace). Jumping to a branch that already exists is [Switch Branch](Workspace-Switch-Branch).
 
 On **MezzoRecovery** (a real multi-repo project, 11 repos) the header **Branch** caret opens:
 
 ![Branch menu](screenshots/workspace2-branch-menu.png)
 
-- **New Feature** - [New Feature](Workspace-New-Feature).
+- **Prepare Workspace** - [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - this dialog, **New Branch** tab (same as clicking the primary **Branch** button).
 - **Switch Branch** - this dialog, **Switch Branch** tab. Full write-up: [Switch Branch](Workspace-Switch-Branch).
-- **Create PRs...** / **Sync To Default** - not this dialog. Sync To Default is [Sync to Default](Workspace-Sync-to-Default).
+- **Create PRs...** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
 
 ## The dialog
 

@@ -93,13 +93,13 @@ What this subgraph is meant to communicate in the walkthrough:
 
 ### Checkpoint
 
-Phase 1 context is complete. Continue with [Phase 2 - New Feature](#step-2-start-the-feature-branch) to create the `tape-density` branch in GrayMoon.
+Phase 1 context is complete. Continue with [Phase 2 - Prepare Workspace](#step-2-start-the-feature-branch) to create the `tape-density` branch in GrayMoon.
 
 ## Step 2: Start the feature branch
 
 This is Phase 2 of the `tape-density` multi-repo walkthrough.
 
-Phase 2 uses GrayMoon **New Feature** to create the coordinated feature branch across the MezzoRecovery workspace, roll dependency versions forward, and synchronized-push every repository so downstream consumers can build against the new branch packages.
+Phase 2 uses GrayMoon **Prepare Workspace** to create the coordinated feature branch across the MezzoRecovery workspace, roll dependency versions forward, and synchronized-push every repository so downstream consumers can build against the new branch packages.
 
 No feature code is written in this phase. After GrayMoon finishes, you implement the baseline plan locally (your separate AI agent / IDE work).
 
@@ -112,7 +112,7 @@ Before starting Phase 2:
 - [Connectors](App-Connectors) are **Active** with **OK** status (GitHub + NuGet).
 - Workspace **MezzoRecovery** is on the default branch (`main`) with a clean grid (no leftover `tape-density` branch from a prior run).
 
-If you need to reset, use **Switch Branch** back to `main` on every repo, or run **Sync To Default** from the Branch menu.
+If you need to reset, use **Switch Branch** back to `main` on every repo, or run **Return to Default** from the Branch menu.
 
 ## What we are creating
 
@@ -123,31 +123,31 @@ If you need to reset, use **Switch Branch** back to `main` on every repo, or run
 | Update dependencies | on (default) |
 | Push changes | on (default) |
 
-GrayMoon applies this to **all 11 workspace repositories** in one job. For the tape-density plan, the impacted repos span every dependency level (libraries such as `MezzoRecovery.TapeDrive`, services such as `MezzoRecovery.Api` and `MezzoRecovery.Agent`, and tools such as `MezzoRecovery.TapeTools`). New Feature does not pick a subset - it keeps the whole workspace on the same branch name.
+GrayMoon applies this to **all 11 workspace repositories** in one job. For the tape-density plan, the impacted repos span every dependency level (libraries such as `MezzoRecovery.TapeDrive`, services such as `MezzoRecovery.Api` and `MezzoRecovery.Agent`, and tools such as `MezzoRecovery.TapeTools`). Prepare Workspace does not pick a subset - it keeps the whole workspace on the same branch name.
 
-Reference: [New Feature](Workspace-New-Feature) (full UI and phase details).
+Reference: [Prepare Workspace](Workspace-Prepare-Workspace) (full UI and phase details).
 
 ## Step 1 - Confirm the starting grid
 
 Open **Repositories**. Every repository should show branch **main**, divergence `0 | 0`, and blue **in sync**.
 
-![Starting grid on main before New Feature](screenshots/workspace2-tape-density-before.png)
+![Starting grid on main before Prepare Workspace](screenshots/workspace2-tape-density-before.png)
 
 This is the baseline the walkthrough assumes: one coordinated default branch, no open feature work.
 
-## Step 2 - Open New Feature
+## Step 2 - Open Prepare Workspace
 
-On **Repositories**, open the **Branch** caret and choose **New Feature**.
+On **Repositories**, open the **Branch** caret and choose **Prepare Workspace**.
 
-![Branch menu with New Feature](screenshots/workspace2-tape-density-branch-menu.png)
+![Branch menu with Prepare Workspace](screenshots/workspace2-tape-density-branch-menu.png)
 
-Other Branch menu items (New Branch, Switch Branch, Create PRs, Sync To Default) are separate flows. New Feature is the all-in-one path for branch + dependency update + synchronized push.
+Other Branch menu items (New Branch, Switch Branch, Create PRs, Return to Default) are separate flows. Prepare Workspace is the all-in-one path for branch + dependency update + synchronized push.
 
-## Step 3 - Fill the New Feature dialog
+## Step 3 - Fill the Prepare Workspace dialog
 
 The dialog explains the default path: create a branch everywhere, commit dependency updates per level, then synchronized push.
 
-![New Feature dialog (empty)](screenshots/workspace2-tape-density-new-feature-modal.png)
+![Prepare Workspace dialog (empty)](screenshots/workspace2-tape-density-new-feature-modal.png)
 
 Fill in:
 
@@ -156,7 +156,7 @@ Fill in:
 - **Update dependencies:** checked - bumps `PackageReference` versions (and configured version-file tokens) to the new branch semver and commits per dependency level
 - **Push changes:** checked - pushes level-by-level and waits for NuGet packages on the connector feed before pushing the next level
 
-![New Feature dialog filled for tape-density](screenshots/workspace2-tape-density-new-feature-modal-filled.png)
+![Prepare Workspace dialog filled for tape-density](screenshots/workspace2-tape-density-new-feature-modal-filled.png)
 
 Click **Create**. The dialog closes and one background job starts (Abort is available on the loading overlay for the whole run).
 
@@ -182,7 +182,7 @@ When **Push changes** is on, GrayMoon pushes level-by-level. After each level it
 
 GitHub Actions lines in the terminal are status only. The gate is NuGet feed availability, not a green workflow badge.
 
-If packages never appear within the timeout, GrayMoon **stops** the job. Fix CI/publish, then re-run push or New Feature as needed.
+If packages never appear within the timeout, GrayMoon **stops** the job. Fix CI/publish, then re-run push or Prepare Workspace as needed.
 
 ## Step 5 - Finished grid (ready for your implementation)
 
@@ -195,15 +195,15 @@ When the job completes successfully, every repository row shows:
 - Yellow **create** on repos that are ahead of default with no open PR (PR work is Phase 3)
 - Blue **in sync** (synchronized push already ran)
 
-![Grid after New Feature completes for tape-density](screenshots/workspace2-tape-density-after-new-feature.png)
+![Grid after Prepare Workspace completes for tape-density](screenshots/workspace2-tape-density-after-new-feature.png)
 
-Header **Push** is outline (nothing left to push from the New Feature run). You are now on a consistent feature branch across the workspace with dependency versions aligned for cross-repo builds.
+Header **Push** is outline (nothing left to push from the Prepare Workspace run). You are now on a consistent feature branch across the workspace with dependency versions aligned for cross-repo builds.
 
-## Why New Feature instead of doing it by hand
+## Why Prepare Workspace instead of doing it by hand
 
 Compared to a traditional multi-repo workflow:
 
-| Traditional | With GrayMoon New Feature |
+| Traditional | With GrayMoon Prepare Workspace |
 | --- | --- |
 | Create/checkout the same branch name in 11 repos manually | One dialog, one job |
 | Edit `.csproj` versions repo-by-repo, easy to miss a consumer | Level-ordered dependency update with commits |
@@ -218,13 +218,13 @@ When your baseline changes are ready, ask for **Changes** screenshots and Phase 
 
 ## Step 3: Implement the feature
 
-This is the bridge between [Phase 2 - New Feature](#step-2-start-the-feature-branch) (GrayMoon prepared the branch) and Phase 3 (demo changes and PRs).
+This is the bridge between [Phase 2 - Prepare Workspace](#step-2-start-the-feature-branch) (GrayMoon prepared the branch) and Phase 3 (demo changes and PRs).
 
 GrayMoon work for branch setup is **done**. You implement the tape-density feature next, using your AI IDE against the full multi-repo workspace. How each class or API is written is **not** part of this walkthrough - only the GrayMoon context and why the layout helps AI-assisted development.
 
 ## What GrayMoon has already done
 
-After **New Feature** completed in Step 2, MezzoRecovery looks like this on **Repositories**:
+After **Prepare Workspace** completed in Step 2, MezzoRecovery looks like this on **Repositories**:
 
 - All **11 repositories** are on branch **`tape-density`** (same name everywhere).
 - Dependency versions were updated and committed per level, then **synchronized push** ran so NuGet consumers can resolve branch packages.
@@ -240,10 +240,10 @@ A feature like tape-density touches several packages and services (`TapeDrive`, 
 - open each repo in a separate window or hope one solution covers everything
 - manually track which repos you already edited
 
-GrayMoon **New Feature** gave you one coordinated **`tape-density`** branch and dependency baseline across the whole workspace. Your AI agent can now assume:
+GrayMoon **Prepare Workspace** gave you one coordinated **`tape-density`** branch and dependency baseline across the whole workspace. Your AI agent can now assume:
 
 - the branch name is consistent everywhere it needs to commit
-- downstream `.csproj` references already point at branch package versions where New Feature updated them
+- downstream `.csproj` references already point at branch package versions where Prepare Workspace updated them
 - the Repositories grid and Git hooks will reflect progress as you edit on disk
 
 ## Your local code workspace (sibling repositories)
@@ -423,7 +423,7 @@ See [Workspace Changes - Commit across repositories](Workspace-Changes#commit-ac
 | Without coordinated workspace + GM | With MezzoRecovery + GrayMoon baseline |
 | --- | --- |
 | AI sees one repo; you paste context from others | AI workspace spans all sibling repos |
-| Branch drift (`tape-density` in Api but `main` in Tape) | Same branch name on every repo after New Feature |
+| Branch drift (`tape-density` in Api but `main` in Tape) | Same branch name on every repo after Prepare Workspace |
 | Consumers still pin old package versions | Dependency update + synchronized push already ran |
 | Review means N separate git status windows | One **Changes** tree for all repos (no 25-repo cap like VS Git Changes) |
 | Unclear which repos are dirty before PRs | Grid badges + Changes header (`N of 11 repositories`) |
@@ -444,7 +444,7 @@ Do **not** expect this walkthrough to describe code changes. Staging and commit-
 
 ## Start coding - you are clear to begin
 
-If Phase 2 **New Feature** finished successfully on your machine (all repos on **`tape-density`**, synchronized push complete) and **Changes** matches the empty screenshot above, **you can start implementing now**.
+If Phase 2 **Prepare Workspace** finished successfully on your machine (all repos on **`tape-density`**, synchronized push complete) and **Changes** matches the empty screenshot above, **you can start implementing now**.
 
 When you have a meaningful set of edits to show, tell me and we will:
 
@@ -513,7 +513,7 @@ Open **Actions** before pushing to capture the "all green" baseline on **`tape-d
 ![Actions before push - all success](screenshots/workspace2-tape-density-actions-before-push.png)
 
 - **`11 workflows`**, **`success 11`**
-- Last runs from the earlier New Feature push (~40 min ago)
+- Last runs from the earlier Prepare Workspace push (~40 min ago)
 - No **running** chip yet - CI has not reacted to the new feature commits
 
 Use this as the before picture: after push, the same page will show orange **running** rows and live terminals.
@@ -544,7 +544,7 @@ The split menu is how you run update and push separately:
 | **Push Only** | Push outgoing commits with level-ordered synchronized push |
 | **Undo Push Commits** | Roll back local update/feature commits (when shown) |
 
-**Push Updated** (primary click) = **Update Only** then **Push Only** in one background job - the same combined path [New Feature](#step-2-start-the-feature-branch) uses after branch creation.
+**Push Updated** (primary click) = **Update Only** then **Push Only** in one background job - the same combined path [Prepare Workspace](#step-2-start-the-feature-branch) uses after branch creation.
 
 ## Update dependencies modal
 
@@ -737,11 +737,11 @@ At the end, the Repositories grid shows green PR badges with the created PR numb
 
 ![Repositories after all PRs created](screenshots/workspace2-tape-density-repos-after-all-prs-created-final.png)
 
-## Next step: merge and Sync to Default (Level 1)
+## Next step: merge and Return to Default (Level 1)
 
-After PRs are created, merge them **by dependency level** on GitHub (Level 1 first). Then use the **Level 1** header rewind (**Sync to default branch...**) to check out `main`, delete the merged feature branch, and pull latest default in those clones.
+After PRs are created, merge them **by dependency level** on GitHub (Level 1 first). Then use the **Level 1** header rewind (**Return to Default**) to check out `main`, delete the merged feature branch, and pull latest default in those clones.
 
-Continue in [Phase 4 - Merge PRs and Sync to Default](#step-6-merge-and-sync-back-to-default).
+Continue in [Phase 4 - Merge PRs and Return to Default](#step-6-merge-and-sync-back-to-default).
 
 ## Step 6: Merge and sync back to default
 
@@ -749,7 +749,7 @@ This phase follows [Phase 4 - Create coordinated PRs](#step-5-create-pull-reques
 
 We document the full merge path: Level 1 rewind, **Level 2 Only**, Level 2 merge/close in GitHub, Level 2 rewind, **Push Updated** for Level 3, Level 3 merge in GitHub, and Level 3 rewind. The walkthrough ends with all 11 repos on `main`.
 
-See also the general reference: [Sync To Default](Workspace-Sync-to-Default).
+See also the general reference: [Return to Default](Workspace-Return-to-Default).
 
 ## Starting state (full Repositories page)
 
@@ -761,7 +761,7 @@ After [Step 5: Create pull requests](#step-5-create-pull-requests), every impact
 
 In this run, four Level 1 repos (`TapeImage`, `Website`, `DockerBase`, `Solution`) had already been rewound to `main` in an earlier partial sync. Only **two** Level 1 clones still needed cleanup when we opened the dialog.
 
-![Full Repositories page before Level 1 Sync to Default](screenshots/workspace2-tape-density-repos-before-level1-sync.png)
+![Full Repositories page before Level 1 Return to Default](screenshots/workspace2-tape-density-repos-before-level1-sync.png)
 
 What to notice in the screenshot:
 
@@ -772,23 +772,23 @@ What to notice in the screenshot:
 | Level 1 | `MezzoRecovery` / `TapeDrive` on `tape-density` with purple **merged**; other Level 1 rows already on `main` |
 | Header | **Push Updated** (yellow) - consumers still pin feature package versions |
 
-## Do not use workspace-wide Sync To Default here
+## Do not use workspace-wide Return to Default here
 
-**Branch** caret **Sync To Default** across all 11 repos is for **discard/rollback** when you are abandoning unmerged work. With open PRs still on Level 2 / 3, that path would show red **commits will be lost** warnings and a countdown.
+**Branch** caret **Return to Default** across all 11 repos is for **discard/rollback** when you are abandoning unmerged work. With open PRs still on Level 2 / 3, that path would show red **commits will be lost** warnings and a countdown.
 
-For this walkthrough you only want **per-level cleanup after merge**. Use the **Level 1** header rewind icon (**Sync to default branch...**), not the workspace-wide menu item.
+For this walkthrough you only want **per-level cleanup after merge**. Use the **Level 1** header rewind icon (**Return to Default**), not the workspace-wide menu item.
 
 ## Level 1 rewind - fetch, then dialog
 
-On the **Level 1** header, click the rewind control (**Sync to default branch...**).
+On the **Level 1** header, click the rewind control (**Return to Default**).
 
-GrayMoon does **not** open the confirm dialog immediately. It first runs a workspace job: **Fetching latest branch state for N repositories...** (refreshes GitHub PR records and `git fetch` per repo). When the fetch finishes, the **Sync to Default** dialog opens scoped to Level 1 only.
+GrayMoon does **not** open the confirm dialog immediately. It first runs a workspace job: **Fetching latest branch state for N repositories...** (refreshes GitHub PR records and `git fetch` per repo). When the fetch finishes, the **Return to Default** dialog opens scoped to Level 1 only.
 
-![Level 1 Sync to Default dialog (merged PRs, two repos left)](screenshots/workspace2-tape-density-level1-sync-to-default-dialog.png)
+![Level 1 Return to Default dialog (merged PRs, two repos left)](screenshots/workspace2-tape-density-level1-sync-to-default-dialog.png)
 
-Dialog details for this **merged-PR** case (reason 2 in [Sync to Default](Workspace-Sync-to-Default)):
+Dialog details for this **merged-PR** case (reason 2 in [Return to Default](Workspace-Return-to-Default)):
 
-- **Title:** Sync to Default
+- **Title:** Return to Default
 - **Lead copy:** *This will sync 2 repositories to their default branch: checkout default, remove the current branch locally, and pull.* (Only repos still on a non-default branch are listed; clones already on `main` are skipped.)
 - **No red alert** - merged PRs are treated as landed work, not commits about to be destroyed.
 - **Repo list** - `MezzoRecovery` and `MezzoRecovery.TapeDrive`, both leaving `tape-density`. No **N commits will be lost** line.
@@ -803,9 +803,9 @@ A second job: overlay **Synchronizing to default branch...**, then per-repo git 
 
 For each synced repo GrayMoon recaptures GitVersion, branch lists, and commit counts, then recomputes workspace dependency stats once at the end.
 
-## After Level 1 Sync to Default
+## After Level 1 Return to Default
 
-![After Level 1 Sync to Default - all Level 1 on main](screenshots/workspace2-tape-density-level1-sync-to-default-after.png)
+![After Level 1 Return to Default - all Level 1 on main](screenshots/workspace2-tape-density-level1-sync-to-default-after.png)
 
 Level 1 after this step:
 
@@ -850,7 +850,7 @@ If you click the primary **Push Updated** button while Level 2 and Level 3 PRs a
 
 3. **You pay for NuGet wait and push work you do not need yet.** Synchronized push continues into Level 3 (registry polling, overlay time) even though your immediate goal is only to land Level 2 PRs against packages that already live on default.
 
-4. **It breaks the same rhythm as per-level rewind.** Sync to Default already proceeds level by level so each finished layer drops the feature branch before the next merges. Full **Push Updated** jumps ahead and couples Level 3 to dependency state that will change again when Level 2 merges.
+4. **It breaks the same rhythm as per-level rewind.** Return to Default already proceeds level by level so each finished layer drops the feature branch before the next merges. Full **Push Updated** jumps ahead and couples Level 3 to dependency state that will change again when Level 2 merges.
 
 ### Why Level 2 Only fits the merge workflow
 
@@ -957,7 +957,7 @@ You performed the merge decisions in GitHub (GrayMoon only reflects the outcome)
 1. **Merge** `MezzoRecovery.Tape` (`#39`) - feature work plus the deps alignment commit from **Level 2 Only**.
 2. **Close** `MezzoRecovery.Mezzo` (`#52`) - no file changes left to land; closing avoids an empty merge.
 
-Refresh the grid - hover PR badges, press **F5** (persisted state only), run header **Sync**, or click **Level 2** header **Sync to default branch...** (`<<`, which refreshes PR status for the level before the dialog). See [Refreshing PR status](Workspace-Repositories#refreshing-pr-status). GrayMoon paints **purple merged** on Tape and **red closed** on Mezzo. Both rows still show branch **`tape-density`** locally until you run **Level 2** header rewind.
+Refresh the grid - hover PR badges, press **F5** (persisted state only), run header **Sync**, or click **Level 2** header **Return to Default** (`<<`, which refreshes PR status for the level before the dialog). See [Refreshing PR status](Workspace-Repositories#refreshing-pr-status). GrayMoon paints **purple merged** on Tape and **red closed** on Mezzo. Both rows still show branch **`tape-density`** locally until you run **Level 2** header rewind.
 
 ![Level 2 after GitHub merge/close - still on tape-density locally](screenshots/workspace2-tape-density-level2-merged-closed-before-sync.png)
 
@@ -972,9 +972,9 @@ That mixed state is correct. Merged and closed PRs are finished on GitHub; local
 
 ## Level 2 rewind - fetch, then dialog
 
-On the **Level 2** header, click **Sync to default branch...** (rewind icon). Same pattern as Level 1: PR refresh for the level first, then fetch job, then dialog scoped to Level 2 only. No need to hover badges before clicking.
+On the **Level 2** header, click **Return to Default** (rewind icon). Same pattern as Level 1: PR refresh for the level first, then fetch job, then dialog scoped to Level 2 only. No need to hover badges before clicking.
 
-![Level 2 Sync to Default dialog (merged + closed PRs)](screenshots/workspace2-tape-density-level2-sync-to-default-dialog.png)
+![Level 2 Return to Default dialog (merged + closed PRs)](screenshots/workspace2-tape-density-level2-sync-to-default-dialog.png)
 
 Dialog details for this **merged/closed-PR** case:
 
@@ -986,9 +986,9 @@ Dialog details for this **merged/closed-PR** case:
 
 Click **Proceed**. Overlay **Synchronizing to default branch...**, then per-repo checkout / pull / branch cleanup for Tape and Mezzo only.
 
-## After Level 2 Sync to Default
+## After Level 2 Return to Default
 
-![After Level 2 Sync to Default - both Level 2 repos on main](screenshots/workspace2-tape-density-level2-sync-to-default-after.png)
+![After Level 2 Return to Default - both Level 2 repos on main](screenshots/workspace2-tape-density-level2-sync-to-default-after.png)
 
 Level 2 after this step:
 
@@ -1070,7 +1070,7 @@ GrayMoon does not merge for you. When checks are green:
 1. Open each Level 3 PR via the row badge (`#42`, `#66`, `#37`) or hover **3 repositories** on the Level 3 header -> **Open in GitHub...** -> **Pull Requests**.
 2. Merge each PR on GitHub (all three carry feature work plus the deps alignment commit from **Push Updated**).
 
-Refresh the grid - hover PR badges, **F5**, header **Sync**, or **Level 3** header **Sync to default branch...** (`<<`). See [Refreshing PR status](Workspace-Repositories#refreshing-pr-status). GrayMoon paints **purple merged** on Api, TapeTools, and Agent. All three rows still show branch **`tape-density`** locally until you run **Level 3** header rewind.
+Refresh the grid - hover PR badges, **F5**, header **Sync**, or **Level 3** header **Return to Default** (`<<`). See [Refreshing PR status](Workspace-Repositories#refreshing-pr-status). GrayMoon paints **purple merged** on Api, TapeTools, and Agent. All three rows still show branch **`tape-density`** locally until you run **Level 3** header rewind.
 
 ![Level 3 after GitHub merge - still on tape-density locally](screenshots/workspace2-tape-density-level3-merged-before-sync.png)
 
@@ -1083,9 +1083,9 @@ Refresh the grid - hover PR badges, **F5**, header **Sync**, or **Level 3** head
 
 ## Level 3 rewind - fetch, then dialog
 
-On the **Level 3** header, click **Sync to default branch...**. Fetch job first, then dialog scoped to Level 3 only.
+On the **Level 3** header, click **Return to Default**. Fetch job first, then dialog scoped to Level 3 only.
 
-![Level 3 Sync to Default dialog (three merged repos)](screenshots/workspace2-tape-density-level3-sync-to-default-dialog.png)
+![Level 3 Return to Default dialog (three merged repos)](screenshots/workspace2-tape-density-level3-sync-to-default-dialog.png)
 
 Dialog details (same merged-PR pattern as Level 1 and Level 2):
 
@@ -1097,7 +1097,7 @@ Dialog details (same merged-PR pattern as Level 1 and Level 2):
 
 Click **Proceed**. Overlay **Synchronizing to default branch...**, then checkout / pull / branch cleanup for all three Level 3 repos.
 
-## After Level 3 Sync to Default - walkthrough complete
+## After Level 3 Return to Default - walkthrough complete
 
 ![All 11 repositories on main - feature complete](screenshots/workspace2-tape-density-all-repos-on-main-after.png)
 
@@ -1132,7 +1132,7 @@ Cross-repo features in GrayMoon follow one repeating pattern. **You** own review
 | **Track status** | Purple **merged**, red **closed**, green open PR badges; orange/green check badges | One grid replaces checking 11 GitHub tabs |
 | **Scoped update** | **Level N Only** rewrites `.csproj` pins for one dependency wave at a time | Consumers pick up packages their upstream level just landed on `main` - without extra commits on PRs still in review |
 | **Push + NuGet wait** | Synchronized push publishes packages level-by-level | Downstream `.csproj` updates see the correct package version on the registry |
-| **Per-level rewind** | **Sync to default branch...** on each Level N header | Every clone checks out `main`, deletes the feature branch, pulls latest - in dependency order |
+| **Per-level rewind** | **Return to Default** on each Level N header | Every clone checks out `main`, deletes the feature branch, pulls latest - in dependency order |
 | **Live CI** | **Actions** page polls GHA; Repositories shows check badges | Spot failing workflows without leaving the workspace |
 
 ### The level-by-level loop (this walkthrough)
@@ -1140,7 +1140,7 @@ Cross-repo features in GrayMoon follow one repeating pattern. **You** own review
 For each dependency level from bottom (Level 1) to top (Level 3):
 
 1. **Merge** (or close) that level's PRs in GitHub.
-2. **Rewind** that level in GrayMoon (**Sync to default branch...** on the level header).
+2. **Rewind** that level in GrayMoon (**Return to Default** on the level header).
 3. **Update the next level** - **Level N Only** from the **Push Updated** menu (or primary **Push Updated** when only the top level remains).
 4. Wait for **GHA green**, then repeat for the next level.
 
@@ -1159,7 +1159,7 @@ At the **final** level, **Push Updated** and **Level 3 Only** are the same job -
 | Manually track which of 11 repos have open PRs, merged PRs, or stale branches | One Repositories grid with PR badges, branch column, and dep badges |
 | Hand-edit `.csproj` package versions after each merge wave | **Level N Only** or **Push Updated** rewrites pins and commits in one job |
 | Push repos one-by-one; guess when NuGet packages are available | Synchronized push with NuGet wait between levels |
-| `git checkout main && git pull && git branch -d tape-density` in 11 folders | Per-level **Sync to default branch** - fetch, dialog, proceed |
+| `git checkout main && git pull && git branch -d tape-density` in 11 folders | Per-level **Return to Default** - fetch, dialog, proceed |
 | Easy to forget a repo or leave a stale feature branch | Level headers scope rewind; delete-remote cleans origin too |
 
 **Bottom line:** code review stays human. Branch creation, dependency alignment, push ordering, PR tracking, and cleanup across the whole workspace is what GrayMoon accelerates.

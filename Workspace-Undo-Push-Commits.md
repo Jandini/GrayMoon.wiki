@@ -101,4 +101,4 @@ If **main** (or your default) is protected on GitHub:
 - [Repositories - Pull / Push](Workspace-Repositories#pull--push)
 - [Repositories - Push Updated menu](Workspace-Repositories#update-vs-push-updated)
 - [Changes](Workspace-Changes) - stage and commit kept working-tree edits on a new branch
-- [Sync To Default](Workspace-Sync-to-Default) - different operation (checkout default and delete feature branch)
+- [Return to Default](Workspace-Return-to-Default) - different operation (checkout default and delete feature branch)

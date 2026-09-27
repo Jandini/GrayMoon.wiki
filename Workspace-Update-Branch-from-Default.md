@@ -113,7 +113,7 @@ Conflict detection uses git's merge exit status and porcelain status (`UU`, `AA`
 | Goal | Use |
 | --- | --- |
 | Bring feature branch up to date with latest default | **Yellow behind** -> **Update Branch** (this page) |
-| Discard feature work and return every clone to default | [Sync To Default](Workspace-Sync-to-Default) |
+| Discard feature work and return every clone to default | [Return to Default](Workspace-Return-to-Default) |
 | Pull teammate commits on the **same** branch | Red commits badge / header **Pull** - [Incoming commits](Workspace-Incoming-Commits) |
 | Only refresh remote tips without merging | Header **Fetch** |
 
@@ -127,5 +127,5 @@ Conflict detection uses git's merge exit status and porcelain status (`UU`, `AA`
 ## Related docs
 
 - [Repositories - Divergence](Workspace-Repositories#divergence-behind--ahead) - badge overview
-- [Sync To Default](Workspace-Sync-to-Default) - abandon feature branch and checkout default
+- [Return to Default](Workspace-Return-to-Default) - abandon feature branch and checkout default
 - [Switch Branch](Workspace-Switch-Branch) - checkout another existing branch without merging

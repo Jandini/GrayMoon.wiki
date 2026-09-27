@@ -10,7 +10,7 @@ Workspace: **MezzoRecovery**, a real multi-repo project. Only **MezzoRecovery** 
 | **2 - Go around with a feature branch** | Undo (keep changes), create `update-env` on MezzoRecovery only, commit, push, create PR |
 | **3 - After merge** | GitHub deletes the remote feature branch; purple **merged**; per-repo **Fetch** discovers **Local Only**; yellow **Sync to main** cleans up |
 
-Related: [Changes](Workspace-Changes) (default-branch commit warning), [Undo Push Commits](Workspace-Undo-Push-Commits), [Repository branch management](Workspace-Repository-Branch-Management) (per-repo **New Branch** / **Sync to main**), [Sync To Default](Workspace-Sync-to-Default) (merged-PR cleanup).
+Related: [Changes](Workspace-Changes) (default-branch commit warning), [Undo Push Commits](Workspace-Undo-Push-Commits), [Repository branch management](Workspace-Repository-Branch-Management) (per-repo **New Branch** / **Sync to main**), [Return to Default](Workspace-Return-to-Default) (merged-PR cleanup).
 
 ---
 
@@ -91,7 +91,7 @@ The `.env` edit is still on disk - check Changes if you want to confirm before b
 
 ### Create feature branch on MezzoRecovery only
 
-Do **not** use workspace-wide **New Branch** / **New Feature** (those touch every repo). Open the **per-repo** branch dialog: click the **Branch** cell on the MezzoRecovery row.
+Do **not** use workspace-wide **New Branch** / **Prepare Workspace** (those touch every repo). Open the **per-repo** branch dialog: click the **Branch** cell on the MezzoRecovery row.
 
 ![Per-repo Branch dialog - MezzoRecovery Locals](screenshots/workspace2-protected-branch-dialog-mezzo.png)
 
@@ -179,7 +179,7 @@ After Fetch:
 
 - **Remotes** drops to **origin/main** only (Default). `origin/update-env` is gone.
 - **Locals** keeps `update-env` (**Current**) with a yellow **Local Only** badge - local branch with no matching remote ref.
-- Footer shows yellow **Sync to main** (shortcut to per-repo Sync To Default).
+- Footer shows yellow **Sync to main** (shortcut to per-repo Return to Default).
 
 ![Remotes after Fetch: only origin/main](screenshots/workspace2-protected-remotes-after-fetch.png)
 
@@ -203,7 +203,7 @@ MezzoRecovery is back on **main** (`0.1.0-main.55`), divergence **0 | 0**, PR **
 
 ![After Sync to main: MezzoRecovery on main](screenshots/workspace2-protected-after-sync-to-main.png)
 
-Same cleanup can also use workspace **Branch** → **Sync To Default** or Level 1 rewind when many repos need it. This walkthrough used the per-repo button because only MezzoRecovery left the default branch. Full menu / level flows: [Sync to Default](Workspace-Sync-to-Default#reason-2-merged-prs-per-repo-after-github-deletes-the-remote).
+Same cleanup can also use workspace **Branch** → **Return to Default** or Level 1 rewind when many repos need it. This walkthrough used the per-repo button because only MezzoRecovery left the default branch. Full menu / level flows: [Return to Default](Workspace-Return-to-Default#reason-2-merged-prs-per-repo-after-github-deletes-the-remote).
 
 ---
 
@@ -214,7 +214,7 @@ Same cleanup can also use workspace **Branch** → **Sync To Default** or Level 
 | Default Branch Warning | GrayMoon warns before committing on default; **Proceed** still allows the local commit |
 | Protected push | Overlay shows GH013 / "must be made through a pull request"; toast **Push failed.**; local commit stays |
 | Undo Push Commits | Workspace-scoped; resets all repos with outgoing commits (one repo here is fine); **Keep changes** preserves the working tree |
-| Single-repo branch | Per-row Branch dialog **New Branch** - not workspace New Feature |
+| Single-repo branch | Per-row Branch dialog **New Branch** - not workspace Prepare Workspace |
 | Create PRs | Only repositories with commits ahead of default (and no open PR) |
 | Delete branch on merge | GitHub setting removes `origin/<feature>`; GrayMoon learns via per-repo **Fetch** |
 | **Local Only** + **Sync to main** | After Fetch, yellow **Sync to main** is the calm merged-PR cleanup for that one repo |

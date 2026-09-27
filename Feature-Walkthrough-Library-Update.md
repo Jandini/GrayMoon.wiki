@@ -13,11 +13,11 @@ See also the [Tape Density walkthrough](Feature-Walkthrough-Tape-Density) for a 
 
 Goal: create coordinated branch **`library-update`** on every repo that is **on a branch**, while **frozen tag repos are left untouched**.
 
-## Open New Feature
+## Open Prepare Workspace
 
-**Branch** caret -> **New Feature**.
+**Branch** caret -> **Prepare Workspace**.
 
-![New Feature dialog - library-update, skip tags, no update/push](screenshots/workspace2-library-update-new-feature-modal.png)
+![Prepare Workspace dialog - library-update, skip tags, no update/push](screenshots/workspace2-library-update-new-feature-modal.png)
 
 | Field | Value | Why |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Click **Create**. One job runs **Creating branches...** / **Created N of M** (br
 
 ## After branch creation
 
-![Grid after New Feature - frozen tags unchanged, branch repos on library-update](screenshots/workspace2-library-update-after-branch.png)
+![Grid after Prepare Workspace - frozen tags unchanged, branch repos on library-update](screenshots/workspace2-library-update-after-branch.png)
 
 What to verify:
 
@@ -47,7 +47,7 @@ This walkthrough separates **branch creation** from **dependency update + push**
 1. How **Skip repos on tags** limits branch scope.
 2. How **Push Updated** is the dedicated deps + synchronized push path ([phase 2](#step-2-push-the-updates)).
 
-For a single combined job, leave **Update dependencies** and **Push changes** checked ([New Feature](Workspace-New-Feature)).
+For a single combined job, leave **Update dependencies** and **Push changes** checked ([Prepare Workspace](Workspace-Prepare-Workspace)).
 
 Next: [Phase 2 - Push Updated](#step-2-push-the-updates).
 
@@ -380,21 +380,21 @@ Grid PR badges turn green `#NNN`. Frozen rows and repos with **none** stay blank
 
 ## Next step
 
-Merge PRs **by dependency level** in GitHub (Level 2 Tape / Mezzo first, then Level 3 Api / Agent / TapeTools), then per-level **Sync to default branch** - documented in [Phase 5 - Merge and Sync to Default](#step-6-merge-and-sync-back-to-default).
+Merge PRs **by dependency level** in GitHub (Level 2 Tape / Mezzo first, then Level 3 Api / Agent / TapeTools), then per-level **Return to Default** - documented in [Phase 5 - Merge and Return to Default](#step-6-merge-and-sync-back-to-default).
 
 ## Step 6: Merge and sync back to default
 
 This phase follows [Phase 4 - Create PRs](#step-5-create-pull-requests). Open PRs remain on Level 2 and Level 3; Level 1 had **no PRs** (MezzoRecovery root and Solution were on `library-update` but not ahead of default enough to need PRs).
 
-The merge workflow proceeds **by dependency level**: clean up finished levels with per-level **Sync to default branch** (rewind icon), merge PRs on GitHub for the next level, then repeat.
+The merge workflow proceeds **by dependency level**: clean up finished levels with per-level **Return to Default** (rewind icon), merge PRs on GitHub for the next level, then repeat.
 
-See also: [Sync To Default](Workspace-Sync-to-Default) (general reference).
+See also: [Return to Default](Workspace-Return-to-Default) (general reference).
 
-## Why Sync to Default matters
+## Why Return to Default matters
 
-**Sync to default branch** checks out `main`, deletes the stale feature branch locally (and on origin when **Delete remote branches** is checked), and pulls latest default. That keeps every workspace clone on a short branch list and prevents accidentally working on yesterday's feature branch after the work is done or abandoned.
+**Return to Default** checks out `main`, deletes the stale feature branch locally (and on origin when **Delete remote branches** is checked), and pulls latest default. That keeps every workspace clone on a short branch list and prevents accidentally working on yesterday's feature branch after the work is done or abandoned.
 
-Use the **Level N** header rewind (`<<` icon, tooltip **Sync to default branch...**), not the workspace-wide **Branch** caret **Sync To Default**, while Level 2 / 3 still have open PRs. Workspace-wide sync would touch every non-default repo and show red **commits will be lost** warnings for repos still ahead on `library-update`.
+Use the **Level N** header rewind (`<<` icon, tooltip **Return to Default**), not the workspace-wide **Branch** caret **Return to Default**, while Level 2 / 3 still have open PRs. Workspace-wide sync would touch every non-default repo and show red **commits will be lost** warnings for repos still ahead on `library-update`.
 
 ## Starting state (after Phase 4)
 
@@ -409,23 +409,23 @@ Use the **Level N** header rewind (`<<` icon, tooltip **Sync to default branch..
 
 Level 1 has **no PRs to merge**. The only branch repos still on `library-update` are MezzoRecovery and Solution (`0 \| 0` vs default - no unique commits, but the stale branch ref still exists locally and on origin). Tag repos are skipped automatically.
 
-## Level 1 - Sync to default (no merge step)
+## Level 1 - Return to Default (no merge step)
 
 Because Level 1 has no PRs, skip GitHub merge and go straight to rewind.
 
 ### Step 1 - Click Level 1 rewind
 
-On the **Level 1** header row, click the rewind control (**Sync to default branch...**, double `<<` arrows).
+On the **Level 1** header row, click the rewind control (**Return to Default**, double `<<` arrows).
 
-GrayMoon runs a fetch job first: **Fetching latest branch state for N repositories...** (refreshes PR records and `git fetch`). When fetch completes, the **Sync to Default** dialog opens scoped to Level 1 only.
+GrayMoon runs a fetch job first: **Fetching latest branch state for N repositories...** (refreshes PR records and `git fetch`). When fetch completes, the **Return to Default** dialog opens scoped to Level 1 only.
 
 ### Step 2 - Confirm the dialog
 
-![Level 1 Sync to Default dialog - 2 repos, no red alert](screenshots/workspace2-library-update-level1-sync-dialog.png)
+![Level 1 Return to Default dialog - 2 repos, no red alert](screenshots/workspace2-library-update-level1-sync-dialog.png)
 
 Dialog details for this run:
 
-- **Title:** Sync to Default
+- **Title:** Return to Default
 - **Lead copy:** *This will sync 2 repositories to their default branch: checkout default, remove the current branch locally, and pull.*
 - **Repo list:** `MezzoRecovery` and `MezzoRecovery.Solution`, both leaving `library-update` with gray **remote** badge (`origin/library-update` will be deleted)
 - **No red alert** - neither repo is ahead of default with unmerged commits
@@ -435,7 +435,7 @@ Dialog details for this run:
 
 Click **Proceed**. Overlay: **Synchronizing to default branch...**, then per-repo git steps (remote delete, fetch --prune, checkout `main`, delete local branch, pull).
 
-### Step 3 - After Level 1 Sync to Default
+### Step 3 - After Level 1 Return to Default
 
 ![After Level 1 sync - MezzoRecovery and Solution on main](screenshots/workspace2-library-update-after-level1-sync.png)
 
@@ -466,14 +466,14 @@ GrayMoon runs **locally** on your machine (App + Agent). GitHub cannot send webh
 | Trigger | Scope | Calls GitHub PR API? | Notes |
 | --- | --- | --- | --- |
 | **Hover PR badge** | One repo | Yes | Fastest manual check. Throttled to once per repo every 10 seconds. Also refreshes mergeability tint on open PRs. |
-| **Level N `<<` Sync to default** | Repos in that level | Yes | Runs **before** the fetch job and dialog. Grid badges update immediately - **no need to hover or wait** before clicking rewind after a merge. See [Sync to Default](Workspace-Sync-to-Default#refreshing-pr-status). |
-| **Branch -> Sync To Default** | Every non-default repo | Yes | Part of the workspace-wide fetch prep before that dialog opens. |
+| **Level N `<<` Return to Default** | Repos in that level | Yes | Runs **before** the fetch job and dialog. Grid badges update immediately - **no need to hover or wait** before clicking rewind after a merge. See [Return to Default](Workspace-Return-to-Default#refreshing-pr-status). |
+| **Branch -> Return to Default** | Every non-default repo | Yes | Part of the workspace-wide fetch prep before that dialog opens. |
 | **Header Sync** (Sync menu, not Fetch) | All repos (or level via sync icon) | Yes | Full git sync plus persist; refreshes PR records as each row is updated. Heavier than hover or per-level rewind. |
 | **F5 (reload page)** | Whole page | No | Re-reads **last persisted** PR rows from SQLite. Does not call GitHub unless something else already saved fresh state. |
 | **Header Fetch** | All repos | No | `git fetch` plus reload from DB only - **does not** refresh PR badges from GitHub. |
 | **After Create PRs** | Repos just created | Yes | Automatic refresh when the bulk create job finishes. |
 
-**Typical merge workflow:** merge on GitHub, then click **Level N** header **Sync to default branch...** (`<<`). That click refreshes PR status for the level **and** opens the rewind dialog - you do not need a separate hover or F5 step first. Use **hover** when you only want to confirm one badge without starting sync. Reserve full header **Sync** when you need git state refreshed everywhere, not just PR colors.
+**Typical merge workflow:** merge on GitHub, then click **Level N** header **Return to Default** (`<<`). That click refreshes PR status for the level **and** opens the rewind dialog - you do not need a separate hover or F5 step first. Use **hover** when you only want to confirm one badge without starting sync. Reserve full header **Sync** when you need git state refreshed everywhere, not just PR colors.
 
 General reference: [Pull request badge - refreshing status](Workspace-Repositories#refreshing-pr-status).
 
@@ -493,17 +493,17 @@ Hover **#53** on Mezzo the same way. Both Level 2 rows show **merged**:
 
 ![Both Level 2 repos merged after hover refresh](screenshots/workspace2-library-update-level2-both-merged-after-hover.png)
 
-Local clones are still on **`library-update`** until you run per-level Sync to Default - merged on GitHub is not the same as checked out on `main` locally.
+Local clones are still on **`library-update`** until you run per-level Return to Default - merged on GitHub is not the same as checked out on `main` locally.
 
-## Level 2 - Sync to default (after PRs merged)
+## Level 2 - Return to Default (after PRs merged)
 
-After merging **#40** and **#53** on GitHub, click **Level 2** header rewind (**Sync to default branch...**, `<<` icon). You do **not** need to hover the PR badges or press F5 first - the click refreshes PR status for every repo in Level 2 from GitHub, then runs the fetch job and opens the dialog.
+After merging **#40** and **#53** on GitHub, click **Level 2** header rewind (**Return to Default**, `<<` icon). You do **not** need to hover the PR badges or press F5 first - the click refreshes PR status for every repo in Level 2 from GitHub, then runs the fetch job and opens the dialog.
 
 If you already hovered and see purple **merged**, the rewind click still works the same way.
 
 GrayMoon fetch job next, then dialog scoped to Level 2 only:
 
-![Level 2 Sync to Default dialog - Tape and Mezzo leaving library-update](screenshots/workspace2-library-update-level2-sync-dialog.png)
+![Level 2 Return to Default dialog - Tape and Mezzo leaving library-update](screenshots/workspace2-library-update-level2-sync-dialog.png)
 
 Dialog details:
 
@@ -515,7 +515,7 @@ Dialog details:
 
 Click **Proceed**. Overlay **Synchronizing to default branch...**, then checkout `main`, delete local feature branch, pull.
 
-### After Level 2 Sync to Default
+### After Level 2 Return to Default
 
 ![After Level 2 sync - Tape and Mezzo on main, Level 3 unchanged](screenshots/workspace2-library-update-after-level2-sync.png)
 
@@ -593,7 +593,7 @@ GrayMoon does not merge for you. When checks are green:
 1. Open each Level 3 PR via the row badge (**#43**, **#67**, **#38**) or hover **3 repositories** on the Level 3 header -> **Open in GitHub...** -> **Pull Requests** ([level header menu](Workspace-Repositories#open-in-github-level-header)).
 2. Merge each PR on GitHub (all three carry dependency work plus the deps alignment commit from **Level 3 Only**).
 
-Refresh the grid - hover PR badges, **F5**, header **Sync**, or **Level 3** header **Sync to default branch...** (`<<`). See [Refreshing PR status](#refreshing-pr-status-after-github-merge). GrayMoon paints **purple merged** on Api, TapeTools, and Agent. All three rows still show branch **`library-update`** locally until you run **Level 3** header rewind.
+Refresh the grid - hover PR badges, **F5**, header **Sync**, or **Level 3** header **Return to Default** (`<<`). See [Refreshing PR status](#refreshing-pr-status-after-github-merge). GrayMoon paints **purple merged** on Api, TapeTools, and Agent. All three rows still show branch **`library-update`** locally until you run **Level 3** header rewind.
 
 ![Level 3 after GitHub merge - still on library-update locally](screenshots/workspace2-library-update-level3-merged-after-refresh.png)
 
@@ -608,9 +608,9 @@ That mixed state is correct. Merged PRs are finished on GitHub; local clones sti
 
 ## Level 3 rewind - fetch, then dialog
 
-On the **Level 3** header, click **Sync to default branch...** (`<<`). Same pattern as Level 1 and Level 2: PR refresh for the level first, then fetch job, then dialog scoped to Level 3 only. You do **not** need to hover badges before clicking - the rewind click refreshes PR status from GitHub automatically.
+On the **Level 3** header, click **Return to Default** (`<<`). Same pattern as Level 1 and Level 2: PR refresh for the level first, then fetch job, then dialog scoped to Level 3 only. You do **not** need to hover badges before clicking - the rewind click refreshes PR status from GitHub automatically.
 
-![Level 3 Sync to Default dialog - three merged repos leaving library-update](screenshots/workspace2-library-update-level3-sync-dialog.png)
+![Level 3 Return to Default dialog - three merged repos leaving library-update](screenshots/workspace2-library-update-level3-sync-dialog.png)
 
 Dialog details (same merged-PR pattern as Level 1 and Level 2):
 
@@ -622,7 +622,7 @@ Dialog details (same merged-PR pattern as Level 1 and Level 2):
 
 Click **Proceed**. Overlay **Synchronizing to default branch...**, then per-repo checkout / pull / branch cleanup for all three Level 3 repos.
 
-## After Level 3 Sync to Default - walkthrough complete
+## After Level 3 Return to Default - walkthrough complete
 
 ![All 11 repositories on main or tags - library-update feature complete](screenshots/workspace2-library-update-all-repos-on-main-after.png)
 
@@ -652,11 +652,11 @@ Cross-repo dependency updates in GrayMoon follow one repeating pattern. **You** 
 
 | Step | GrayMoon action | This walkthrough |
 | --- | --- | --- |
-| **New Feature** | Branch creation with **Skip repos on tags** | `library-update` on 7 branch repos; 4 tag repos frozen |
+| **Prepare Workspace** | Branch creation with **Skip repos on tags** | `library-update` on 7 branch repos; 4 tag repos frozen |
 | **Push Updated** | Deps rewrite + synchronized push | Initial partial push; recovery after TapeImage **0.2.0** upgrade |
 | **Create PRs** | Batched PR creation | Five PRs for Level 2 / 3 |
 | **Scoped update** | **Level 3 Only** between merge waves | One deps commit on Api / TapeTools / Agent before Level 3 merge |
-| **Per-level rewind** | **Sync to default branch...** on each Level N header | Level 1 (2 repos), Level 2 (2 repos), Level 3 (3 repos) |
+| **Per-level rewind** | **Return to Default** on each Level N header | Level 1 (2 repos), Level 2 (2 repos), Level 3 (3 repos) |
 | **Track status** | Purple **merged**, green checks, PR refresh on rewind click | No separate hover step needed before Level 3 rewind |
 
 ### The level-by-level loop (library-update)
@@ -664,7 +664,7 @@ Cross-repo dependency updates in GrayMoon follow one repeating pattern. **You** 
 For each dependency level from bottom (Level 1) to top (Level 3):
 
 1. **Merge** (or skip when no PRs) that level's work in GitHub.
-2. **Rewind** that level in GrayMoon (**Sync to default branch...** on the level header).
+2. **Rewind** that level in GrayMoon (**Return to Default** on the level header).
 3. **Update the next level** - **Level N Only** from the **Push Updated** menu while lower levels still have open PRs; primary **Push Updated** (or **Level 3 Only**, equivalent) when only the top level remains.
 4. Wait for **GHA green**, then repeat for the next level.
 
@@ -683,7 +683,7 @@ At the **final** level, **Push Updated** and **Level 3 Only** are the same job -
 | Manually track which of 11 repos have open PRs, merged PRs, or stale branches | One Repositories grid with PR badges, branch column, and dep badges |
 | Hand-edit `.csproj` package versions after each merge wave | **Level N Only** or **Push Updated** rewrites pins and commits in one job |
 | Push repos one-by-one; guess when NuGet packages are available | Synchronized push with NuGet wait between levels |
-| `git checkout main && git pull && git branch -d library-update` in 11 folders | Per-level **Sync to default branch** - fetch, dialog, proceed |
+| `git checkout main && git pull && git branch -d library-update` in 11 folders | Per-level **Return to Default** - fetch, dialog, proceed |
 | Easy to forget a repo or leave a stale feature branch | Level headers scope rewind; delete-remote cleans origin too |
 
 **Bottom line:** code review stays human. Branch creation, dependency alignment, push ordering, PR tracking, and cleanup across the whole workspace is what GrayMoon accelerates.

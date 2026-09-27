@@ -2,7 +2,7 @@ Open this from **Repositories**: click the **dependencies** badge on a repositor
 
 **Custom dependencies** are user-declared ordering edges between workspace repositories. They are merged with csproj `PackageReference` edges (and version-file token edges, when configured) before Kahn's level sort. Use them when a repo has **no package reference** to another workspace repo, but you still want it to wait on that repo for Update, synchronized Push, and PR merge order.
 
-Typical reason: bubble a repo that holds documentation, solution/config files, or release metadata to a **higher** level so its feature-branch PRs close **last**. Merge / Sync To Default still walks **lowest level first**, then higher levels - packages and libraries land before consumers, and the bubbled repo lands after everything it depends on.
+Typical reason: bubble a repo that holds documentation, solution/config files, or release metadata to a **higher** level so its feature-branch PRs close **last**. Merge / Return to Default still walks **lowest level first**, then higher levels - packages and libraries land before consumers, and the bubbled repo lands after everything it depends on.
 
 Walkthrough workspace: **MezzoRecovery**, a real multi-repo project used throughout these docs.
 
@@ -55,7 +55,7 @@ A self-token like `APP_VERSION={MezzoRecovery}` does **not** appear as a row (no
 GrayMoon orders multi-repo work by dependency level:
 
 1. Update / Push wait level-by-level (packages publish before consumers restore).
-2. Feature walkthroughs and Sync To Default prefer closing or rewinding **from lowest level to highest**.
+2. Feature walkthroughs and Return to Default prefer closing or rewinding **from lowest level to highest**.
 
 A documentation or **Solution** repo often has no `PackageReference` to Api or tools, so it wrongly sits on Level 1 next to libraries. Declaring "Solution depends on Api" (or on another high-level consumer) moves Solution **above** that consumer so its PR is last.
 
@@ -88,7 +88,7 @@ Re-open Solution's dialog: **Api** stays checked, checkbox **enabled**, no **`pr
 
 ![Solution dialog after save - custom Api still checked](screenshots/workspace2-custom-deps-solution-after-dialog.png)
 
-With this edge, synchronized push and level Sync To Default treat Solution as waiting on Api's level. On a feature branch, close PRs Level 1 → 2 → 3 → **4** so Solution (config / docs / version files) merges last.
+With this edge, synchronized push and level Return to Default treat Solution as waiting on Api's level. On a feature branch, close PRs Level 1 → 2 → 3 → **4** so Solution (config / docs / version files) merges last.
 
 ## What custom dependencies are not
 
@@ -101,6 +101,6 @@ With this edge, synchronized push and level Sync To Default treat Solution as wa
 - [Files / version files](Workspace-Files) - pin files, `{repo}` patterns, **Update**, **`file`** edges
 - [Dependencies graph](Workspace-Dependencies) - visual graph of the same merged edges
 - [Repositories - Dependencies badge](Workspace-Repositories#dependencies-badge) - badge click opens this dialog
-- [Sync To Default](Workspace-Sync-to-Default) - level order when discarding feature branches
+- [Return to Default](Workspace-Return-to-Default) - level order when discarding feature branches
 - [Update / Push Updated](Workspace-Repositories#update-vs-push-updated) - level-by-level package publish wait
 - Known issue: the dependency badge can show "2 of 1" when a version file references its own repository.

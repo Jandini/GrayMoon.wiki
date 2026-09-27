@@ -241,7 +241,7 @@ Commit from Changes (or a Repositories file-version commit flow) only if you wan
 | --- | --- |
 | Files **Update** | All configured files in the workspace; no commit |
 | Repositories red file-dep badge click | Per-repo update; optional commit modal |
-| Update / Push Updated / New Feature orchestration | Can refresh file versions as part of the larger job when configured |
+| Update / Push Updated / Prepare Workspace orchestration | Can refresh file versions as part of the larger job when configured |
 
 Automatic **checks** (badge / tooltip refresh) run via `CheckAndPersistFileVersionStatusAsync` after configure, after Update, and on workspace sync paths - concurrent checks for the same workspace coalesce onto one in-flight run.
 
@@ -256,7 +256,7 @@ Pin `docker/.env` (or compose override env) so image tags track workspace SemVer
 ### More uses
 
 1. **Multi-service pin file** - one `.env` or `versions.json` can reference many workspace repos; one Update refreshes all tokens.
-2. **Level ordering without packages** - a host/docs/deploy repo that does not PackageReference Api still waits on Api when file tokens say so (PR close / Sync To Default / synchronized push order).
+2. **Level ordering without packages** - a host/docs/deploy repo that does not PackageReference Api still waits on Api when file tokens say so (PR close / Return to Default / synchronized push order).
 3. **Release metadata** - VERSION files, Helm values, installer manifests that embed SemVer strings.
 4. **Safe local trial** - Update writes the working tree only; review on Changes before committing.
 5. **Drift visibility** - red file-dep badge + tooltip shows exact `current -> expected` per token.

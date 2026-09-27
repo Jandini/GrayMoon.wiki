@@ -95,7 +95,7 @@ Unlike [Update branch from default](Workspace-Update-Branch-from-Default) (which
 | Bring local branch up to date with **upstream** (same branch tip on origin) | Red commits badge or header **Pull** (this page) |
 | Merge latest **default** into a **feature** branch | Yellow divergence **behind** -> [Update branch from default](Workspace-Update-Branch-from-Default) |
 | Only refresh remote tips / counts | Header **Fetch** or **Sync** |
-| Discard feature work and return to default | [Sync To Default](Workspace-Sync-to-Default) |
+| Discard feature work and return to default | [Return to Default](Workspace-Return-to-Default) |
 
 ## Prerequisites
 

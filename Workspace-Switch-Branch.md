@@ -2,22 +2,22 @@ Open this from **Repositories**: header **Branch** caret, **Switch Branch**.
 
 One list. One **Check out**. Every repository in the workspace moves to the same branch. That is the point: you do not walk the grid checking out 11 repos by hand.
 
-It shares a dialog with [New Branch](Workspace-New-Branch) (two tabs). It does **not** create a branch, rewrite `.csproj` files, or push. For branch + update + synchronized push, use [New Feature](Workspace-New-Feature).
+It shares a dialog with [New Branch](Workspace-New-Branch) (two tabs). It does **not** create a branch, rewrite `.csproj` files, or push. For branch + update + synchronized push, use [Prepare Workspace](Workspace-Prepare-Workspace).
 
 On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret opens:
 
 ![Branch menu with Switch Branch](screenshots/workspace2-switch-branch-menu.png)
 
-- **New Feature** - [New Feature](Workspace-New-Feature).
+- **Prepare Workspace** - [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - [New Branch](Workspace-New-Branch).
 - **Switch Branch** - this tab.
-- **Create PRs...** / **Sync To Default** - not this dialog. Sync To Default is [Sync to Default](Workspace-Sync-to-Default).
+- **Create PRs...** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
 
 The primary **Branch** button opens the same dialog on **New Branch**. Click **Switch Branch** in the caret, or switch tabs after it is open.
 
 ## Jumping from one branch to another
 
-After [New Feature](Workspace-New-Feature) created `new-feature-demo`, every MezzoRecovery repo sat on that one branch. Versions include the branch name. Level 2 / 3 are ahead of `main` with yellow **create** (PR). Commits badges are green `↑0 ↓0` (already pushed). Header **Push** is outline.
+After [Prepare Workspace](Workspace-Prepare-Workspace) created `new-feature-demo`, every MezzoRecovery repo sat on that one branch. Versions include the branch name. Level 2 / 3 are ahead of `main` with yellow **create** (PR). Commits badges are green `↑0 ↓0` (already pushed). Header **Push** is outline.
 
 ![On new-feature-demo across the workspace](screenshots/workspace2-on-new-feature-demo.png)
 
@@ -45,7 +45,7 @@ Same path works for `main` (Default). Select it, **Check out**, every repo is on
 
 ![After Switch Branch to main](screenshots/workspace2-switched-to-main.png)
 
-After landing on default, a full **Sync** is a good idea before [New Feature](Workspace-New-Feature) so remote tips and `.csproj` scans match `origin/main`.
+After landing on default, a full **Sync** is a good idea before [Prepare Workspace](Workspace-Prepare-Workspace) so remote tips and `.csproj` scans match `origin/main`.
 
 ## Conditions
 
@@ -95,7 +95,7 @@ On a tag, the row click opens that per-repo dialog on **Tags**. The `upgrade` PR
 
 ## What Check out does not do
 
-- It does not create a new branch name (use [New Branch](Workspace-New-Branch) or [New Feature](Workspace-New-Feature)).
+- It does not create a new branch name (use [New Branch](Workspace-New-Branch) or [Prepare Workspace](Workspace-Prepare-Workspace)).
 - It does not bump package / file versions or commit.
 - It does not push, and it does not open PRs.
 - It does not reset or delete the branch you left. That branch stays in the common list so you can jump back.

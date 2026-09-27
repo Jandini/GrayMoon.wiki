@@ -2,7 +2,7 @@ Open this from **Repositories**: header **Sync** caret -> **Restore**.
 
 GrayMoon runs a forced, cache-bypassing `dotnet restore` across workspace `.csproj` files so local NuGet state matches the package versions GrayMoon just wrote into those projects. That matters because IDEs and plain `dotnet restore` often keep serving **cached** packages until you reload the project manually.
 
-Manual **Restore** is always available from the Sync menu. The same restore engine also runs **automatically** during synchronized **Push Updated**, **New Feature**, and **Push** when dependency levels advance.
+Manual **Restore** is always available from the Sync menu. The same restore engine also runs **automatically** during synchronized **Push Updated**, **Prepare Workspace**, and **Push** when dependency levels advance.
 
 ## Where it is in the UI
 
@@ -73,7 +73,7 @@ That is why restore runs **after dependency update commits** and **before each s
 
 ## When Restore runs automatically
 
-You do not need to click **Restore** after **Push Updated** or **New Feature** if synchronized push completes normally. The push orchestrator invokes restore per dependency level.
+You do not need to click **Restore** after **Push Updated** or **Prepare Workspace** if synchronized push completes normally. The push orchestrator invokes restore per dependency level.
 
 ### Synchronized push (level-by-level)
 
@@ -87,13 +87,13 @@ Restore branch inside the level loop (`WorkspacePushService`):
 
 | Condition | Method | What gets restored |
 | --- | --- | --- |
-| Push follows **Update** / **New Feature** (`syncedRepoIds` passed) | `RestoreUpdatedReposAtLevelAsync` | `.csproj` files in repos at this level whose dependency versions were just rewritten and committed |
+| Push follows **Update** / **Prepare Workspace** (`syncedRepoIds` passed) | `RestoreUpdatedReposAtLevelAsync` | `.csproj` files in repos at this level whose dependency versions were just rewritten and committed |
 | **Plain synchronized Push** (no prior update in the same job) | `TryRestoreReposAtLevelAsync` | Consumer projects at this level that reference workspace packages from other repos in the batch (cross-repo edges from `ProjectDependencies`) |
 
 Workflows that pass `syncedRepoIds` into push:
 
 - Header **Push Updated** (and **Level N Only** variants) - `WorkspaceRepositories.Update.cs`
-- **New Feature** - `WorkspaceRepositories.NewFeature.cs`
+- **Prepare Workspace** - `WorkspaceRepositories.PrepareWorkspace.cs`
 
 ### Fallback after synchronized push is unavailable
 
@@ -107,7 +107,7 @@ Plain header **Push** without a preceding update uses synchronized push when con
 | --- | --- | --- |
 | **Restore** (Sync menu) | Manual | Any time |
 | **Push Updated** / **Level N Only** | Yes | Before each level push (after NuGet wait) |
-| **New Feature** | Yes | Before each level push (after NuGet wait) |
+| **Prepare Workspace** | Yes | Before each level push (after NuGet wait) |
 | **Push** (synchronized) | Yes | Before each level push |
 | **Push** (non-synchronized fallback) | No | - |
 | **Update** only (no push) | No | Run **Restore** yourself if needed |
@@ -143,6 +143,6 @@ Manual restore targets **all** non-tag-pinned tracked projects in the workspace 
 
 - [Repositories - Sync menu](Workspace-Repositories#sync-split) - Fetch / Sync / Restore overview
 - [Push Updated](Workspace-Repositories#push-updated) - update + synchronized push (automatic restore between levels)
-- [New Feature](Workspace-New-Feature) - branch + update + push
+- [Prepare Workspace](Workspace-Prepare-Workspace) - branch + update + push
 - [Packages](Workspace-Packages) - registry mapping and connector role during push wait
 - [Dependencies](Workspace-Dependencies) - dependency levels that drive push ordering

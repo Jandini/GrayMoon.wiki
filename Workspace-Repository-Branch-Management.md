@@ -6,7 +6,7 @@ This dialog manages **one repository** at a time. It is separate from workspace-
 | --- | --- | --- |
 | **One repo** | Click the **Branch** cell on a row | This page |
 | **All repos** | Header **Branch** caret -> **Switch Branch** / **New Branch** | [Switch Branch](Workspace-Switch-Branch), [New Branch](Workspace-New-Branch) |
-| **Feature workflow** | Header **Branch** caret -> **New Feature** | [New Feature](Workspace-New-Feature) |
+| **Prepare Workspace workflow** | Header **Branch** caret -> **Prepare Workspace** | [Prepare Workspace](Workspace-Prepare-Workspace) |
 
 Walkthrough repos on **MezzoRecovery** (a real multi-repo project): **MezzoRecovery.TapeImage** and **MezzoRecovery.TapeDrive** (tag **0.1.0**); **MezzoRecovery.Website** and **MezzoRecovery.DockerBase** (GitHub release tag **1.0.0**).
 
@@ -33,7 +33,7 @@ What you see:
 | Trash icon | Delete this **local** branch (inline confirmation) |
 | **Fetch** | `git fetch` for this repo only; refreshes local, remote, and tag lists |
 | **Check out** | Check out the selected local branch. Disabled when **Current** is selected. |
-| **Sync to {default}** | Yellow footer button when the **Current** local branch has no matching remote (**Local Only**). Shortcut to per-repo Sync To Default - common after GitHub deletes the head branch on PR merge. Walkthrough: [Protected branch and push failure](Workspace-Protected-Branch-and-Push-Failure#part-3---after-merge-fetch-then-sync-to-main) |
+| **Sync to {default}** | Yellow footer button when the **Current** local branch has no matching remote (**Local Only**). Shortcut to per-repo Return to Default - common after GitHub deletes the head branch on PR merge. Walkthrough: [Protected branch and push failure](Workspace-Protected-Branch-and-Push-Failure#part-3---after-merge-fetch-then-sync-to-main) |
 
 Local list in this run: `main` (**Current**), `agent-limit`, `read-error`.
 
@@ -113,9 +113,9 @@ Earlier snapshot with only TapeDrive and TapeImage on **0.1.0**:
 
 | Action | Tagged repo behavior |
 | --- | --- |
-| **New Feature** / **New Branch** / **Switch Branch** | Skipped (`Skip repos on tags` when the footer checkbox applies, or filtered out of batch lists) |
+| **Prepare Workspace** / **New Branch** / **Switch Branch** | Skipped (`Skip repos on tags` when the footer checkbox applies, or filtered out of batch lists) |
 | **Update** / **Push Updated** / **Push** | Excluded from rewrite and push sets |
-| **Sync to Default** (level or workspace) | Skipped |
+| **Return to Default** (level or workspace) | Skipped |
 | **Level header** icons (rewind, sync commits, open PR, sync level) | Disabled when **every** repo in that level is on a tag |
 
 Other repos still on `main` (e.g. **MezzoRecovery** at Level 1, Level 2/3 packages) continue to show full divergence, PR, and commit badges. Freezing is per-repo, not workspace-wide.
@@ -250,6 +250,6 @@ Remote delete is useful after a merged PR when `origin/feature-x` still exists. 
 | Workspace grid, Branch column | [Repositories](Workspace-Repositories) |
 | Switch all repos to a common branch | [Switch Branch](Workspace-Switch-Branch) |
 | Create branch in all repos | [New Branch](Workspace-New-Branch) |
-| Feature branch + deps + push | [New Feature](Workspace-New-Feature) |
-| Abandon feature branch / rewind to default | [Sync to Default](Workspace-Sync-to-Default) |
+| Feature branch + deps + push | [Prepare Workspace](Workspace-Prepare-Workspace) |
+| Abandon feature branch / rewind to default | [Return to Default](Workspace-Return-to-Default) |
 | **Single-repo tabs, checkout, delete, tags, frozen** | **This page** |

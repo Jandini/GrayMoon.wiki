@@ -11,7 +11,7 @@ Welcome to the **GrayMoon** user guide. GrayMoon helps .NET teams work across ma
 | Go from a clean install to a cloned workspace | [Getting Started](Getting-Started) |
 | Learn the shared UI (sidebar, search, overlays, notifications) | [Layout](Layout) and [Shared Chrome](Shared-Chrome) |
 | Work inside a workspace (branches, updates, push, pull requests, Actions) | [Workspace Overview](Workspace-Overview) |
-| Follow a complete real-world example | [Feature Walkthrough: Tape Density](Feature-Walkthrough-Tape-Density) or [Feature Walkthrough: Library Update](Feature-Walkthrough-Library-Update) |
+| Follow a complete real-world example | [Walkthrough: Tape Density](Feature-Walkthrough-Tape-Density) or [Walkthrough: Library Update](Feature-Walkthrough-Library-Update) |
 
 ## What a workspace looks like
 
@@ -45,6 +45,6 @@ You also need **working connectors** (GitHub, and NuGet if you publish packages)
 
 **Inside a workspace**: [Repositories](Workspace-Repositories) - [Changes](Workspace-Changes) - [Projects](Workspace-Projects) - [Packages](Workspace-Packages) - [Files](Workspace-Files) - [Dependencies](Workspace-Dependencies) - [Actions](Workspace-Actions)
 
-**Common workflows**: [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [New Feature](Workspace-New-Feature) - [Sync to Default](Workspace-Sync-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
+**Common workflows**: [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [Prepare Workspace](Workspace-Prepare-Workspace) - [Return to Default](Workspace-Return-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
 
 Use the sidebar on the right to jump straight to any page. Every page includes real screenshots from a running GrayMoon instance.

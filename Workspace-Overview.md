@@ -24,8 +24,8 @@ Examples in these pages use **GrayMoon** (a small two-repo workspace) and **Mezz
 | Bring a feature branch up to date with default | [Update branch from default](Workspace-Update-Branch-from-Default) |
 | Pull incoming commits | [Incoming commits](Workspace-Incoming-Commits) |
 | Declare extra ordering edges | [Custom dependencies](Workspace-Custom-Dependencies) |
-| Branch + optional update + push in one wizard | [New Feature](Workspace-New-Feature) |
-| After merge: return everyone to default | [Sync to Default](Workspace-Sync-to-Default) |
+| Branch + optional update + push in one wizard | [Prepare Workspace](Workspace-Prepare-Workspace) |
+| After merge: return everyone to default | [Return to Default](Workspace-Return-to-Default) |
 | Reset local outgoing commits before push | [Undo Push Commits](Workspace-Undo-Push-Commits) |
 | Leave a tag pin and return to main | [Checkout from tags](Workspace-Checkout-from-Tags) |
 | Notice a newer tag and upgrade the pin | [Tag upgrade](Workspace-Tag-Upgrade) |
