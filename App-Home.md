@@ -26,28 +26,28 @@ Each tile has an icon, title, one-line description, and a button.
 - Description: "Group repositories into workspaces for quick access."
 - Button: **Manage Workspaces** (blue) -> `/workspaces`
 
-### Agent
+### Worker
 
-- Description: "Install, update, or uninstall the GrayMoon Agent service."
-- Button label and color depend on agent connection (same meaning as the [agent status badge](Shared-Chrome#agent-status-badge)):
+- Description: "Install, update, or uninstall the GrayMoon Worker service."
+- Button label and color depend on worker connection (same meaning as the [worker status badge](Shared-Chrome#worker-status-badge)):
 
-| Agent state | Button text | Button color |
+| Worker state | Button text | Button color |
 | --- | --- | --- |
-| Online | Manage Agent | blue (primary) |
-| Version mismatch | Upgrade Agent | red |
-| Offline / connecting / anything else | Install Agent | red |
+| Online | Manage Worker | blue (primary) |
+| Version mismatch | Upgrade Worker | red |
+| Offline / connecting / anything else | Install Worker | red |
 
-When the Agent is not installed, Home looks like this (red **Install Agent**, red **offline** badge):
+When the Worker is not installed, Home looks like this (red **Install Worker**, red **offline** badge):
 
-![Home with Install Agent](screenshots/home-install-agent.png)
+![Home with Install Worker](screenshots/home-install-agent.png)
 
-When the Agent is connected but its version does not match the App, the tile is red **Upgrade Agent** and the top-bar badge is red **update**:
+When the Worker is connected but its version does not match the App, the tile is red **Upgrade Worker** and the top-bar badge is red **update**:
 
-![Home with Upgrade Agent](screenshots/home-upgrade-agent.png)
+![Home with Upgrade Worker](screenshots/home-upgrade-agent.png)
 
-**Upgrade Agent** goes to `/agent` (Update tab). Clicking the **update** badge starts a self-update instead of navigating - see [Agent - Self-update from the badge](App-Agent#self-update-from-the-badge).
+**Upgrade Worker** goes to `/worker` (Update tab). Clicking the **update** badge starts a self-update instead of navigating - see [Worker - Self-update from the badge](App-Worker#self-update-from-the-badge).
 
-- Click the tile -> `/agent`
+- Click the tile -> `/worker`
 
 ### Connectors
 
@@ -61,4 +61,4 @@ When the Agent is connected but its version does not match the App, the tile is 
 - Description: "Fetch and review repositories available from your connectors."
 - Button: **View Repositories** (blue) -> `/repositories`
 
-The tiles sit in a two-row layout: banner + Workspaces on the first row, Agent / Connectors / Repositories on the second.
+The tiles sit in a two-row layout: banner + Workspaces on the first row, Worker / Connectors / Repositories on the second.

@@ -14,7 +14,7 @@ The left sidebar is always present. Collapsing it (icons only) is documented wit
 | Workspaces | grid | `/workspaces` |
 | Repositories | GitHub octocat | `/repositories` |
 | Connectors | plug | `/connectors` |
-| Agent | CPU | `/agent` |
+| Worker | CPU | `/worker` |
 | Settings | gear | `/settings` |
 
 - **Workspace items** (when URL is `/workspaces/{id}` or a nested workspace path). Labels in the sidebar are short; tooltips/aria still use the full names:
@@ -40,29 +40,29 @@ Right of the content area:
 - **Workspace title** (workspace pages only) - large clickable name of the current workspace. Tooltip is the workspace name. Clicking it goes to the Workspaces list (`/workspaces`). Aria label: "Go to Workspaces".
 - **GitHub link** - GitHub icon linking to `https://github.com/Jandini/GrayMoon` (new tab).
 - **App version** - informational version string next to the GitHub icon (for example `0.1.0-upstream-fix.261`).
-- **Agent status badge** - see below.
+- **Worker status badge** - see below.
 
 GrayMoon Desktop can hide this entire top bar (tray toggle). That control is not in the web UX. The sidebar brand row stays in the DOM and is hidden with CSS (`page--topbar-hidden`) when the desktop top bar is off. See [Layout](Layout).
 
-## Agent status badge
+## Worker status badge
 
-Always visible in the top-right. Clicking it usually navigates to `/agent`.
+Always visible in the top-right. Clicking it usually navigates to `/worker`.
 
 | State | Badge text | Color | Click |
 | --- | --- | --- | --- |
-| Online, idle | `online` | green | Go to Agent page |
-| Online, jobs queued | `running` | green | Go to Agent page |
-| Connecting | `connecting` | gray | Go to Agent page |
-| Offline | `offline` | red | Go to Agent page |
-| Version mismatch | `update` | red | Starts an in-place agent self-update (does not navigate first). See [Agent - Self-update from the badge](App-Agent#self-update-from-the-badge). |
+| Online, idle | `online` | green | Go to Worker page |
+| Online, jobs queued | `running` | green | Go to Worker page |
+| Connecting | `connecting` | gray | Go to Worker page |
+| Offline | `offline` | red | Go to Worker page |
+| Version mismatch | `update` | red | Starts an in-place worker self-update (does not navigate first). See [Worker - Self-update from the badge](App-Worker#self-update-from-the-badge). |
 | Update in progress | `updating` | blue | Disabled visually while the update command runs |
 
 Tooltips:
 
-- Online: "Agent connection status: online" or "Agent is running tasks"
+- Online: "Worker connection status: online" or "Worker is running tasks"
 - Offline / connecting: matching connection status
-- Version mismatch: "Agent version mismatch. Agent version: {semver}. Click to update."
-- If self-update fails: error toast "Agent update failed." then navigate to `/agent`
+- Version mismatch: "Worker version mismatch. Worker version: {semver}. Click to update."
+- If self-update fails: error toast "Worker update failed." then navigate to `/worker`
 
 ## Filter search (shared)
 
@@ -108,7 +108,7 @@ Short bubble at the edge of the viewport.
 
 - Normal messages auto-hide after **2.5 s**.
 - Error messages (red styling) auto-hide after **6 s**.
-- Used for clipboard failures, agent update failure, file-version updates, and similar one-shot feedback.
+- Used for clipboard failures, worker update failure, file-version updates, and similar one-shot feedback.
 
 ## Loading overlay
 
@@ -118,14 +118,14 @@ What the user sees:
 
 - Centered spinner and a status message (for example "Fetching repositories...", "Fetched 12 repositories", "Loading workspace...").
 - Optional **Abort** button when the operation can be cancelled.
-- Optional live **command terminal** (left/top of overlay): lines prefixed `[agent]` (or another stream label). Line kinds:
+- Optional live **command terminal** (left/top of overlay): lines prefixed `[worker]` (or another stream label). Line kinds:
   - command lines
   - stdout (green or yellow depending on Settings)
   - stderr / errors stay red
 - Terminal visibility toggle: terminal icon next to the GrayMoon brand on the overlay. On by default if Settings "Show command terminal by default" is on.
 - **Rabbit** button (bottom of overlay) toggles a Matrix-rain background vs a simple dim overlay.
 - Backdrop is translucent or solid black depending on Settings "Transparent loading overlay".
-- While a job is running, navigating away and back to the **same URL path** still shows this overlay (jobs are keyed by path). A pending-agent-task count in the workspace Repositories header also appears: "Agent is completing N task(s)" with a small spinner if the overlay is not already visible.
+- While a job is running, navigating away and back to the **same URL path** still shows this overlay (jobs are keyed by path). A pending-worker-task count in the workspace Repositories header also appears: "Worker is completing N task(s)" with a small spinner if the overlay is not already visible.
 
 A push started from the notification card (or from the Repositories header **Push**) uses job key `/workspaces/{id}`, so this overlay appears on Repositories:
 
@@ -147,13 +147,13 @@ The card for a workspace is hidden only while you are on that workspace's Reposi
 
 ![Notification: commits ready to push](screenshots/workspace-notification-push.png)
 
-One card covers **every repository in that workspace** that still needs action (outgoing, incoming, or unmatched deps), not only the repo you last touched. After the first commits on `functionality-documentation`, both **GrayMoon** and **GrayMoon.Desktop** sat on the same card. After Desktop was pushed, only GrayMoon remained (`↑1 ↓0`) - still the same workspace card, visible from Changes, Agent, and other non-Repositories pages:
+One card covers **every repository in that workspace** that still needs action (outgoing, incoming, or unmatched deps), not only the repo you last touched. After the first commits on `functionality-documentation`, both **GrayMoon** and **GrayMoon.Desktop** sat on the same card. After Desktop was pushed, only GrayMoon remained (`↑1 ↓0`) - still the same workspace card, visible from Changes, Worker, and other non-Repositories pages:
 
-![Notification after Agent tracked an outside-visible commit](screenshots/workspace-notification-agent-tracking.png)
+![Notification after Worker tracked an outside-visible commit](screenshots/workspace-notification-agent-tracking.png)
 
-The counts come from the [Agent](App-Agent#live-git-tracking), not from the browser. Git hooks notify the Agent on commit / checkout / merge / push even when you run git in another tool. GrayMoon stays current; you can sit on Changes (**No changes** in the working tree) and still see unpushed commits on the card.
+The counts come from the [Worker](App-Worker#live-git-tracking), not from the browser. Git hooks notify the Worker on commit / checkout / merge / push even when you run git in another tool. GrayMoon stays current; you can sit on Changes (**No changes** in the working tree) and still see unpushed commits on the card.
 
-If you push that commit **outside** GrayMoon, the Agent's `pre-push` hook updates the counts. The repo row drops off; when the workspace has nothing left to push, pull, or update, the card disappears.
+If you push that commit **outside** GrayMoon, the Worker's `pre-push` hook updates the counts. The repo row drops off; when the workspace has nothing left to push, pull, or update, the card disappears.
 
 Each card shows:
 

@@ -44,7 +44,7 @@ What changed on the grid:
 
 - **Branch** column is `new-branch-demo` on every row.
 - GitVersion **Version** strings pick up the branch (`0.1.0-new-branch-demo.39` instead of `0.1.0-main.39`).
-- Commits badge is a yellow cloud-up on repos with no upstream yet (the new branch has not been pushed). **in sync** stays blue: local status matches what the Agent last reported.
+- Commits badge is a yellow cloud-up on repos with no upstream yet (the new branch has not been pushed). **in sync** stays blue: local status matches what the Worker last reported.
 - Higher levels show unmatched-deps badges (`2 of 2`, `4 of 4`, ...) because package versions now include the new branch name. Header **Push Updated** (yellow) is the update-then-push shortcut for that. That is expected after leaving `main`; it is not a failed create. Hover a red `N of M` badge for `current -> new` package lines. Running **Update Only** then **Push Only** from that menu (the two halves of **Push Updated**) is in [Repositories](Workspace-Repositories#update-vs-push-updated).
 
 Clicking a row **Branch** cell opens the **per-repo** branch dialog (Locals / Remotes / Tags / New Branch), not this workspace-wide tab. Workspace [Switch Branch](Workspace-Switch-Branch) is the header **Branch** caret.

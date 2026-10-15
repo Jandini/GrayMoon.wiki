@@ -1,4 +1,13 @@
-The GrayMoon App runs in Docker. It serves the web UI and orchestration API. It does **not** run git or touch your repository folders - that is the [Agent](Getting-Started#install-the-agent)'s job.
+The GrayMoon App runs in Docker. It serves the web UI and orchestration API. It does **not** run git or touch your repository folders - that is the [Worker](Getting-Started#install-the-worker)'s job.
+
+## Docker or Desktop
+
+GrayMoon runs in one of two modes. They are independent, so pick one per machine:
+
+- **Docker (this page):** the App runs alone in a container and you use it from a browser. The Docker image is the web app only.
+- **GrayMoon Desktop:** a Windows app that installs and starts its own GrayMoon App next to it (on this machine, loopback only) and shows it in a native window. It does not need Docker, and it does **not** connect to a Docker container.
+
+In both modes the **Worker** runs on your machine and does the git and filesystem work.
 
 ## Run with Docker
 
@@ -32,8 +41,8 @@ docker pull jandini/graymoon:latest && docker stop graymoon || true && docker rm
 
 ## After the App is up
 
-1. [Install the Agent](Getting-Started#install-the-agent) on the machine where your repositories live.
+1. [Install the Worker](Getting-Started#install-the-worker) on the machine where your repositories live.
 2. [Add connectors](Getting-Started#add-connectors) and confirm each is **Active** with status **OK**.
 3. Continue with the full [Getting started](Getting-Started) walkthrough.
 
-GrayMoon Desktop (optional) is a native window around the same web UI. It adds a tray icon and a toggle to hide the top bar for more grid space. See [Layout](Layout#graymoon-desktop).
+GrayMoon Desktop is a separate way to run GrayMoon, not a client for the Docker App - see [Docker or Desktop](#docker-or-desktop). See also [Layout](Layout#graymoon-desktop).

@@ -45,7 +45,7 @@ Open the **Locals** tab. Select **`main`** (the repo default). **Check out** ena
 
 ![Locals tab with main selected](screenshots/workspace2-tapedrive-branch-dialog-main-selected.png)
 
-Click **Check out**. A brief Agent job runs (**Checking out...**). The dialog closes.
+Click **Check out**. A brief Worker job runs (**Checking out...**). The dialog closes.
 
 ### Step 3 - Repeat for other tag repos (if needed)
 

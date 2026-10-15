@@ -17,7 +17,7 @@ Primary real-world use in this walkthrough: keep Compose image tags in `MezzoRec
 - Subtitle: `N file(s)` or `N file(s) found`
 - [Filter search](Shared-Chrome#filter-search-shared) - "Search file name, path, or repository..." (disabled while empty / loading)
 - **Update** (outline primary) - rewrite all configured file tokens to the expected workspace versions. Disabled until at least one file has a version config. Shows a loading overlay (Abort). Does **not** commit.
-- **Add Files** (blue) - search-and-pick files from cloned repos via the Agent.
+- **Add Files** (blue) - search-and-pick files from cloned repos via the Worker.
 
 Empty: `No files in this workspace. Use "Add Files" to search and add files from your repositories.`
 
@@ -50,7 +50,7 @@ Click **Add Files**.
 | Control | Behavior |
 | --- | --- |
 | **Search files** | File name or pattern. Debounced (~400 ms). `*` and `?` wildcards allowed. If you type a plain name with no wildcards, GrayMoon suffixes `*` (so `README` becomes `README*`). Bare `*` alone is rejected. First **20** matches shown. |
-| **Repository dropdown** | Default **All repositories**. Narrows Agent search to one cloned workspace repo. |
+| **Repository dropdown** | Default **All repositories**. Narrows Worker search to one cloned workspace repo. |
 | Results grid | Checkbox, **File Name**, **File Path** (shown as `Repo` or `Repo/dir`). Header checkbox selects all current results. |
 | Footer | `N file(s) selected.` / **Cancel** / **Add** (enabled when at least one row is checked). |
 
@@ -92,7 +92,7 @@ Open the dropdown to pick a single repo.
 
 #### Row actions
 
-- **View** - loads file contents through the Agent (`GetFileContents`). Readonly textarea. Select text, then **Configure** to seed the version-pattern editor with that selection. **Copy** copies the selection and closes. If already configured, **Configure** in View is disabled - use **Configure** on the grid row instead.
+- **View** - loads file contents through the Worker (`GetFileContents`). Readonly textarea. Select text, then **Configure** to seed the version-pattern editor with that selection. **Copy** copies the selection and closes. If already configured, **Configure** in View is disabled - use **Configure** on the grid row instead.
 - **Configure** - outline when no pattern exists; **info (filled / blue)** when a version config exists. Opens the version-pattern editor.
 - **Remove** - drops the file from the workspace list only (does not delete it on disk).
 
@@ -116,7 +116,7 @@ API_VERSION={MezzoRecovery.Api}
 MY_TAG={SomeRepo}-rc
 ```
 
-Agent check / update (`CheckFileVersions` / `UpdateFileVersions`):
+Worker check / update (`CheckFileVersions` / `UpdateFileVersions`):
 
 1. Split the pattern on newlines; ignore blank lines.
 2. For each pattern line, find `{` … `}` - text before `{` is the **prefix**, text after `}` is an optional **suffix**, inside is the **repo token**.

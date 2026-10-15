@@ -73,7 +73,7 @@ Pin two Level 1 repos to the same release tag:
 1. Click **Branch** on **MezzoRecovery.TapeImage** (or **MezzoRecovery.TapeDrive**).
 2. Open the **Tags** tab.
 3. If the list is empty, click **Fetch** first (see below), then select **0.1.0**.
-4. Click **Check out**. The dialog closes; a brief checkout job runs on the Agent.
+4. Click **Check out**. The dialog closes; a brief checkout job runs on the Worker.
 
 Repeat for the second repo. Both clones now report tag **0.1.0** in the grid.
 
@@ -192,7 +192,7 @@ Create a branch in **this repo only** (not workspace-wide **New Branch** from th
 | **Branch name** | New branch name (placeholder `e.g. feature/my-feature`) |
 | **Based on** | Dropdown: **Default** (`origin/main`) or any local/remote branch |
 | **Upstream branch** | When checked, sets upstream after create |
-| **Create** | Creates the branch and closes the dialog (overlay runs checkout/create on the Agent) |
+| **Create** | Creates the branch and closes the dialog (overlay runs checkout/create on the Worker) |
 
 If the name already exists locally or on remote, the footer switches to **Check out** with a warning instead of **Create**.
 
@@ -231,7 +231,7 @@ The grid **Branch** cell is unchanged (`main`) because you deleted branches you 
 | Case | Behavior |
 | --- | --- |
 | **Local delete** | `git branch -d`. If git reports *not fully merged*, a second step offers force delete (`-D`) with a warning about lost commits (safe after squash merge). |
-| **Remote delete** | Deletes the branch on origin via the Agent. Confirmation names the remote ref (e.g. `origin/feature-x`). |
+| **Remote delete** | Deletes the branch on origin via the Worker. Confirmation names the remote ref (e.g. `origin/feature-x`). |
 | **Current branch** | No trash icon - switch away first if you need to delete it |
 | **Errors** | Red alert at top of the dialog; other repos in the workspace are unaffected |
 

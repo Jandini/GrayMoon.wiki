@@ -8,7 +8,7 @@ List of all workspaces. Opening a workspace name switches the sidebar to the [wo
 - Title: **Workspaces**
 - Subtitle count: `N workspace(s)` or `N workspace(s) found` when a search is active; `0 workspaces` when empty.
 - [Filter search](Shared-Chrome#filter-search-shared) - placeholder "Search workspaces…". Disabled when there are no workspaces.
-- **Add Workspace** (blue) - opens the Add Workspace modal. Creating a workspace requires a connected Agent and a configured workspace root path (Settings).
+- **Add Workspace** (blue) - opens the Add Workspace modal. Creating a workspace requires a connected Worker and a configured workspace root path (Settings).
 
 ## Search fields
 
@@ -57,8 +57,8 @@ Columns are resizable.
 - **Workspace Name** (required, focused on open). Typing updates the path live.
 - **Workspace Path** (read-only) - computed from Settings root path + name.
 - Yellow warning if that directory already exists: "The workspace directory exists with N repository/repositories."
-- Red error if Agent is offline ("Agent is not available. Please start the GrayMoon Agent to add workspaces.") or root path is missing ("Workspace root path is not configured. Go to Settings...").
-- Save is disabled while the Agent is disconnected (create only), while saving, or while the directory check is in flight.
+- Red error if Worker is offline ("Worker is not available. Please start the GrayMoon Worker to add workspaces.") or root path is missing ("Workspace root path is not configured. Go to Settings...").
+- Save is disabled while the Worker is disconnected (create only), while saving, or while the directory check is in flight.
 - Escape cancels, Enter saves.
 - After save, if matching clone URLs already exist in the catalog, **Import Repositories** modal: "Found N repositories in this workspace that match your existing repositories by URL." **No** / **Yes, import**.
 

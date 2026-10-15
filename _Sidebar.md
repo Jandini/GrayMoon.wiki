@@ -12,7 +12,7 @@
 * [Workspaces](App-Workspaces)
 * [Repository Catalog](App-Repository-Catalog)
 * [Connectors](App-Connectors)
-* [Agent](App-Agent)
+* [Worker](App-Worker)
 * [Settings](App-Settings)
 
 **Workspace pages**

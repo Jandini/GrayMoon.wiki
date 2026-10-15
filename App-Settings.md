@@ -14,7 +14,7 @@
 - Placeholder: `e.g. C:\Workspaces or /home/user/workspaces`
 - **Save** (blue) inside the input group; spinner while saving. Enter in the field also saves.
 - Validation:
-  - Invalid path: red input + "The path is not valid or cannot be created." (or the agent error).
+  - Invalid path: red input + "The path is not valid or cannot be created." (or the worker error).
   - Success: green "Workspace root path saved."
   - Failure: "Failed to save. Please try again."
 - Empty path is allowed (clears the setting). New workspaces cannot be created until a valid path is set (Add Workspace modal explains this).

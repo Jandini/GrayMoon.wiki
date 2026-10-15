@@ -21,22 +21,22 @@ The top bar sits above the main page (not inside the sidebar):
 - **Workspace title** (workspace pages only) - large clickable name. Goes to `/workspaces`.
 - **GitHub** icon - `https://github.com/Jandini/GrayMoon` (new tab).
 - **App version** - for example `0.1.0-main.262`.
-- **Agent badge** - `online` / `running` / `offline` / ... ([Shared chrome](Shared-Chrome#agent-status-badge)).
+- **Worker badge** - `online` / `running` / `offline` / ... ([Shared chrome](Shared-Chrome#worker-status-badge)).
 
 Hiding this entire top bar is a **GrayMoon Desktop** feature (tray toggle). It is not in the web UX. When Desktop hides it, the page uses `page--topbar-hidden` so the sidebar brand row is also CSS-hidden and the grid uses the leftover height.
 
-Same MezzoRecovery Repositories page with the sidebar collapsed **and** the top bar hidden - no workspace name, GitHub link, version, or agent badge in a header strip. The grid starts at the top of the window:
+Same MezzoRecovery Repositories page with the sidebar collapsed **and** the top bar hidden - no workspace name, GitHub link, version, or worker badge in a header strip. The grid starts at the top of the window:
 
 ![Collapsed sidebar and hidden top bar](screenshots/layout-sidebar-collapsed-topbar-hidden.png)
 
 ## GrayMoon Desktop
 
-GrayMoon Desktop is a **window wrapper** around the same web UI - not a separate product surface. It hosts the App in a native window and adds:
+GrayMoon Desktop is a **window wrapper** around the same web UI - not a separate product surface. It starts its own App on this machine (it never connects to a Docker App), hosts it in a native window, and adds:
 
 - **Tray icon** - easier access to GrayMoon without hunting a browser tab.
 - **Hide top bar** - reclaim vertical space for the grid (tray toggle). Same UI as the browser; only the chrome changes.
 
-Home with the top bar visible (GitHub link, App version, agent badge):
+Home with the top bar visible (GitHub link, App version, worker badge):
 
 ![Desktop Home with top bar](screenshots/desktop-home.png)
 

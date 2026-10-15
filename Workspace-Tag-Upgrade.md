@@ -24,7 +24,7 @@ After a Fetch completes, the primary **Sync** button label switches to **Fetch**
 Pinned on tag 0.1.0
     -> GitHub: new tag 0.2.0 published
     -> Workspace Fetch (all repos)
-    -> Agent: git fetch --tags + tag list for tagged repos
+    -> Worker: git fetch --tags + tag list for tagged repos
     -> App: persist tags, set HasNewerTag = true (current tag is not newest)
     -> Grid: yellow "upgrade" in PR column
     -> Click upgrade -> Branch dialog, Tags tab (newest tag first)
@@ -55,7 +55,7 @@ See also [repositories.md - Fetch](Workspace-Repositories#fetch) for the full Fe
 
 Fetch pulled tag **0.2.0** from origin. GrayMoon compared the tag list to the checked-out tag:
 
-- Tags are stored **newest first** (git `tag --sort=-creatordate` on the Agent).
+- Tags are stored **newest first** (git `tag --sort=-creatordate` on the Worker).
 - **HasNewerTag** is true when the current tag is not at index 0 (a newer tag exists).
 - The PR column shows yellow **upgrade** instead of blank. Tooltip: *Newer tag available - click to upgrade*.
 
@@ -83,7 +83,7 @@ Use **Fetch** in the dialog footer if the list looks stale for this repo only. W
 ### 5. Check out the newer tag
 
 1. Select **0.2.0**.
-2. Click **Check out**. The dialog closes; the Agent checks out the tag (detached HEAD).
+2. Click **Check out**. The dialog closes; the Worker checks out the tag (detached HEAD).
 3. GitVersion runs at the new commit; the grid row updates.
 
 ![TapeDrive on tag 0.2.0 - upgrade badge cleared](screenshots/workspace2-tapedrive-on-tag-0.2.0-no-upgrade.png)

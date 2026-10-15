@@ -54,9 +54,9 @@ These are the gates. Unmatched dependencies, outgoing commits, and PR badges do 
 ### To open the workspace dialog
 
 - The workspace has at least one repository. With zero repos the Branch actions stay disabled.
-- **Branch** and its caret stay disabled while a Repositories job is running or the Agent is showing pending tasks.
+- **Branch** and its caret stay disabled while a Repositories job is running or the Worker is showing pending tasks.
 
-The Agent must be online for **Check out** (and **Fetch**) to succeed. The dialog can still open from persisted branch lists if the Agent is down; checkout will fail per repo.
+The Worker must be online for **Check out** (and **Fetch**) to succeed. The dialog can still open from persisted branch lists if the Worker is down; checkout will fail per repo.
 
 ### For a name to appear in the list
 

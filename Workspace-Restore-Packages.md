@@ -16,7 +16,7 @@ On the Repositories page, the split button next to **Update** / **Push**:
 
 ![Sync menu: Fetch, Sync, Restore](screenshots/workspace2-sync-dropdown.png)
 
-Click **Restore** any time the Agent is connected and clones exist on disk. The menu item uses the same disabled state as **Sync** (disabled while a Repositories job is running or the Agent queue is busy).
+Click **Restore** any time the Worker is connected and clones exist on disk. The menu item uses the same disabled state as **Sync** (disabled while a Repositories job is running or the Worker queue is busy).
 
 Overlay: **Restoring packages...**, **Abort**, and streamed `dotnet` output in the job terminal. A toast reports how many projects were targeted (for example *Restored packages in 14 projects*).
 
@@ -26,7 +26,7 @@ Overlay: **Restoring packages...**, **Abort**, and streamed `dotnet` output in t
 
 ## What GrayMoon runs
 
-For each tracked project file, the Agent executes:
+For each tracked project file, the Worker executes:
 
 ```text
 dotnet restore --force --no-cache "<path-to-project.csproj>"
@@ -38,7 +38,7 @@ Implementation:
 | --- | --- |
 | **UI** | `WorkspaceRepositories.Push.cs` - `RestorePackagesAsync` / `RestorePackagesCoreAsync` |
 | **App service** | `WorkspaceGitService.RestoreAllWorkspacePackagesAsync`, `RestoreSyncedWorkspacePackagesAsync`, `RestoreDependenciesAsync` |
-| **Agent command** | `DotnetRestoreCommand` - hub method `DotnetRestore` |
+| **Worker command** | `DotnetRestoreCommand` - hub method `DotnetRestore` |
 | **Request DTO** | `DotnetRestoreRequest` - workspace name, repository name, list of project paths |
 
 Behavior notes from code:
@@ -46,7 +46,7 @@ Behavior notes from code:
 - **Best-effort** - a failed restore on one project is logged and skipped; the job continues with the rest.
 - **Tag-pinned repos are skipped** - same rule as Update / Push; frozen clones are not restored.
 - **Scope is tracked projects** - only `.csproj` paths GrayMoon discovered during **Sync** (`WorkspaceProjects`). Untracked folders are ignored.
-- **Parallelism** - one Agent command per repository; projects inside a repo restore sequentially in `DotnetRestoreCommand`.
+- **Parallelism** - one Worker command per repository; projects inside a repo restore sequentially in `DotnetRestoreCommand`.
 
 ## Why Restore exists
 
@@ -134,7 +134,7 @@ Manual restore targets **all** non-tag-pinned tracked projects in the workspace 
 
 ## Prerequisites
 
-- **GrayMoon.Agent** connected.
+- **GrayMoon.Worker** connected.
 - Repos cloned under the workspace root (run **Sync** at least once).
 - **NuGet connectors** configured and active - restore hits the same feeds GrayMoon uses for package registry sync and push wait. See [Packages](Workspace-Packages) and [Connectors](App-Connectors).
 - Projects discovered - if a repo has no rows in **Projects**, run **Sync** so GrayMoon scans its `.csproj` files.

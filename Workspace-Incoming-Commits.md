@@ -56,7 +56,7 @@ On a **Level N** header, the **Sync commits** icon (tooltip: *Sync commits for a
 
 ## What GrayMoon does (git logic)
 
-Agent command: `CommitSyncRepository` via `WorkspaceCommitSyncHandler`.
+Worker command: `CommitSyncRepository` via `WorkspaceCommitSyncHandler`.
 
 1. **Fetch** - refresh origin (including tags).
 2. If incoming **> 0**, **pull** into the current branch (`git pull` via `GitRemoteIntegrateService`).
@@ -99,7 +99,7 @@ Unlike [Update branch from default](Workspace-Update-Branch-from-Default) (which
 
 ## Prerequisites
 
-- Agent connected
+- Worker connected
 - Repo on a **branch** (not a tag)
 - Branch has an upstream and incoming **> 0**
 - Working tree must allow the pull (no conflicting untracked files; no unresolved merge)

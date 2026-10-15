@@ -13,7 +13,7 @@ Level 3 here is `MezzoRecovery.Api` (service), `MezzoRecovery.TapeTools` (tool),
 
 - Title: **Repositories**
 - Breadcrumb subtitle: clickable **workspace** (goes to `/workspaces`) then `| N repositories` (or `N repositories found`). Clicking the count opens the same select-repositories modal as the Workspaces row **Repositories** button.
-- While the agent has queued work: "Agent is completing N task(s)" (spinner if the overlay is not already showing).
+- While the worker has queued work: "Worker is completing N task(s)" (spinner if the overlay is not already showing).
 - [Filter search](Shared-Chrome#filter-search-shared) - "Search repositories…"
 
 ### Search fields
@@ -28,7 +28,7 @@ Spaces are **AND**. Use `or` (orange in the search bar) to keep several name fra
 
 ## Header action buttons
 
-Buttons disable while a job is running, while agent tasks are pending, or when the workspace has zero repos.
+Buttons disable while a job is running, while worker tasks are pending, or when the workspace has zero repos.
 
 ### Branch (split)
 
@@ -151,7 +151,7 @@ In this state (new branch `functionality-documentation`, nothing pulled from def
 - **Divergence** (`behind | ahead` of default): GrayMoon is `0 | 2` - zero incoming from default, two commits ahead. Desktop is `0 | 0` on the same new branch with no extra commits.
 - **Commits badge**: GrayMoon yellow `↑2` (outgoing only; no `↓` incoming). Desktop yellow cloud-up (no upstream yet). With incoming the badge would turn red `↑N ↓M` and the header would become **Pull** instead.
 - **PR badge**: GrayMoon `create` (ahead of default, no open PR). Desktop `none`.
-- **in sync** stays blue: local git status matches what the agent last reported; it is not "already pushed".
+- **in sync** stays blue: local git status matches what the worker last reported; it is not "already pushed".
 
 One **Push** sends every repo that has outgoing commits or no upstream. Overlay: spinner, **Pushing...**, **Abort**. After a successful push the header **Push** goes back to outline, commits badges go green `↑0 ↓0`, and the cloud-up icon is gone (upstream exists):
 
@@ -171,7 +171,7 @@ The last choice is remembered in the browser (`graymoon:sync-mode`). After you r
 
 #### Sync
 
-Full refresh of every workspace repo (in parallel, up to 16 at a time). For each repo the Agent:
+Full refresh of every workspace repo (in parallel, up to 16 at a time). For each repo the Worker:
 
 1. Clones it if the folder is missing.
 2. Runs `git fetch origin --prune --tags`.
@@ -190,7 +190,7 @@ Sync does **not** merge or pull. Incoming counts update so you can decide to Pul
 
 #### Fetch
 
-Lighter than Sync. The Agent only fetches remotes (with tags) and recounts commits. It skips GitVersion, `.csproj` scanning, and hook rewriting. Overlay: **Fetching commits...** then **Fetched N of M**. **Fetch does not clone.** If the workspace folder does not exist yet, pick **Sync** from the caret - same for **Restore**, which needs `.csproj` files already on disk. First-day clone: [getting-started/03-workspace-clone.md](Getting-Started#create-a-workspace-and-clone).
+Lighter than Sync. The Worker only fetches remotes (with tags) and recounts commits. It skips GitVersion, `.csproj` scanning, and hook rewriting. Overlay: **Fetching commits...** then **Fetched N of M**. **Fetch does not clone.** If the workspace folder does not exist yet, pick **Sync** from the caret - same for **Restore**, which needs `.csproj` files already on disk. First-day clone: [getting-started/03-workspace-clone.md](Getting-Started#create-a-workspace-and-clone).
 
 For repos pinned to a tag, Fetch also refreshes the tag list and may show a yellow **upgrade** badge when a newer release tag exists on origin. See [Tag upgrade](Workspace-Tag-Upgrade).
 

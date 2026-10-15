@@ -7,7 +7,7 @@ Welcome to the **GrayMoon** user guide. GrayMoon helps .NET teams work across ma
 | If you want to... | Go to |
 | --- | --- |
 | Understand what GrayMoon does | [What is GrayMoon?](What-is-GrayMoon) |
-| Run the App in Docker | [Install the App](Install-the-App) |
+| Run the App in Docker (web only), or choose Docker vs Desktop | [Install the App](Install-the-App) |
 | Go from a clean install to a cloned workspace | [Getting Started](Getting-Started) |
 | Learn the shared UI (sidebar, search, overlays, notifications) | [Layout](Layout) and [Shared Chrome](Shared-Chrome) |
 | Work inside a workspace (branches, updates, push, pull requests, Actions) | [Workspace Overview](Workspace-Overview) |
@@ -23,25 +23,25 @@ A workspace groups related repositories, clones them side by side on disk, and s
 
 GrayMoon is two parts. Keep both running for full functionality.
 
-1. **GrayMoon App** - the web UI and orchestration engine, usually running in Docker on port `8384`.
-2. **GrayMoon Agent** - a small service on your machine that does the actual git and filesystem work. The App itself never touches your disk.
+1. **GrayMoon App** - the web UI and orchestration engine. Either the web-only Docker image on port `8384` (used from a browser), or the copy that [GrayMoon Desktop](Install-the-App#docker-or-desktop) starts alongside itself. Desktop never connects to a Docker App.
+2. **GrayMoon Worker** - a small service on your machine that does the actual git and filesystem work. The App itself never touches your disk.
 
 You also need **working connectors** (GitHub, and NuGet if you publish packages). Each one must be **Active** with status **OK** before fetch, clone, push, package checks, or GitHub Actions will work.
 
 ## A typical day
 
-1. Install the Agent (Administrator PowerShell; a Windows user password is required once).
+1. Install the Worker (Administrator PowerShell; a Windows user password is required once).
 2. Add connectors, turn them **Active**, and confirm **OK**.
 3. Fetch repositories from GitHub into the catalog.
 4. Create a workspace and pick the repositories you need.
 5. **Sync** to clone them all under your workspace root path.
 6. Create or switch a feature branch across every selected repository.
 7. Run dependency or version updates when packages drift.
-8. Keep working in your IDE - GrayMoon keeps tracking commits, pushes, and merges through the Agent even when the browser is closed.
+8. Keep working in your IDE - GrayMoon keeps tracking commits, pushes, and merges through the Worker even when the browser is closed.
 
 ## Browse by area
 
-**Outside a workspace** (first-level sidebar): [Home](App-Home) - [Workspaces](App-Workspaces) - [Repository Catalog](App-Repository-Catalog) - [Connectors](App-Connectors) - [Agent](App-Agent) - [Settings](App-Settings)
+**Outside a workspace** (first-level sidebar): [Home](App-Home) - [Workspaces](App-Workspaces) - [Repository Catalog](App-Repository-Catalog) - [Connectors](App-Connectors) - [Worker](App-Worker) - [Settings](App-Settings)
 
 **Inside a workspace**: [Repositories](Workspace-Repositories) - [Changes](Workspace-Changes) - [Projects](Workspace-Projects) - [Packages](Workspace-Packages) - [Files](Workspace-Files) - [Dependencies](Workspace-Dependencies) - [Actions](Workspace-Actions)
 

@@ -108,7 +108,7 @@ No feature code is written in this phase. After GrayMoon finishes, you implement
 Before starting Phase 2:
 
 - [Step 1: Prepare the workspace](#step-1-prepare-the-workspace) is complete.
-- The [Agent](Getting-Started#install-the-agent) badge is green **online**.
+- The [Worker](Getting-Started#install-the-worker) badge is green **online**.
 - [Connectors](App-Connectors) are **Active** with **OK** status (GitHub + NuGet).
 - Workspace **MezzoRecovery** is on the default branch (`main`) with a clean grid (no leftover `tape-density` branch from a prior run).
 
@@ -300,7 +300,7 @@ Open **Changes**. With clean working trees you should see:
 
 This is the "before" snapshot. After you implement, we will capture Changes again (on your signal) to show GrayMoon tracking edits across multiple repositories in one tree - see [Workspace Changes](Workspace-Changes) for how staging, diff, and commit work.
 
-GrayMoon does **not** poll from the browser. The Agent watches working trees; edits in Cursor/VS Code/`git` on the CLI show up here without keeping the Changes tab focused.
+GrayMoon does **not** poll from the browser. The Worker watches working trees; edits in Cursor/VS Code/`git` on the CLI show up here without keeping the Changes tab focused.
 
 ## First Changes detected (AI implementation in progress)
 
@@ -361,7 +361,7 @@ Collapse each repository row (chevron on the left) to see **which repos** are di
 | Review a specific file | Click the file - Monaco diff on the right (see earlier screenshots) |
 | Stage only what you are ready to commit | Per-file, per-folder, per-repo, or whole **Changed** section |
 | Same branch everywhere | Branch badge on every repo row (`tape-density`) |
-| Keep coding - page updates itself | Agent file watchers push new snapshots; no manual Refresh needed |
+| Keep coding - page updates itself | Worker file watchers push new snapshots; no manual Refresh needed |
 
 For tape-density, library (`TapeDrive`, `Tape`), agent contracts, API surface, and App UI can all appear in one tree while your AI IDE keeps editing sibling folders under `C:\Workspace\MezzoRecovery\`.
 
@@ -438,7 +438,7 @@ For tape-density specifically, the plan crosses library, agent, API, and UI boun
 3. Implement across the repos the plan touches (`TapeDrive`, `Tape`, Agent, Api, App, and related packages).
 4. Build and test locally as you normally would.
 
-**GrayMoon does not need to stay open** while you code. Keep the Agent service and Docker App running so hooks and watchers can update state when you commit or push.
+**GrayMoon does not need to stay open** while you code. Keep the Worker service and Docker App running so hooks and watchers can update state when you commit or push.
 
 Do **not** expect this walkthrough to describe code changes. Staging and commit-message demos are in the sections above. **Commit, push, and Actions** are documented in [Phase 3](#step-4-commit-push-and-watch-ci). Next: coordinated PRs on your signal.
 
@@ -493,7 +493,7 @@ After commit, **Changes** is empty - working trees are clean:
 
 ## Notification card - push from any page
 
-The floating card lists every repo in the workspace that still needs action. From **Changes** (or Agent, Actions, and other non-Repositories pages) you can push without opening the grid:
+The floating card lists every repo in the workspace that still needs action. From **Changes** (or Worker, Actions, and other non-Repositories pages) you can push without opening the grid:
 
 ![Notification card with Push Updated](screenshots/workspace2-tape-density-notification-push-updated.png)
 

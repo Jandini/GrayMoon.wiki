@@ -43,7 +43,7 @@ Enter confirms; Escape cancels.
 
 ## What GrayMoon does (git logic)
 
-Agent command: `UpdateBranchFromDefault` (`UpdateBranchFromDefaultCommand`).
+Worker command: `UpdateBranchFromDefault` (`UpdateBranchFromDefaultCommand`).
 
 1. **Guard** - if `.git/MERGE_HEAD` already exists (a previous conflict left unresolved), GrayMoon refuses and tells you to finish that merge in your IDE first.
 2. **Fetch** - `git fetch` from origin (default branch tip refreshed on `origin/<default>`).
@@ -88,11 +88,11 @@ Click the yellow **1**. The dialog is the same flow - it names this workspace's 
 
 ![Update Branch dialog in workspace 9](screenshots/workspace9-update-branch-dialog.png)
 
-Lead copy: *Update **functionality-documentation** in **GrayMoon** with the latest changes from **main** (1 commit behind).* Steps, **No automatic push**, and **Update Branch** / **Cancel** match the primary walkthrough above. Confirming runs the same Agent `UpdateBranchFromDefault` merge into the current feature branch on this clone only.
+Lead copy: *Update **functionality-documentation** in **GrayMoon** with the latest changes from **main** (1 commit behind).* Steps, **No automatic push**, and **Update Branch** / **Cancel** match the primary walkthrough above. Confirming runs the same Worker `UpdateBranchFromDefault` merge into the current feature branch on this clone only.
 
 ## When there are merge conflicts
 
-If git cannot merge cleanly, the Agent leaves the repo in a **merge-in-progress** state (`MERGE_HEAD` present) and returns the conflict file list.
+If git cannot merge cleanly, the Worker leaves the repo in a **merge-in-progress** state (`MERGE_HEAD` present) and returns the conflict file list.
 
 GrayMoon shows an **error toast**, for example:
 
@@ -103,7 +103,7 @@ What that means for you:
 1. **GrayMoon does not resolve conflicts** - open the repo in Visual Studio, Rider, VS Code, or any git UI.
 2. Edit conflicted files, stage resolutions (`git add`), then **commit** the merge (your IDE's "continue merge" / commit is fine).
 3. Until you commit (or `git merge --abort`), GrayMoon will refuse another **Update Branch** on that repo with: *A merge is already in progress. Resolve the conflicts in your IDE first, then commit.*
-4. After you commit, use header **Fetch** or **Sync** (or wait for the Agent hook) so the grid refreshes behind / ahead and outgoing counts.
+4. After you commit, use header **Fetch** or **Sync** (or wait for the Worker hook) so the grid refreshes behind / ahead and outgoing counts.
 5. Then push when you want origin updated.
 
 Conflict detection uses git's merge exit status and porcelain status (`UU`, `AA`, `DD`, and related unmerged pairs).
@@ -119,7 +119,7 @@ Conflict detection uses git's merge exit status and porcelain status (`UU`, `AA`
 
 ## Prerequisites
 
-- Agent connected
+- Worker connected
 - Repo on a **branch** (not a tag)
 - Current branch is **not** the default branch
 - Behind count **> 0** (otherwise the badge is not the actionable yellow button)

@@ -3,7 +3,7 @@ Combined git status for **every repository in the workspace**: one tree, one com
 
 Visual Studio's Git Changes window stops at **25 repositories** in a solution. GrayMoon does not have that cap. The page is the workspace: MezzoRecovery is 11 repos here; a larger workspace is the same UI.
 
-Updates are watcher-driven. The browser does not poll. The Agent watches working trees and pushes snapshots to the App; this page re-reads the persisted projection. You can edit in Cursor, Visual Studio, VS Code, or `git` on the CLI. GrayMoon stays current. Commit wherever is comfortable - the [notification card](Shared-Chrome#workspace-action-notification-cards) and Repositories grid pick up outgoing commits through git hooks even when this tree is empty.
+Updates are watcher-driven. The browser does not poll. The Worker watches working trees and pushes snapshots to the App; this page re-reads the persisted projection. You can edit in Cursor, Visual Studio, VS Code, or `git` on the CLI. GrayMoon stays current. Commit wherever is comfortable - the [notification card](Shared-Chrome#workspace-action-notification-cards) and Repositories grid pick up outgoing commits through git hooks even when this tree is empty.
 
 The two-repo GrayMoon workspace looks like this (new markdown file selected):
 
@@ -64,11 +64,11 @@ One message box at the top of the left pane. Placeholder: **Commit message (appl
 
 ![Working tree clean; card still tracks outgoing](screenshots/workspace2-changes-after-commit.png)
 
-GrayMoon is tracking. You could have made those same commits in Visual Studio or `git commit` in a terminal. Hooks (`post-commit`, and `pre-push` later) update the Agent; the card and the Repositories grid stay honest. This page is optional, not a gate.
+GrayMoon is tracking. You could have made those same commits in Visual Studio or `git commit` in a terminal. Hooks (`post-commit`, and `pre-push` later) update the Worker; the card and the Repositories grid stay honest. This page is optional, not a gate.
 
 ## Push from the card
 
-The card on Changes is the same [workspace action notification](Shared-Chrome#workspace-action-notification-cards) as on Agent and other non-Repositories pages. After the comment commits it listed Mezzo, Tape, Agent, Api, TapeTools with yellow `↑1 ↓0`. Some rows also had red unmatched-dep badges: a commit in a package repo bumps GitVersion, so consumers look out of date until **Update**. That is expected, not a failed commit.
+The card on Changes is the same [workspace action notification](Shared-Chrome#workspace-action-notification-cards) as on Worker and other non-Repositories pages. After the comment commits it listed Mezzo, Tape, Agent, Api, TapeTools with yellow `↑1 ↓0`. Some rows also had red unmatched-dep badges: a commit in a package repo bumps GitVersion, so consumers look out of date until **Update**. That is expected, not a failed commit.
 
 The card primary was yellow **Push Updated** (unmatched deps + outgoing, no incoming). This run used the caret **Push Only**: push the comment commits without another `.csproj` rewrite. Combined **Push Updated** is [documented on Repositories](Workspace-Repositories#update-vs-push-updated) and will be shown as one click later.
 
@@ -136,7 +136,7 @@ Click a file to select it (highlight). Click a folder/repo/section to expand/col
 
 While a file/folder mutation runs, that row's +/- becomes a spinner. Repo-wide stage/unstage uses the page loading overlay instead.
 
-Optional **offline notice** banner if the agent is unreachable.
+Optional **offline notice** banner if the worker is unreachable.
 
 ### Right: diff
 
@@ -158,10 +158,10 @@ Repos with no matching changes are skipped. Overlay progress is `Committing in N
 
 If any target repo is on its default branch, a warning lists those repos before anything is written: committing would go straight to the protected default branch. **Proceed** continues; **Cancel** aborts.
 
-The agent must be online. Empty message shows the error toast "Enter a commit message."
+The worker must be online. Empty message shows the error toast "Enter a commit message."
 
-When every repo is clean, the page shows **No changes**. Outgoing (unpushed) commits do not appear in this tree; they show on the floating [notification card](Shared-Chrome#workspace-action-notification-cards). The header still says `0 of 2 repositories` because the working trees are clean - the Agent is separately tracking the unpushed commit on **GrayMoon** (`↑1 ↓0`). **Push** on the card applies to every listed repo in that workspace.
+When every repo is clean, the page shows **No changes**. Outgoing (unpushed) commits do not appear in this tree; they show on the floating [notification card](Shared-Chrome#workspace-action-notification-cards). The header still says `0 of 2 repositories` because the working trees are clean - the Worker is separately tracking the unpushed commit on **GrayMoon** (`↑1 ↓0`). **Push** on the card applies to every listed repo in that workspace.
 
 ![Notification on Changes: commits ready to push](screenshots/workspace-notification-agent-tracking.png)
 
-The same card appears on [Agent](App-Agent#live-git-tracking) and other pages. If the commit is pushed outside GrayMoon, the Agent updates the counts and the card goes away.
+The same card appears on [Worker](App-Worker#live-git-tracking) and other pages. If the commit is pushed outside GrayMoon, the Worker updates the counts and the card goes away.

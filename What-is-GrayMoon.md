@@ -34,10 +34,10 @@ If a shared library changes and dozens of repositories need updates, GrayMoon ca
 
 ## Architecture in one paragraph
 
-The **App** (Docker) owns the web UI, database, and orchestration. The **Agent** (host service) owns git and the filesystem. Connectors store GitHub and NuGet credentials. Workspace repositories are sorted into **dependency levels** so update and push happen in a safe order: level 1 has no workspace dependencies; higher levels depend on lower ones.
+The **App** (the Docker web app, or the copy GrayMoon Desktop runs alongside itself) owns the web UI, database, and orchestration. The **Worker** (host service) owns git and the filesystem. Connectors store GitHub and NuGet credentials. Workspace repositories are sorted into **dependency levels** so update and push happen in a safe order: level 1 has no workspace dependencies; higher levels depend on lower ones.
 
 ## Next steps
 
 1. [Install the App](Install-the-App)
-2. [Getting started](Getting-Started) - Agent, connectors, fetch, first workspace
+2. [Getting started](Getting-Started) - Worker, connectors, fetch, first workspace
 3. [Workspace](Workspace-Overview) - day-to-day multi-repo work

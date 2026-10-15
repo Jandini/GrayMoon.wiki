@@ -1,30 +1,30 @@
 This walkthrough takes a brand-new GrayMoon install (no connectors, no repositories, no workspaces) all the way to a cloned workspace on disk.
 
-1. [Install the Agent](#install-the-agent)
+1. [Install the Worker](#install-the-worker)
 2. [Add connectors](#add-connectors)
 3. [Fetch repositories](#fetch-repositories)
 4. [Create a workspace and clone](#create-a-workspace-and-clone)
 
-You need two things working before real work can start: the **Agent** online, and every connector you rely on **Active** with status **OK**. Install the Agent first, then add and test connectors - do not skip testing, since a connector showing **Error** blocks fetch, clone, push, and GitHub Actions exactly as if it did not exist.
+You need two things working before real work can start: the **Worker** online, and every connector you rely on **Active** with status **OK**. Install the Worker first, then add and test connectors - do not skip testing, since a connector showing **Error** blocks fetch, clone, push, and GitHub Actions exactly as if it did not exist.
 
 Workspace folders are created under **Settings -> Root Path**. **Add Workspace** stays disabled until that path is set. See [Settings](App-Settings).
 
-## Install the Agent
+## Install the Worker
 
-The App runs in Docker and never touches the host disk. The Agent is a Windows service on this machine: it clones, fetches, writes hooks, and talks to the App over SignalR. A clean Docker install (or after uninstall) starts with the top-bar badge **offline**.
+The App never touches the host disk (it runs in Docker as a web app, or alongside GrayMoon Desktop - Desktop never connects to a Docker App; see [Install the App](Install-the-App#docker-or-desktop)). The Worker is a Windows service on this machine: it clones, fetches, writes hooks, and talks to the App over SignalR. A clean Docker install (or after uninstall) starts with the top-bar badge **offline**.
 
-Home is the first place you see that. The Agent tile button is red **Install Agent**, and the top-bar badge is red **offline**.
+Home is the first place you see that. The Worker tile button is red **Install Worker**, and the top-bar badge is red **offline**.
 
-![Home with Install Agent](screenshots/home-install-agent.png)
+![Home with Install Worker](screenshots/home-install-agent.png)
 
-Click **Install Agent** (or **Agent** in the sidebar). While the Agent is offline the **Install** tab is selected (styled red). **Host** stays hidden until the service connects.
+Click **Install Worker** (or **Worker** in the sidebar). While the Worker is offline the **Install** tab is selected (styled red). **Host** stays hidden until the service connects.
 
-![Agent Install](screenshots/agent-install.png)
+![Worker Install](screenshots/agent-install.png)
 
-Copy: **Run this PowerShell command as Administrator to install the GrayMoon Agent as a Windows service.** The read-only box is:
+Copy: **Run this PowerShell command as Administrator to install the GrayMoon Worker as a Windows service.** The read-only box is:
 
 ```powershell
-irm http://127.0.0.1:8384/api/agent/install | iex
+irm http://127.0.0.1:8384/api/worker/install | iex
 ```
 
 **Copy** puts that on the clipboard. The Windows service needs the **.NET 10 x64 runtime** on the host (**Download the .NET 10 runtime** on the same tab).
@@ -33,78 +33,78 @@ irm http://127.0.0.1:8384/api/agent/install | iex
 
 Open an **Administrator** PowerShell window (the script exits immediately if it is not elevated). Paste the command and run it.
 
-The script downloads the agent zip from the App, extracts it under `C:\Program Files\GrayMoon`, and runs `graymoon-agent.exe install`. A **fresh** install always prompts for the current Windows user's password so the `GrayMoonAgent` service can run as that account (workspace ACLs and git credentials). Type it at `Password for DOMAIN\user:` - the input is masked. You must enter the password; the service will not install without it. The installer then grants **Log on as a service** and starts the service.
+The script downloads the worker zip from the App, extracts it under `C:\Program Files\GrayMoon`, and runs `graymoon-worker.exe install`. A **fresh** install always prompts for the current Windows user's password so the `GrayMoonWorker` service can run as that account (workspace ACLs and git credentials). Type it at `Password for DOMAIN\user:` - the input is masked. You must enter the password; the service will not install without it. The installer then grants **Log on as a service** and starts the service.
 
-![PowerShell Agent install](screenshots/agent-install.gif)
+![PowerShell Worker install](screenshots/agent-install.gif)
 
 ```
-PS C:\Windows\System32> irm http://127.0.0.1:8384/api/agent/install | iex
-GrayMoon Agent Installation
+PS C:\Windows\System32> irm http://127.0.0.1:8384/api/worker/install | iex
+GrayMoon Worker Installation
 Preparing installation directory...
-Downloading agent from http://127.0.0.1:8384...
+Downloading worker from http://127.0.0.1:8384...
 Download completed.
-Extracting agent...
+Extracting worker...
 Installing service...
 Service will run as: MATT80\matt
 Password for MATT80\matt: *********
 Granting 'Log on as a service' right...
 Creating Windows service...
-Service 'GrayMoonAgent' installed and started successfully.
+Service 'GrayMoonWorker' installed and started successfully.
 
 Installation completed!
 ```
 
-When it finishes, the top-bar badge turns green **online**. The **Host** tab appears with Agent / Dotnet / Git / GitVersion versions. Full page reference: [Agent](App-Agent).
+When it finishes, the top-bar badge turns green **online**. The **Host** tab appears with Worker / Dotnet / Git / GitVersion versions. Full page reference: [Worker](App-Worker).
 
 ## Update
 
-The install script is also the update. After an App upgrade (or if you replace the host binary with a different build), the agent semver may not match the App. The top-bar badge turns red **update**, Home's Agent tile becomes red **Upgrade Agent**, and the Agent page tab is labeled **Update**.
+The install script is also the update. After an App upgrade (or if you replace the host binary with a different build), the worker semver may not match the App. The top-bar badge turns red **update**, Home's Worker tile becomes red **Upgrade Worker**, and the Worker page tab is labeled **Update**.
 
-![Home with Upgrade Agent](screenshots/home-upgrade-agent.png)
+![Home with Upgrade Worker](screenshots/home-upgrade-agent.png)
 
-Open **Agent**. The **Update** tab is selected (red). A note names the running agent version. The command box is the same install command:
+Open **Worker**. The **Update** tab is selected (red). A note names the running worker version. The command box is the same install command:
 
-![Agent Update](screenshots/agent-update.png)
+![Worker Update](screenshots/agent-update.png)
 
 ```powershell
-irm http://127.0.0.1:8384/api/agent/install | iex
+irm http://127.0.0.1:8384/api/worker/install | iex
 ```
 
-**Host** stays available because the old agent is still connected. The **Agent** row shows the mismatched semver (here `0.1.0-fix-sync-to-default.263`) next to the App version in the top bar (`0.1.0-main.262`):
+**Host** stays available because the old worker is still connected. The **Worker** row shows the mismatched semver (here `0.1.0-fix-sync-to-default.263`) next to the App version in the top bar (`0.1.0-main.262`):
 
-![Agent Host during version mismatch](screenshots/agent-update-host.png)
+![Worker Host during version mismatch](screenshots/agent-update-host.png)
 
-Run the command in Administrator PowerShell. Because `GrayMoonAgent` already exists, there is **no password prompt**. The script stops the service, downloads the zip from the App, replaces `C:\Program Files\GrayMoon`, updates the existing service, and starts it. When the new agent reconnects and versions match, the badge is green **online** again.
+Run the command in Administrator PowerShell. Because `GrayMoonWorker` already exists, there is **no password prompt**. The script stops the service, downloads the zip from the App, replaces `C:\Program Files\GrayMoon`, updates the existing service, and starts it. When the new worker reconnects and versions match, the badge is green **online** again.
 
 ## Self-update from the badge
 
 You do not have to copy the command. Click the red **update** badge in the top bar.
 
-That sends a `SelfUpdate` command to the running agent. The badge turns blue **updating** while a detached PowerShell process runs the same `irm .../api/agent/install | iex` script (no password). When the new service connects and the version matches, the badge returns to green **online**.
+That sends a `SelfUpdate` command to the running worker. The badge turns blue **updating** while a detached PowerShell process runs the same `irm .../api/worker/install | iex` script (no password). When the new service connects and the version matches, the badge returns to green **online**.
 
-If the click cannot start the update, a toast shows **Agent update failed.** and GrayMoon opens `/agent` so you can run the command yourself. Full write-up: [Agent - Self-update from the badge](App-Agent#self-update-from-the-badge).
+If the click cannot start the update, a toast shows **Worker update failed.** and GrayMoon opens `/worker` so you can run the command yourself. Full write-up: [Worker - Self-update from the badge](App-Worker#self-update-from-the-badge).
 
 ## Uninstall
 
 To remove the service later, use the **Uninstall** tab command in an Administrator PowerShell window:
 
 ```powershell
-irm http://127.0.0.1:8384/api/agent/uninstall | iex
+irm http://127.0.0.1:8384/api/worker/uninstall | iex
 ```
 
 ```
-PS C:\Windows\System32> irm http://127.0.0.1:8384/api/agent/uninstall | iex
-GrayMoon Agent Uninstallation
+PS C:\Windows\System32> irm http://127.0.0.1:8384/api/worker/uninstall | iex
+GrayMoon Worker Uninstallation
 Removing service...
 Stopping service...
-Service 'GrayMoonAgent' removed.
+Service 'GrayMoonWorker' removed.
 Removing installation directory...
 Installation directory removed.
 
 Uninstallation completed!
 ```
 
-That stops and deletes `GrayMoonAgent` and removes `C:\Program Files\GrayMoon`. The App stays running; the badge goes **offline** again.
+That stops and deletes `GrayMoonWorker` and removes `C:\Program Files\GrayMoon`. The App stays running; the badge goes **offline** again.
 
 ## Add connectors
 
@@ -201,7 +201,7 @@ A workspace is a named folder under Settings **Root Path**, plus a set of catalo
 
 ## Add workspace Demo
 
-A clean install shows **0 workspaces** / **No workspaces found. Add your first workspace to get started.** Agent must be **online** and Root Path must be set.
+A clean install shows **0 workspaces** / **No workspaces found. Add your first workspace to get started.** Worker must be **online** and Root Path must be set.
 
 **Add Workspace**:
 
@@ -293,7 +293,7 @@ For a clean workspace, pick **Sync** from that menu. That both remembers Sync as
 
 ## Sync (clone)
 
-**Sync** is the first-time clone. For each selected repo the Agent:
+**Sync** is the first-time clone. For each selected repo the Worker:
 
 1. Creates `C:\Workspace\Demo\{RepositoryName}` if it is missing (`git clone`)
 2. Fetches origin (prune + tags)
@@ -304,7 +304,7 @@ For a clean workspace, pick **Sync** from that menu. That both remembers Sync as
 
 Repos that already have a folder are refreshed in place, not cloned a second time.
 
-Overlay: **Synchronizing...**, then **Synchronized N of 11**, **Abort**, live git terminal (`Cloning into 'MezzoRecovery.TapeTools'...`, fetch, GitVersion). Agent queue in the top bar: **Agent is completing N tasks.**
+Overlay: **Synchronizing...**, then **Synchronized N of 11**, **Abort**, live git terminal (`Cloning into 'MezzoRecovery.TapeTools'...`, fetch, GitVersion). Worker queue in the top bar: **Worker is completing N tasks.**
 
 ![Sync clone overlay](screenshots/setup-demo-sync-clone-overlay.png)
 
@@ -314,11 +314,11 @@ When the job finishes, rows are **in sync**, versions and `main` are filled, and
 
 ![After first Sync](screenshots/setup-demo-synced.png)
 
-## Agent hooks
+## Worker hooks
 
-On clone (and on later Sync), the Agent writes these hooks into each repo's `.git/hooks`:
+On clone (and on later Sync), the Worker writes these hooks into each repo's `.git/hooks`:
 
-| Hook | When it fires | Agent URL |
+| Hook | When it fires | Worker URL |
 | --- | --- | --- |
 | `post-commit` | After a commit (GrayMoon, IDE, or terminal) | `POST http://127.0.0.1:9191/hook/commit` |
 | `post-checkout` | After a branch/commit checkout (`$3 = 1` branch checkout) | `.../hook/checkout` |
@@ -326,15 +326,15 @@ On clone (and on later Sync), the Agent writes these hooks into each repo's `.gi
 | `post-update` | After a ref update | `.../hook/commit` |
 | `pre-push` | Before a push | `.../hook/push` |
 
-Each hook is a small `#!/bin/sh` script that `curl`s JSON `{ repositoryId, workspaceId, repositoryPath }` to the Agent's local listener (port **9191**). Timeouts are short (`--connect-timeout 1 --max-time 2`) and failures are ignored (`|| true`) so git is never blocked if the Agent is stopped.
+Each hook is a small `#!/bin/sh` script that `curl`s JSON `{ repositoryId, workspaceId, repositoryPath }` to the Worker's local listener (port **9191**). Timeouts are short (`--connect-timeout 1 --max-time 2`) and failures are ignored (`|| true`) so git is never blocked if the Worker is stopped.
 
-The Agent then recounts commits / version / branch and pushes a snapshot to the App. That is how [workspace action notification cards](Shared-Chrome#workspace-action-notification-cards) appear even when you commit outside GrayMoon. Full write-up: [Agent - Live git tracking](App-Agent#live-git-tracking).
+The Worker then recounts commits / version / branch and pushes a snapshot to the App. That is how [workspace action notification cards](Shared-Chrome#workspace-action-notification-cards) appear even when you commit outside GrayMoon. Full write-up: [Worker - Live git tracking](App-Worker#live-git-tracking).
 
 Sample `post-commit` after this Demo clone (TapeTools):
 
 ```
 #!/bin/sh
-# Created by GrayMoon.Agent at ...
+# Created by GrayMoon.Worker at ...
 curl -s --connect-timeout 1 --max-time 2 -X POST "http://127.0.0.1:9191/hook/commit" ...
 ```
 

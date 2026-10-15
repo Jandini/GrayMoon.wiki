@@ -196,7 +196,7 @@ Pick one path after you understand the logs:
 If Level 2 packages are on the feed but GrayMoon already stopped:
 
 1. **Repositories** -> yellow **Push** or **Push Updated** caret -> **Push Only**
-2. Or push from git locally; the Agent hook updates the grid on next sync
+2. Or push from git locally; the Worker hook updates the grid on next sync
 
 **Push Only** skips `.csproj` rewrite and only pushes repos with outgoing commits or no upstream.
 
@@ -459,7 +459,7 @@ That is expected - not a failed sync. The next step is merge Level 2 PRs on GitH
 
 ## Refreshing PR status after GitHub merge
 
-GrayMoon runs **locally** on your machine (App + Agent). GitHub cannot send webhook events to it, so the grid does **not** update the moment you click **Merge** in GitHub. PR badges stay green `#NNN` until GrayMoon pulls fresh state from the GitHub API.
+GrayMoon runs **locally** on your machine (App + Worker). GitHub cannot send webhook events to it, so the grid does **not** update the moment you click **Merge** in GitHub. PR badges stay green `#NNN` until GrayMoon pulls fresh state from the GitHub API.
 
 ### All ways to re-check PR status
 

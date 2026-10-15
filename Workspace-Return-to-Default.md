@@ -26,7 +26,7 @@ On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret 
 - **Create PRs...** - not this action.
 - **Return to Default** - this flow.
 
-The Agent must be online. **Branch** stays disabled while a Repositories job is running or the Agent has pending tasks, and when the workspace has zero repos. Repos already on default are skipped. If every repo is already on default, a toast says **All repositories are already on the default branch.** and nothing else runs. Repos on tags are skipped.
+The Worker must be online. **Branch** stays disabled while a Repositories job is running or the Worker has pending tasks, and when the workspace has zero repos. Repos already on default are skipped. If every repo is already on default, a toast says **All repositories are already on the default branch.** and nothing else runs. Repos on tags are skipped.
 
 ## What not to do (hard abort vs merge workflow)
 Use **Branch menu -> Return to Default** only as a hard abort/discard: it checks out default across *every* eligible repo and deletes the current feature branch refs locally (and optionally on origin).
