@@ -33,7 +33,7 @@ You also need **working connectors** (GitHub, and NuGet if you publish packages)
 1. Install the Worker (Administrator PowerShell; a Windows user password is required once).
 2. Add connectors, turn them **Active**, and confirm **OK**.
 3. Fetch repositories from GitHub into the catalog.
-4. Create a workspace and pick the repositories you need.
+4. Create a workspace and pick the repositories you need, or [restore one from a repository](Restore-Workspace) that already contains `graymoon.json`.
 5. **Sync** to clone them all under your workspace root path.
 6. Create or switch a feature branch across every selected repository.
 7. Run dependency or version updates when packages drift.
@@ -45,6 +45,6 @@ You also need **working connectors** (GitHub, and NuGet if you publish packages)
 
 **Inside a workspace**: [Repositories](Workspace-Repositories) - [Changes](Workspace-Changes) - [Projects](Workspace-Projects) - [Packages](Workspace-Packages) - [Files](Workspace-Files) - [Dependencies](Workspace-Dependencies) - [Actions](Workspace-Actions)
 
-**Common workflows**: [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [Prepare Workspace](Workspace-Prepare-Workspace) - [Return to Default](Workspace-Return-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
+**Common workflows**: [Features](Workspace-Features) - [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [Prepare Workspace](Workspace-Prepare-Workspace) - [Return to Default](Workspace-Return-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
 
 Use the sidebar on the right to jump straight to any page. Every page includes real screenshots from a running GrayMoon instance.

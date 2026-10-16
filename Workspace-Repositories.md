@@ -3,16 +3,16 @@ This is the main workspace grid. Opening a workspace from [Workspaces](App-Works
 
 ![Workspace Repositories](screenshots/workspace-repositories.png)
 
-The screenshots above are a two-repo workspace (GrayMoon). A larger workspace looks the same, with more **Level** groups. **MezzoRecovery** - a real multi-repo project used throughout these docs - has 11 repositories: Level 1 libraries and shared tooling, Level 2 packages that consume those libraries, and Level 3 services / standalone tools that consume the packages.
+The first screenshot is a smaller workspace (GrayMoon). **MezzoRecovery** - a real multi-repo project used throughout these docs - has 11 repositories. Levels are listed highest first. On the current grid: **Level 4** is `MezzoRecovery` and `MezzoRecovery.Solution`; **Level 3** is `MezzoRecovery.Api`, `MezzoRecovery.TapeTools`, and `MezzoRecovery.Agent`; **Level 2** is `MezzoRecovery.Tape` and `MezzoRecovery.Mezzo`; **Level 1** is the remaining four (`TapeDrive` on tag `0.2.0`, `TapeImage`, `Website`, `DockerBase`).
 
 ![MezzoRecovery repositories](screenshots/workspace2-repositories.png)
 
-Level 3 here is `MezzoRecovery.Api` (service), `MezzoRecovery.TapeTools` (tool), and `MezzoRecovery.Agent` (agent/service). Level 2 is `MezzoRecovery.Tape` and `MezzoRecovery.Mezzo`. Level 1 holds the remaining six (including `TapeDrive`, `TapeImage`, `Website`, `DockerBase`, `Solution`, and the root `MezzoRecovery` repo). Green dependency-count badges on higher levels show how many workspace packages that repo consumes.
+Green dependency-count badges on higher levels show how many workspace packages that repo consumes. `TapeDrive` is pinned to tag `0.2.0`; the other rows shown here are on `main` and in sync.
 
 ## Header
 
 - Title: **Repositories**
-- Breadcrumb subtitle: clickable **workspace** (goes to `/workspaces`) then `| N repositories` (or `N repositories found`). Clicking the count opens the same select-repositories modal as the Workspaces row **Repositories** button.
+- Subtitle: the workspace (or Feature) name, then `N repositories` (or `N repositories found`). The context control in the toolbar is the same name, with **+** for [New Feature](Workspace-Features).
 - While the worker has queued work: "Worker is completing N task(s)" (spinner if the overlay is not already showing).
 - [Filter search](Shared-Chrome#filter-search-shared) - "Search repositories…"
 

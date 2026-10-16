@@ -1,0 +1,35 @@
+A **Feature** is a worktree checkout of the workspace, stored beside the main workspace folder. The workspace itself stays on its current branch. The Feature gets its own folder and its own branch, starting from the committed state of the current workspace. Uncommitted changes in the workspace are not copied.
+
+This is separate from [Prepare Workspace](Workspace-Prepare-Workspace), which creates a branch inside the workspace checkout.
+
+## Where Features are stored
+
+**Settings** â†’ **Feature storage root**.
+
+The hint on that card: "Where GrayMoon creates Feature worktrees on the Worker host (under this folder as workspace\features\feature)." The default is the Worker machine's user profile `\.graymoon`, so the App can run in a container. **Use Worker default** asks the connected Worker for that path. **Save** stores it. Changing the root does not move Features that already exist. Success: "Feature storage root saved. Existing Features keep their previous paths."
+
+![Settings, including Feature storage root](screenshots/settings.png)
+
+## Open New Feature
+
+On a workspace **Repositories** page, the context control at the left of the toolbar shows the current workspace name (for example **MezzoRecovery**). The **+** button next to it is **New Feature**.
+
+![MezzoRecovery repositories, with the Feature control](screenshots/workspace2-repositories.png)
+
+## New Feature dialog
+
+Title: **New Feature** with the subtitle **worktree**.
+
+- **Feature name** (branch) - required. Invalid names are shown under the field. **New Feature** stays disabled until the name is valid.
+- **Based on** - read-only **Current Workspace**, plus the shared branch name when every workspace repository is on the same branch.
+- Explanation: "The Feature starts from the current committed state of main. Uncommitted changes in Workspace are not copied and remain in Workspace." **main** is the shared branch shown next to **Current Workspace**.
+- If that branch name already exists in some repositories, the dialog lists those repositories and refs and asks you to choose a different Feature name, or delete those branches first.
+- **Cancel** closes the dialog. **New Feature** starts the job. While it runs, the page overlay says it is creating the feature.
+
+![New Feature dialog](screenshots/workspace1-new-feature-modal.png)
+
+## Switching
+
+The same context control lists **Workspace** and **Features**. Pick a Feature to view that worktree (repositories, changes, and files for that checkout). **Switch Workspace** in that menu returns to the Workspaces list.
+
+Removing a workspace that still has Features requires the acknowledgement on [Remove Workspace](App-Workspaces#row-actions). The Feature folders on disk are left in place.

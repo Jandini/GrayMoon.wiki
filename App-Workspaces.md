@@ -8,6 +8,7 @@ List of all workspaces. Opening a workspace name switches the sidebar to the [wo
 - Title: **Workspaces**
 - Subtitle count: `N workspace(s)` or `N workspace(s) found` when a search is active; `0 workspaces` when empty.
 - [Filter search](Shared-Chrome#filter-search-shared) - placeholder "Search workspaces…". Disabled when there are no workspaces.
+- **Restore from repository** - opens [Restore Workspace](Restore-Workspace). Use this when a repository already contains `graymoon.json`.
 - **Add Workspace** (blue) - opens the Add Workspace modal. Creating a workspace requires a connected Worker and a configured workspace root path (Settings).
 
 ## Search fields
@@ -34,7 +35,7 @@ Load failure: red alert with triangle icon.
 | Path | Absolute folder: `{root}\{WorkspaceName}` (or the workspace's own root) | Display only; truncated with ellipsis |
 | Repos | Count of linked repositories | Display only |
 | Projects | Sum of `.csproj` project counts across those repos | Display only |
-| Actions | **Edit**, **Delete**, **Repositories** | See below |
+| Actions | **Edit**, **Repositories**, **Remove** | See below |
 
 Columns are resizable.
 
@@ -47,8 +48,8 @@ Columns are resizable.
 
 ### Row actions
 
-- **Edit** - opens Edit Workspace modal (same fields as Add).
-- **Delete** - confirmation modal: "Delete workspace **{name}**?" Buttons: Cancel, **Delete** (red, spinner while deleting). Escape cancels, Enter confirms.
+- **Edit** - opens Edit Workspace modal (same fields as Add). Rename and root changes stay disabled while the workspace still has Features.
+- **Remove** - confirmation titled **Remove Workspace**: "Remove workspace **{name}**?" and "Only the GrayMoon workspace will be removed. Repositories on disk will stay untouched." If the workspace has Features, you must check the acknowledgement: removing the workspace loses track of those Features, and the folders on disk are left in place. Buttons: Cancel, **Remove** (red, spinner while removing). Escape cancels, Enter confirms.
 - **Repositories** - opens the select-repositories modal for that workspace (not the nested Repositories page). Title: "Select repositories for {name}".
 
 ## Add / Edit Workspace modal

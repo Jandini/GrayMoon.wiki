@@ -24,6 +24,7 @@ Examples in these pages use **GrayMoon** (a small two-repo workspace) and **Mezz
 | Bring a feature branch up to date with default | [Update branch from default](Workspace-Update-Branch-from-Default) |
 | Pull incoming commits | [Incoming commits](Workspace-Incoming-Commits) |
 | Declare extra ordering edges | [Custom dependencies](Workspace-Custom-Dependencies) |
+| Worktree checkout beside the workspace | [Features](Workspace-Features) |
 | Branch + optional update + push in one wizard | [Prepare Workspace](Workspace-Prepare-Workspace) |
 | After merge: return everyone to default | [Return to Default](Workspace-Return-to-Default) |
 | Reset local outgoing commits before push | [Undo Push Commits](Workspace-Undo-Push-Commits) |

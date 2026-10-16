@@ -10,6 +10,7 @@
 * [Shared Chrome](Shared-Chrome)
 * [Home page](App-Home)
 * [Workspaces](App-Workspaces)
+* [Restore from repository](Restore-Workspace)
 * [Repository Catalog](App-Repository-Catalog)
 * [Connectors](App-Connectors)
 * [Worker](App-Worker)
@@ -28,6 +29,7 @@
 **Workspace workflows**
 * [New Branch](Workspace-New-Branch)
 * [Switch Branch](Workspace-Switch-Branch)
+* [Features (worktrees)](Workspace-Features)
 * [Prepare Workspace](Workspace-Prepare-Workspace)
 * [Return to Default](Workspace-Return-to-Default)
 * [Restore Packages](Workspace-Restore-Packages)

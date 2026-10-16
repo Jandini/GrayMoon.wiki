@@ -19,6 +19,15 @@
   - Failure: "Failed to save. Please try again."
 - Empty path is allowed (clears the setting). New workspaces cannot be created until a valid path is set (Add Workspace modal explains this).
 
+## Feature storage root
+
+On the same **Workspace** card, under **Root Path**.
+
+- **Feature storage root** - where the Worker creates Feature worktrees (`workspace\features\feature` under this folder).
+- Hint: defaults to the Worker machine's user profile `\.graymoon` so the App can run in a container. Changing this does not move existing Features.
+- **Use Worker default** - asks the connected Worker for that profile path.
+- **Save** - "Feature storage root saved. Existing Features keep their previous paths."
+- See [Features](Workspace-Features).
 ## Terminal color card
 
 Changes save immediately (no Save button). Applies to the [loading-overlay](Shared-Chrome#loading-overlay) command log and the live GitHub Actions terminal on workspace Actions. Errors stay red in both themes.

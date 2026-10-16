@@ -13,9 +13,10 @@ While deciding, the page shows a muted "Loading..." line.
 
 ## Banner
 
-- GrayMoon moon logo.
+- GrayMoon wordmark on the moon artwork.
 - Title: **GrayMoon**.
-- Subtitle: **Git version and .NET dependency orchestrator.**
+- Tagline: **All repos moving together.**
+- Beside it: **The journey starts here...** and **Join Discussion** (opens the GrayMoon GitHub discussions).
 
 ## Tiles
 
