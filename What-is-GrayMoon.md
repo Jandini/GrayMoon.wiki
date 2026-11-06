@@ -9,7 +9,7 @@ A **Basic** workspace is git only: branches, Changes, and pull requests, without
 - .NET teams with multiple services and shared libraries or packages
 - teams that use semantic versioning with GitVersion
 - developers doing cross-repository feature work
-- teams using AI IDEs (VS Code / Cursor) where cross-repo context helps productivity
+- teams using AI IDEs (VS Code / Cursor) or AI coding agents (Claude, Codex, Cursor Agent) where cross-repo context helps productivity
 
 ## What you can do
 
@@ -24,6 +24,8 @@ A **Basic** workspace is git only: branches, Changes, and pull requests, without
 - Group repositories by dependency level and type (services vs packages/libraries)
 - See GitHub Actions results for the current branch across the whole workspace
 - Create pull requests for one, several, or all eligible workspace repositories from one dialog (optional reviewers and draft)
+- Write the commit message and the pull request title and description with the Claude, Codex, or Cursor Agent CLI already installed on the host
+- Build a CodeGraph index for a new Feature so an AI coding agent has accurate cross-repository context from the start
 
 ## Why teams use it
 
@@ -33,6 +35,7 @@ A **Basic** workspace is git only: branches, Changes, and pull requests, without
 - One feature branch across repos with optional auto-update, commit, and push
 - Parallel pushes within a level so the full workflow finishes faster than pushing repo-by-repo
 - Tracking of changed files across repositories so you can avoid unnecessary PRs when only dependency versions changed
+- AI-drafted commit messages and pull request text, built from the actual git evidence instead of a blank box
 
 ## Architecture in one paragraph
 

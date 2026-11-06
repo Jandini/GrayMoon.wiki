@@ -45,6 +45,6 @@ You also need **working connectors** (GitHub, and NuGet if you publish packages)
 
 **Inside a workspace**: [Repositories](Workspace-Repositories) - [Changes](Workspace-Changes) - [Projects](Workspace-Projects) - [Packages](Workspace-Packages) - [Files](Workspace-Files) - [Dependencies](Workspace-Dependencies) - [Actions](Workspace-Actions)
 
-**Common workflows**: [Features](Workspace-Features) - [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [Prepare Workspace](Workspace-Prepare-Workspace) - [Return to Default](Workspace-Return-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits)
+**Common workflows**: [Features](Workspace-Features) - [New Branch](Workspace-New-Branch) - [Switch Branch](Workspace-Switch-Branch) - [Prepare Workspace](Workspace-Prepare-Workspace) - [Return to Default](Workspace-Return-to-Default) - [Restore Packages](Workspace-Restore-Packages) - [Undo Push Commits](Workspace-Undo-Push-Commits) - [AI commit and pull request text](AI-Commit-and-Pull-Request-Text)
 
 Use the sidebar on the right to jump straight to any page. Every page includes real screenshots from a running GrayMoon instance.
