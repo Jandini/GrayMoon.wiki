@@ -38,13 +38,9 @@ Each tile has an icon, title, one-line description, and a button.
 | Version mismatch | Upgrade Worker | red |
 | Offline / connecting / anything else | Install Worker | red |
 
-When the Worker is not installed, Home looks like this (red **Install Worker**, red **offline** badge):
+When the Worker is not installed, Home shows a red **Install Worker** button and a red **offline** badge.
 
-![Home with Install Worker](screenshots/home-install-agent.png)
-
-When the Worker is connected but its version does not match the App, the tile is red **Upgrade Worker** and the top-bar badge is red **update**:
-
-![Home with Upgrade Worker](screenshots/home-upgrade-agent.png)
+When the Worker is connected but its version does not match the App, the tile is red **Upgrade Worker** and the top-bar badge is red **update**.
 
 **Upgrade Worker** goes to `/worker` (Update tab). Clicking the **update** badge starts a self-update instead of navigating - see [Worker - Self-update from the badge](App-Worker#self-update-from-the-badge).
 

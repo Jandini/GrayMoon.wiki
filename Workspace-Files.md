@@ -280,3 +280,7 @@ Field prefix:
 - [Repositories](Workspace-Repositories) - dependency badge, Update / Push Updated
 - [Changes](Workspace-Changes) - review Update diffs before commit
 - Known issue: the dependency badge can show "2 of 1" when a version file references its own repository.
+
+## Where the configuration lives
+
+Version-file configurations live in `graymoon.json` as `versionFiles`. Sync, adopt, and Restore bring them back. `{@Repo}` requires GitVersion. `{@Repo:branch}` and `{@Repo:commit}` always resolve.

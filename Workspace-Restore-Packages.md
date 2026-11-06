@@ -146,3 +146,7 @@ Manual restore targets **all** non-tag-pinned tracked projects in the workspace 
 - [Prepare Workspace](Workspace-Prepare-Workspace) - branch + update + push
 - [Packages](Workspace-Packages) - registry mapping and connector role during push wait
 - [Dependencies](Workspace-Dependencies) - dependency levels that drive push ordering
+
+## What does not restore
+
+**Restore** on the Sync menu is the manual restore, and only a .NET Dependency workspace has it. Update and Push from the notification card does not restore packages. The update dialog's restore option is separate and starts unticked.

@@ -46,3 +46,7 @@ docker pull jandini/graymoon:latest && docker stop graymoon || true && docker rm
 3. Continue with the full [Getting started](Getting-Started) walkthrough.
 
 GrayMoon Desktop is a separate way to run GrayMoon, not a client for the Docker App - see [Docker or Desktop](#docker-or-desktop). See also [Layout](Layout#graymoon-desktop).
+
+## Desktop shell
+
+Window, tray, **Check for updates...**, and About are on the [Desktop](Desktop) page. The Docker commands on this page stay the way to run the browser App.

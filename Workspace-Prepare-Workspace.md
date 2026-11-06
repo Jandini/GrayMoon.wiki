@@ -14,7 +14,7 @@ The **Branch** caret on Repositories:
 
 - **Prepare Workspace** - this wizard.
 - **New Branch** / **Switch Branch** - [New Branch](Workspace-New-Branch) / [Switch Branch](Workspace-Switch-Branch).
-- **Create PRs...** / **Return to Default** - not this wizard. Return to Default is [Return to Default](Workspace-Return-to-Default).
+- **Create PR** / **Return to Default** - not this wizard. Return to Default is [Return to Default](Workspace-Return-to-Default).
 
 ## The dialog
 
@@ -44,13 +44,13 @@ Filled for this run (`new-feature-demo`, based on default `main`, both checkboxe
 
 1. **Creating branches...** then **Created N of M**. `git checkout -b` from the chosen base on every repo (skip tagged repos if that box is on). Same as New Branch.
 2. **Updating dependencies...** then per-level **Committed N of M** if **Update dependencies** is on. Same as Update Only: rewrite `.csproj`, commit (`chore(deps): update package versions` when the message is left empty).
-3. **Preparing push...** then level-by-level push if **Push changes** is on. After each level, wait until required packages appear on the mapped NuGet feed. Timeout is **3 minutes per package** at that level. If CI does not publish in that window, **GrayMoon WILL STOP**. It does not drive CI; it only polls the feed.
+3. **Preparing push...** then level-by-level push if **Push changes** is on. After each level, wait until required packages appear on the mapped NuGet feed. Timeout is **5 minutes per package** at that level. A level can push while the next level is still updating. If that push lane cannot run, GrayMoon asks **Continue with normal push?** and then runs Update Only, then Push Only. If CI does not publish in that window, **GrayMoon WILL STOP**. It does not drive CI; it only polls the feed.
 
 Overlay while Level 2 deps were committing (**Committed 2 of 2**), live git log in the background:
 
 ![Prepare Workspace overlay: updating](screenshots/workspace2-new-feature-overlay-updating.png)
 
-After Level 1 was pushed, waiting on those nupkgs before Level 2 (**Waiting for 3 packages...**, countdown from about nine minutes = 3 packages x 3 minutes):
+After Level 1 was pushed, waiting on those nupkgs before Level 2 (**Waiting for 3 packages...**, the frame shows the earlier 3-minute default, about nine minutes for 3 packages; the default is now 5 minutes per package):
 
 ![Prepare Workspace overlay: waiting for packages](screenshots/workspace2-new-feature-overlay-waiting.png)
 
@@ -65,3 +65,5 @@ On MezzoRecovery the job completed without hitting the timeout. Every row is on 
 ![After Prepare Workspace](screenshots/workspace2-new-feature-finished.png)
 
 That finished grid is what **Push Updated** looks like after a successful combined run, except Prepare Workspace also created the branch first.
+
+If any selected repository cannot create the branch, Prepare Workspace stops before update and push: **Prepare Workspace stopped: branches could not be created in all selected repositories.**

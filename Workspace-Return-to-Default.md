@@ -23,7 +23,7 @@ On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret 
 ![Branch menu with Return to Default](screenshots/workspace2-sync-to-default-menu.png)
 
 - **Prepare Workspace** / **New Branch** / **Switch Branch** - not this action.
-- **Create PRs...** - not this action.
+- **Create PR** - not this action.
 - **Return to Default** - this flow.
 
 The Worker must be online. **Branch** stays disabled while a Repositories job is running or the Worker has pending tasks, and when the workspace has zero repos. Repos already on default are skipped. If every repo is already on default, a toast says **All repositories are already on the default branch.** and nothing else runs. Repos on tags are skipped.
@@ -209,7 +209,7 @@ That guard is the point of the per-level control. Unique work on a consuming rep
 
 The usual happy path is: merge the PRs **by dependency level**, then rewind that level so clones drop the merged feature branch and pick up latest default.
 
-1. Open PRs (**Create PRs...**). Merge **Level 1** first so the base packages exist on default (and on the feed).
+1. Open PRs (**Create PR**). Merge **Level 1** first so the base packages exist on default (and on the feed).
 2. Rewind **Level 1**. Those six clones leave `new-feature-demo`, delete the merged branch locally and on origin, and pull `main`. Level 2 / 3 stay on the feature branch until *their* PRs merge - they can keep building against the feature while Level 1 is already clean.
 3. Merge **Level 2** PRs (they already consumed Level 1 packages; those packages now live on default). Rewind **Level 2**. The skip no longer applies: the PR is merged, so ahead-of-default is treated as landed work, not lost work. **Proceed** is blue, no countdown.
 4. Merge **Level 3**, rewind **Level 3**.
@@ -255,3 +255,7 @@ For many repos at once after a multi-repo merge wave, prefer Level rewind or wor
 - It does not bump `.csproj` / file versions or make a new commit on default.
 - It does not switch you to another feature branch (use [Switch Branch](Workspace-Switch-Branch) if you still want that work).
 - It does not keep the feature branch around. If you only wanted to visit `main` and come back, use Switch Branch instead.
+
+## From Merge PRs
+
+**Merge PRs...** can return repositories itself. Tick **Return to default branch**, then choose **Merged** or **All repositories**. **Return to Default** on the level menu is still the separate dialog described above.

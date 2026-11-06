@@ -18,8 +18,6 @@ The default tab depends on connection:
 
 ### Install
 
-![Worker Install](screenshots/agent-install.png)
-
 - Tab label is **Install** when the worker is offline or already compatible.
 - Copy: "Run this PowerShell command as Administrator to install the GrayMoon Worker as a Windows service:"
 - Read-only command box: `irm {appBase}/api/worker/install | iex`
@@ -29,8 +27,6 @@ The default tab depends on connection:
 - Footer: "You can download and run the worker executable manually." **Download** starts a browser download of the worker binary.
 
 A **fresh** Windows install always prompts for the current user's password so `GrayMoonWorker` can run as that account. You must enter the password; the service will not install without it. The installer then grants **Log on as a service** and starts the service. First-day walkthrough: [getting-started/00-worker.md](Getting-Started#install-the-worker).
-
-![PowerShell Worker install](screenshots/agent-install.gif)
 
 ```
 PS C:\Windows\System32> irm http://127.0.0.1:8384/api/worker/install | iex
@@ -51,15 +47,11 @@ Installation completed!
 
 ### Update
 
-The same **Install** command is the update path. There is no separate update script. When the connected worker semver does not match the App, the tab label becomes **Update** (styled red) and a note names the running worker version:
-
-![Worker Update](screenshots/agent-update.png)
+The same **Install** command is the update path. There is no separate update script. When the connected worker semver does not match the App, the tab label becomes **Update** (styled red) and a note names the running worker version.
 
 - Note: "The worker is running version **{semver}**, which is not compatible with this application. Run the command below to update."
 - Command is unchanged: `irm {appBase}/api/worker/install | iex`
-- **Host** stays visible (the worker is still connected). The Host **Worker** row shows the old semver next to the App version in the top bar:
-
-![Worker Host during version mismatch](screenshots/agent-update-host.png)
+- **Host** stays visible (the worker is still connected). The Host **Worker** row shows the old semver next to the App version in the top bar.
 
 Because `GrayMoonWorker` already exists, the script does **not** ask for a password. It stops the running service, replaces the files under `C:\Program Files\GrayMoon`, updates the existing service configuration, and starts it again. After reconnect the badge returns to green **online** and the tab label is **Install** again.
 
@@ -101,7 +93,7 @@ Visible only when the worker is connected (including version mismatch). Two-colu
 
 Footer note:
 
-- "All prerequisites are installed." when Dotnet, Git, and GitVersion are all present.
+- "All prerequisites are installed." when Dotnet, Git, and GitVersion are all present. Claude, Codex, Cursor Agent, and CodeGraph are also listed on this tab when they are installed. They are not required for that sentence.
 - Otherwise "Install the missing prerequisites above." and the **Host** tab itself is styled as missing.
 
 If host info fails to load, a muted error string is shown instead of the grid. While loading: "Loading…"
@@ -109,8 +101,6 @@ If host info fails to load, a muted error string is shown instead of the grid. W
 ## Self-update from the badge
 
 When versions do not match, the [top-bar badge](Shared-Chrome#worker-status-badge) is red **update** instead of green **online**. Tooltip: "Worker version mismatch. Worker version: {semver}. Click to update." Home uses the same state for the red **Upgrade Worker** button.
-
-![Home with Upgrade Worker](screenshots/home-upgrade-agent.png)
 
 Clicking the **update** badge starts an in-place self-update. It does **not** navigate to `/worker` first.
 
@@ -126,7 +116,7 @@ Badge self-update is Windows-only. On Linux, run the install script from the **U
 
 ## Live git tracking
 
-The Worker is what keeps GrayMoon up to date when you use git **outside** the app (IDE, terminal, another GUI). After a repo is cloned, the Worker writes git hooks into it (`post-commit`, `post-checkout`, `post-merge`, `pre-push`). Those hooks POST to the Worker's local listener (`http://127.0.0.1:9191/hook/...`) on every matching git event, whether GrayMoon started the command or not.
+The Worker is what keeps GrayMoon up to date when you use git **outside** the app (IDE, terminal, another GUI). After a repo is cloned, the Worker writes git hooks into it (`post-commit`, `post-checkout`, `post-merge`, `pre-push`, `reference-transaction`). Those hooks POST to the Worker's local listener (`http://127.0.0.1:9191/hook/...`) on every matching git event, whether GrayMoon started the command or not.
 
 The Worker then recounts outgoing and incoming commits (and version / branch) and sends that snapshot to the App. The App persists it and refreshes the [workspace action notification cards](Shared-Chrome#workspace-action-notification-cards). You do not have to open Repositories or click **Sync** for the card to appear.
 
@@ -137,3 +127,13 @@ That is why the same **commits ready to push** card shows on the Worker page its
 The card is **per workspace**, with one row per repository that still needs action. Here the GrayMoon workspace has two repos; only **GrayMoon** is listed (`↑1 ↓0`) because **GrayMoon.Desktop** is already `↑0 ↓0`. After a multi-repo commit both rows appear on the same card (see [Shared chrome](Shared-Chrome#workspace-action-notification-cards)).
 
 If you **push outside** GrayMoon, the `pre-push` hook fires. The Worker waits until outgoing commits drop to 0, then the App updates. That repo leaves the card; when nothing in the workspace still needs push, pull, or update, the card disappears.
+
+## Install All and Restart
+
+**Install All** installs the .NET SDK, Git, GitVersion, Claude, Codex, and Cursor Agent, then restarts the Worker. **Restart** on the Host tab restarts the Worker so it can find an AI agent that was just installed. Both run only from the Desktop window.
+
+Desktop can also ask at startup: **The GrayMoon Worker needs an update.** **Not now** leaves the current Worker. **Update now** installs the matching Worker. **Always update the Worker automatically** does that on later version changes without asking.
+
+**Show pairing code** shows the code a new Worker must enter. **Reinstall the Worker to finish securing GrayMoon.** means the installed Worker is not paired with this App yet.
+
+If a repository already has its own hook of the same name, GrayMoon renames that file aside and installs its hook. If the rename fails, the existing hook is left in place and that event shows up on the next Sync. `reference-transaction` (git 2.28 or later) adds or removes a branch in the lists when you create or delete it outside GrayMoon. The listener is `http://127.0.0.1:9191`.

@@ -127,11 +127,11 @@ On Repositories: MezzoRecovery on **update-env**, divergence **0 | 1**, yellow *
 
 ### Create PR - only repos ahead of default
 
-**Create PRs...** (Branch caret) and the yellow **create** badge only target repositories that are ahead of their default branch with no open PR. Repos still on `main` with no outgoing work are skipped. In this run that is a single target: **MezzoRecovery**.
+**Create PR** (Branch caret) and the yellow **create** badge only target repositories that are ahead of their default branch with no open PR. Repos still on `main` with no outgoing work are skipped. In this run that is a single target: **MezzoRecovery**.
 
 ![Branch menu with Create PRs](screenshots/workspace2-protected-branch-menu-create-prs.png)
 
-Open **Create PRs...** (or click **create** on the row). Modal title: **New Pull Request - MezzoRecovery**. Title can match the commit (**Update env file**).
+Open **Create PR** (or click **create** on the row). Modal title: **New Pull Request - MezzoRecovery**. Title can match the commit (**Update env file**).
 
 ![New Pull Request modal for MezzoRecovery only](screenshots/workspace2-protected-pr-modal.png)
 
@@ -218,3 +218,7 @@ Same cleanup can also use workspace **Branch** → **Return to Default** or Leve
 | Create PRs | Only repositories with commits ahead of default (and no open PR) |
 | Delete branch on merge | GitHub setting removes `origin/<feature>`; GrayMoon learns via per-repo **Fetch** |
 | **Local Only** + **Sync to main** | After Fetch, yellow **Sync to main** is the calm merged-PR cleanup for that one repo |
+
+## Merge PRs
+
+After the pull requests exist, **Merge PRs...** merges them. The method starts as **Squash**. A protected branch still rejects a direct push. That rejection is unchanged.

@@ -45,4 +45,10 @@ Field prefixes:
 | --- | --- |
 | Package Id | Package id, or `-` |
 | Framework | TFM badge, or `-` |
+| Used by | How many repositories consume this package. Hover lists them. A count that is a link opens the package's GitHub Actions access settings. |
+| Needs | Packages this repository restores from other repositories, including sibling packages published by the same repository. Hover lists them. The count opens each package's settings. |
 | Registry | Matched connector name, or `-` |
+
+**Sync registries** refreshes package metadata against the NuGet connectors.
+
+A repository that keeps versions in `Directory.Packages.props` is updated there. GrayMoon reads the version from that file, rewrites the matching entries, and commits the file with the project. Projects that carry their own versions are unchanged.

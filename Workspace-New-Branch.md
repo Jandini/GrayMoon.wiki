@@ -7,7 +7,7 @@ On **MezzoRecovery** (a real multi-repo project, 11 repos) the header **Branch**
 - **Prepare Workspace** - [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - this dialog, **New Branch** tab (same as clicking the primary **Branch** button).
 - **Switch Branch** - this dialog, **Switch Branch** tab. Full write-up: [Switch Branch](Workspace-Switch-Branch).
-- **Create PRs...** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
+- **Create PR** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
 
 ## The dialog
 

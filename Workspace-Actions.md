@@ -213,3 +213,7 @@ Turn **success** and **none** off to leave only **failed**. Subtitle **1 workflo
 Click **1 Error** to keep only error groups/lines. Here the script requests `graymoon_source=latest-tag` and GitHub has no releases/tags on GrayMoon yet - Re-run will keep failing until that is true. The modal is how you see that without leaving GrayMoon.
 
 ![Release logs error filter](screenshots/workspace1-actions-release-logs-error.png)
+
+## Last Run
+
+**Last Run** shows how long the run has taken. The tooltip starts with **Elapsed**. If GitHub answers a refresh with an empty list for a repository that has active workflows, GrayMoon reads it again before hiding the row.

@@ -112,7 +112,7 @@ Short bubble at the edge of the viewport.
 
 ## Loading overlay
 
-Full-screen (or page-scoped to the article) overlay during long operations: fetch repositories, sync, update, push, restore, initial workspace load, registry sync, file version update.
+The overlay is clipped to the page. It sits under the top bar and covers an open dialog. It is used during long operations: fetch repositories, sync, update, push, restore, initial workspace load, registry sync, file version update.
 
 What the user sees:
 
@@ -179,3 +179,7 @@ Primary actions (depend on state):
 - **Update** (red) when unmatched deps exist together with incoming commits.
 
 A job started from the card is keyed to `/workspaces/{id}` (the Repositories path), so navigating to Repositories during the run shows the [loading overlay](#loading-overlay) there.
+
+## Search focus
+
+A workspace search box is focused when its page opens.

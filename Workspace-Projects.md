@@ -42,3 +42,7 @@ Virtual-scrolled. Resizable.
 | File | File name of the `.csproj` (full path in the cell tooltip) |
 
 Rows are not clickable. Sort on the server prefers Service, then Library, Package, Test, then others.
+
+## Same name
+
+Projects are kept apart by their `.csproj` path, so two projects with the same name both stay. If two projects publish the same package id, GrayMoon links neither and the Worker logs both paths.

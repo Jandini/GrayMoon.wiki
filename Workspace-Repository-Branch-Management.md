@@ -253,3 +253,7 @@ Remote delete is useful after a merged PR when `origin/feature-x` still exists. 
 | Feature branch + deps + push | [Prepare Workspace](Workspace-Prepare-Workspace) |
 | Abandon feature branch / rewind to default | [Return to Default](Workspace-Return-to-Default) |
 | **Single-repo tabs, checkout, delete, tags, frozen** | **This page** |
+
+## Feature branches
+
+Deleting a Feature branch opens **Remove Feature**. Deleting a worktree that GrayMoon did not create asks a second time when that tree still has uncommitted changes.

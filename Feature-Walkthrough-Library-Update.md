@@ -70,7 +70,7 @@ During the push phase the [loading overlay](Shared-Chrome#loading-overlay) shows
 Typical lines:
 
 - **Waiting for N packages...** / **Found X of N packages** with **MM:SS** countdown
-- Timeout = **3 minutes per required package** at that level (`PushWaitDependencyTimeoutMinutesPerDependency`, default 3)
+- Timeout = **5 minutes per required package** at that level (`PushWaitDependencyTimeoutMinutesPerDependency`, default 5.0)
 - GHA log lines are informational - GrayMoon unblocks the next level when the **nupkg appears on the mapped NuGet connector**, not when a workflow turns green
 
 If the countdown reaches zero before all packages are found, GrayMoon **stops the job** with a timeout. Repos already pushed stay on origin; later levels may never push.
@@ -120,7 +120,7 @@ The push job may have ended without error toast while Level 3 was never pushed -
 
 Synchronized push pushes Level 1 packages first, then **polls the NuGet connector** until each required nupkg at that level is on the feed, then pushes Level 2, waits again, then Level 3.
 
-GrayMoon does **not** publish packages itself. Something else (usually **GitHub Actions** `dotnet pack` + push to GitHub Packages) must put the nupkg on the feed. If that never happens within **3 minutes x number of packages** at the level, you see:
+GrayMoon does **not** publish packages itself. Something else (usually **GitHub Actions** `dotnet pack` + push to GitHub Packages) must put the nupkg on the feed. If that never happens within **5 minutes x number of packages** at the level, you see:
 
 - Overlay: **Found 2 of 4 packages** (or similar) until countdown hits **00:00**
 - Job stops; remaining repos are not pushed
@@ -206,7 +206,7 @@ Uncheck **Synchronized Push** in the push confirmation dialog when you intention
 
 ## Manual push checklist
 
-Before **Create PRs...**:
+Before **Create PR**:
 
 - [ ] `git ls-remote origin library-update` succeeds for **every** repo you want in the PR batch
 - [ ] **Actions** Build workflows **success** for packages downstream repos consume
@@ -318,7 +318,7 @@ Five Level 2 / 3 repos show yellow **`create`** badges. Frozen tag repos and rep
 
 ## One call for all eligible repos
 
-1. **Repositories** -> **Branch** caret -> **Create PRs...**
+1. **Repositories** -> **Branch** caret -> **Create PR**
 2. GrayMoon opens **New Pull Request - 5 repositories** with every eligible repo in one list
 3. Enter shared **title** and **body** (markdown)
 4. **Create** -> confirm **Create 5 pull requests?** once
@@ -588,7 +588,7 @@ Wait for GHA on the Level 3 PRs to turn green, then merge in GitHub.
 
 ## Merge Level 3 PRs in GitHub (your action)
 
-GrayMoon does not merge for you. When checks are green:
+You can merge from **Merge PRs...** on the level menu (see [Repositories](Workspace-Repositories#merge-prs)). This walkthrough merged on GitHub. When checks are green:
 
 1. Open each Level 3 PR via the row badge (**#43**, **#67**, **#38**) or hover **3 repositories** on the Level 3 header -> **Open in GitHub...** -> **Pull Requests** ([level header menu](Workspace-Repositories#open-in-github-level-header)).
 2. Merge each PR on GitHub (all three carry dependency work plus the deps alignment commit from **Level 3 Only**).

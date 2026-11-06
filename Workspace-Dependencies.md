@@ -53,3 +53,7 @@ No search hits: "No repositories match your search."
 - Edges are dependencies (consumer -> package / custom / file token).
 - Search keeps each matching node **and its dependency tree**.
 - Level or single-repo scope zooms the graph to that subset (same as following the diagram icon on a Repositories level header).
+
+## Workspace repository
+
+When the workspace folder is itself a repository, that repository is the top of the graph. Hovering a node shows the repository type at the bottom-left.

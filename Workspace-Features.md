@@ -33,3 +33,17 @@ Title: **New Feature** with the subtitle **worktree**.
 The same context control lists **Workspace** and **Features**. Pick a Feature to view that worktree (repositories, changes, and files for that checkout). **Switch Workspace** in that menu returns to the Workspaces list.
 
 Removing a workspace that still has Features requires the acknowledgement on [Remove Workspace](App-Workspaces#row-actions). The Feature folders on disk are left in place.
+
+## CodeGraph on New Feature
+
+**New Feature** is based on **Current Workspace**. Every repository gets a worktree. GrayMoon does not adopt an existing branch. Uncommitted changes in the Workspace checkout are not copied.
+
+**Create CodeGraph index** starts ticked when the CodeGraph CLI is installed and `graymoon.json` does not set `"codegraph": false`. The checkbox says it indexes this Feature's code and that the build starts from scratch in this Feature. The overlay is **Starting CodeGraph index...** and offers **Background**. Other overlays still offer Abort. The Host tab shows the CodeGraph version. **Remove Feature** stops CodeGraph before it deletes the worktrees.
+
+The selector can show **Setting up...**, **Removing...**, or **Needs attention**. A Feature that needs attention shows **This Feature needs attention. Use Repair to continue.** Feature Status offers **Retry**, **Roll back**, **Remove**, and **Continue removal**.
+
+**Remove Feature** asks whether to delete local branches, delete remote branches, and discard uncommitted changes. After you confirm, the dialog closes, the Workspace opens at once, and removal continues in the background. If files are still in use, the folder is left with `GRAYMOON-PENDING-DELETE.md` and is deleted later.
+
+**Open in** starts Cursor, VS Code, Visual Studio, Claude CLI, Codex CLI, Terminal, or Explorer on the Feature checkout. A toast such as **Starting Cursor...** stays up until that tool's button is enabled again. The menu is hidden in a browser tab.
+
+The header button is **Feature**, **Create PR** when a pull request can be opened, or **Remove** when every pull request is merged or closed. The Feature menu can create pull requests, merge them, or remove the Feature. **Merge PRs...** inside a Feature does not offer return to the default branch.

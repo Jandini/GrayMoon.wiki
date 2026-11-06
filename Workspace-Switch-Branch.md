@@ -11,7 +11,7 @@ On **MezzoRecovery** (a real multi-repo project, 11 repos) the **Branch** caret 
 - **Prepare Workspace** - [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - [New Branch](Workspace-New-Branch).
 - **Switch Branch** - this tab.
-- **Create PRs...** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
+- **Create PR** / **Return to Default** - not this dialog. Return to Default is [Return to Default](Workspace-Return-to-Default).
 
 The primary **Branch** button opens the same dialog on **New Branch**. Click **Switch Branch** in the caret, or switch tabs after it is open.
 
@@ -99,3 +99,7 @@ On a tag, the row click opens that per-repo dialog on **Tags**. The `upgrade` PR
 - It does not bump package / file versions or commit.
 - It does not push, and it does not open PRs.
 - It does not reset or delete the branch you left. That branch stays in the common list so you can jump back.
+
+## Occupancy
+
+A branch row is badged **Current**, **Feature**, **Workspace**, or **Worktree**. Checkout is offered only when the branch is unoccupied or it is the current checkout.

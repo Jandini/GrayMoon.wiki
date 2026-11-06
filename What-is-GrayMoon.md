@@ -2,6 +2,8 @@ GrayMoon is a .NET multi-repository orchestration tool for teams that build with
 
 If a shared library changes and dozens of repositories need updates, GrayMoon can drive that rollout from one place instead of editing each repo by hand.
 
+A **Basic** workspace is git only: branches, Changes, and pull requests, without package levels. A **.NET Dependency** workspace is the package rollout described below. A **Feature** is a worktree set of the current Workspace branch. **Desktop** runs this App in its own window. A Docker App is a separate install and does not attach to Desktop.
+
 ## Who it is for
 
 - .NET teams with multiple services and shared libraries or packages

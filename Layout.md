@@ -20,7 +20,7 @@ The top bar sits above the main page (not inside the sidebar):
 
 - **Workspace title** (workspace pages only) - large clickable name. Goes to `/workspaces`.
 - **GitHub** icon - `https://github.com/Jandini/GrayMoon` (new tab).
-- **App version** - for example `0.1.0-main.262`.
+- **App version** - for example `0.1.1-main.117`.
 - **Worker badge** - `online` / `running` / `offline` / ... ([Shared chrome](Shared-Chrome#worker-status-badge)).
 
 Hiding this entire top bar is a **GrayMoon Desktop** feature (tray toggle). It is not in the web UX. When Desktop hides it, the page uses `page--topbar-hidden` so the sidebar brand row is also CSS-hidden and the grid uses the leftover height.
@@ -47,3 +47,7 @@ Same Home with the top bar hidden - more work screen:
 Repositories in the Desktop window (collapsed sidebar) looks the same as the browser App:
 
 ![Desktop Repositories](screenshots/desktop-repositories.png)
+
+## Desktop system menu
+
+In Desktop the title-bar system menu has **Check for updates...**, **Show title** / **Hide title**, **About**, and **Exit**.

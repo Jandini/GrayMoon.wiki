@@ -3,6 +3,7 @@
 **Overview**
 * [What is GrayMoon?](What-is-GrayMoon)
 * [Install the App](Install-the-App)
+* [Desktop](Desktop)
 * [Getting Started](Getting-Started)
 
 **Using the App**
@@ -20,6 +21,7 @@
 * [Overview](Workspace-Overview)
 * [Repositories](Workspace-Repositories)
 * [Changes](Workspace-Changes)
+* [AI commit and pull request text](AI-Commit-and-Pull-Request-Text)
 * [Projects](Workspace-Projects)
 * [Packages](Workspace-Packages)
 * [Files](Workspace-Files)

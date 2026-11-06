@@ -39,3 +39,9 @@ Examples in these pages use **GrayMoon** (a small two-repo workspace) and **Mezz
 | --- | --- |
 | [Library-update](Feature-Walkthrough-Library-Update) | Dependency-only rollout with some repos frozen on tags |
 | [Tape-density](Feature-Walkthrough-Tape-Density) | Full feature lifecycle: prepare, implement, push, PRs, merge |
+
+## What a Basic workspace hides
+
+Projects, Packages, Dependencies, the Version column, level groups, dependency badges, Update, Push Updated, and Restore are hidden on a **Basic** workspace. Actions is hidden when **GitHub Actions** is off. Opening one of those pages directly says **Projects are only available for .NET Dependency workspaces.** or **CI is not enabled for this workspace.** and offers **Back to Repositories**.
+
+**Merge PRs...** is on the header **Branch** menu, because a Basic workspace has no level menus. **Update Files** appears only while a version file is out of date.

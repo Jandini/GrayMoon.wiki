@@ -176,7 +176,7 @@ During this phase the overlay terminal shows git and dotnet activity across repo
 
 ### Phase C - Synchronized push
 
-When **Push changes** is on, GrayMoon pushes level-by-level. After each level it polls the NuGet connector until required packages appear on the feed (timeout **3 minutes per package** at that level). While waiting, the overlay shows **Waiting for N packages...** with a countdown.
+When **Push changes** is on, GrayMoon pushes level-by-level. After each level it polls the NuGet connector until required packages appear on the feed (timeout **5 minutes per package** at that level). While waiting, the overlay shows **Waiting for N packages...** with a countdown.
 
 ![Waiting for NuGet packages before pushing the next level](screenshots/workspace2-tape-density-overlay-waiting-packages.png)
 
@@ -581,7 +581,7 @@ When you choose **Push Only** (or yellow **Push** with no pending updates), Gray
 
 - Lists **required packages** grouped by level
 - **Synchronized Push** (default): sync registries, push level-by-level, wait for packages on the feed between levels
-- **Proceed** starts the job; timeout is **3 minutes per package** per level
+- **Proceed** starts the job; timeout is **5 minutes per package** per level
 
 **Push Updated** skips this separate dialog when update+push is already implied, but the overlay behavior is the same during the push phase.
 
@@ -650,7 +650,7 @@ GrayMoon keeps workspace context in the sidebar on every page:
 From here you can:
 
 - Click **Actions** in the sidebar to watch remaining workflows finish
-- Return to **Repositories** to confirm **`↑0 ↓0`** and open **Create PRs...** (next walkthrough step)
+- Return to **Repositories** to confirm **`↑0 ↓0`** and open **Create PR** (next walkthrough step)
 - Open **Changes** - still **No changes** while CI runs; unpushed work is already on origin
 
 No full page reload is required; enhanced navigation keeps the circuit (and any background job for this workspace) alive.
@@ -929,9 +929,9 @@ In this frame:
 - **Level 3** - open PRs unchanged; check badges still red (those PRs were not part of this push).
 - **Level 1** - still `main`, no PR.
 
-## Merge in GitHub (GrayMoon does not merge for you)
+## Merge in GitHub
 
-In this version of GrayMoon, **merging is done by you in GitHub**. GrayMoon tracks PR state, check status, and mergeability on the Repositories grid, but it does not expose a **Merge** button. When checks are green, open each PR on GitHub and merge (or close) there yourself.
+**Merge PRs...** on the level menu merges the selected pull requests (the method starts as **Squash**) and can return repositories to the default branch (see [Repositories](Workspace-Repositories#merge-prs)). This walkthrough merged on GitHub. GrayMoon still tracks PR state, check status, and mergeability on the grid. When checks are green, you can merge here or open each PR on GitHub.
 
 ### Quick navigation to PRs
 
@@ -1065,7 +1065,7 @@ Wait for GHA on the Level 3 PRs to turn green (same pattern as [Level 2 PR check
 
 ## Merge Level 3 PRs in GitHub (your action)
 
-GrayMoon does not merge for you. When checks are green:
+You can merge from **Merge PRs...** on the level menu. This walkthrough merged on GitHub. When checks are green:
 
 1. Open each Level 3 PR via the row badge (`#42`, `#66`, `#37`) or hover **3 repositories** on the Level 3 header -> **Open in GitHub...** -> **Pull Requests**.
 2. Merge each PR on GitHub (all three carry feature work plus the deps alignment commit from **Push Updated**).

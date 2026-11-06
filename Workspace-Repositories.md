@@ -39,7 +39,7 @@ Primary **Branch** opens the Branch modal on the **New Branch** tab. The caret o
 - **Prepare Workspace** - wizard: new branch, optional dependency update, synchronized push. [Prepare Workspace](Workspace-Prepare-Workspace).
 - **New Branch** - same dialog as the primary button ([New Branch](Workspace-New-Branch)).
 - **Switch Branch** - same dialog, **Switch Branch** tab. [Switch Branch](Workspace-Switch-Branch).
-- **Create PRs...** - open the new-PR modal for every eligible repo.
+- **Create PR** - open the new-PR modal for every eligible repo.
 - **Return to Default** - abandon the current feature branch across the workspace: checkout default, delete that branch, pull latest. [Return to Default](Workspace-Return-to-Default).
 
 ### Update vs Push Updated
@@ -119,7 +119,7 @@ Yellow **Push** (or **Push Only** while **Push Updated** is still showing) pushe
 
 Leave it checked. This is why the workspace has **NuGet connectors**: GrayMoon maps each required package to a connector and polls that feed. It does **not** drive CI, wait on GitHub Actions conclusions, or publish packages itself. After a level is pushed, CI (or whatever normally packs) has to put the nupkg on the feed. GM only waits until the version is **there**, then starts the next level so consumers restore the branch-specific package instead of a stale `main` one.
 
-Timeout is **3 minutes per package** at that level (`PushWaitDependencyTimeoutMinutesPerDependency`, default 3; total wait = package count x 3 minutes). Here the overlay showed **Waiting for 3 packages...** with a countdown from `08:59` (3 packages x 3 minutes). If CI does not publish those nupkgs within that window, **GrayMoon WILL STOP**. It will not keep waiting, skip the level, or retry forever.
+Timeout is **5 minutes per package** at that level (`PushWaitDependencyTimeoutMinutesPerDependency`, default 5.0; total wait = package count x 5 minutes). The frame below shows **Waiting for 3 packages...** with a countdown from `08:59`, which is the earlier 3-minute default. A level can push while the next level is still updating. If that push lane cannot run, GrayMoon asks **Continue with normal push?** and then runs Update Only, then Push Only. Pending syncs run before Update and Push. A failed push is a toast and a level error. If CI does not publish those nupkgs within that window, **GrayMoon WILL STOP**. It will not keep waiting, skip the level, or retry forever.
 
 **Proceed** starts the job. Overlay: spinner, wait/push progress, **Abort**, live git + registry log. Right after Level 1 was pushed, GM waited on those packages before Level 2:
 
@@ -363,3 +363,13 @@ Disabled while a job runs or the row is on a tag.
 - Operation error
 
 All long runs use the shared [loading overlay](Shared-Chrome#loading-overlay). Notification cards on other pages offer the same Update / Push / Pull shortcuts ([Shared chrome](Shared-Chrome#workspace-action-notification-cards)).
+
+## Merge PRs
+
+**Merge PRs...** is on the level menu when repositories are grouped by level. On a Basic workspace it is on the header **Branch** menu, because there are no level menus. It is hidden in a Feature.
+
+The dialog merges the selected pull requests. The method starts as **Squash**, and you can choose **Merge commit**, **Rebase and merge**, or **Repo default**. **Return to default branch** is a checkbox. **Merged** (the default) returns only repositories whose pull request just merged. **All repositories** also returns every other repository in that same merge scope that had no open pull request. A single pull-request dialog has the same checkbox. A repository checked out to a tag is never returned.
+
+## GitHub SSO
+
+A clone that GitHub blocks for SSO shows the heading **GitHub SSO authorization required** and the link **Authorize SSO**. GrayMoon does not open the browser and does not poll. Open **Authorize SSO** yourself. The sentence lasts for the page session. The row stays **not cloned** or **error** until the clone succeeds.

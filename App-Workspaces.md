@@ -80,3 +80,15 @@ Opened from the row **Repositories** button, or from the nested workspace Reposi
 ## Opening a workspace
 
 Clicking the workspace **name** (not the Repositories action button) goes to `/workspaces/{id}` and swaps the sidebar to Home / Repositories / Changes / Projects / Packages / Files / Deps / Actions. The top bar then shows the workspace name. See [workspace/repositories.md](Workspace-Repositories).
+
+## Workspace type
+
+**Add Workspace** asks for a type. **.NET Dependency** discovers projects, calculates levels, and shows version, Update, and Push Updated. **Basic** is git only. **Calculate versions with GitVersion** applies to a .NET Dependency workspace. **GitHub Actions** turns the Actions page on or off.
+
+The workspace name stays on this computer. A different name alone does not rewrite `graymoon.json`.
+
+When the workspace has Features, **Remove** says that removing the workspace loses track of its Features, and stays disabled until that acknowledgement is ticked.
+
+## Workspace repository
+
+The workspace folder can itself be a Git repository. On Repositories its row is in the **Workspace** group. `graymoon.json` in that folder is the definition: repositories, profile, and version files. When the file and the database differ, the page offers **Write Workspace definition to disk** or **Dismiss**. Adopting an existing folder keeps `graymoon.json` and imports its `versionFiles`.

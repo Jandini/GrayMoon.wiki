@@ -15,11 +15,7 @@ The App never touches the host disk (it runs in Docker as a web app, or alongsid
 
 Home is the first place you see that. The Worker tile button is red **Install Worker**, and the top-bar badge is red **offline**.
 
-![Home with Install Worker](screenshots/home-install-agent.png)
-
 Click **Install Worker** (or **Worker** in the sidebar). While the Worker is offline the **Install** tab is selected (styled red). **Host** stays hidden until the service connects.
-
-![Worker Install](screenshots/agent-install.png)
 
 Copy: **Run this PowerShell command as Administrator to install the GrayMoon Worker as a Windows service.** The read-only box is:
 
@@ -34,8 +30,6 @@ irm http://127.0.0.1:8384/api/worker/install | iex
 Open an **Administrator** PowerShell window (the script exits immediately if it is not elevated). Paste the command and run it.
 
 The script downloads the worker zip from the App, extracts it under `C:\Program Files\GrayMoon`, and runs `graymoon-worker.exe install`. A **fresh** install always prompts for the current Windows user's password so the `GrayMoonWorker` service can run as that account (workspace ACLs and git credentials). Type it at `Password for DOMAIN\user:` - the input is masked. You must enter the password; the service will not install without it. The installer then grants **Log on as a service** and starts the service.
-
-![PowerShell Worker install](screenshots/agent-install.gif)
 
 ```
 PS C:\Windows\System32> irm http://127.0.0.1:8384/api/worker/install | iex
@@ -60,19 +54,13 @@ When it finishes, the top-bar badge turns green **online**. The **Host** tab app
 
 The install script is also the update. After an App upgrade (or if you replace the host binary with a different build), the worker semver may not match the App. The top-bar badge turns red **update**, Home's Worker tile becomes red **Upgrade Worker**, and the Worker page tab is labeled **Update**.
 
-![Home with Upgrade Worker](screenshots/home-upgrade-agent.png)
-
 Open **Worker**. The **Update** tab is selected (red). A note names the running worker version. The command box is the same install command:
-
-![Worker Update](screenshots/agent-update.png)
 
 ```powershell
 irm http://127.0.0.1:8384/api/worker/install | iex
 ```
 
-**Host** stays available because the old worker is still connected. The **Worker** row shows the mismatched semver (here `0.1.0-fix-sync-to-default.263`) next to the App version in the top bar (`0.1.0-main.262`):
-
-![Worker Host during version mismatch](screenshots/agent-update-host.png)
+**Host** stays available because the old worker is still connected. The **Worker** row shows the mismatched semver next to the App version in the top bar.
 
 Run the command in Administrator PowerShell. Because `GrayMoonWorker` already exists, there is **no password prompt**. The script stops the service, downloads the zip from the App, replaces `C:\Program Files\GrayMoon`, updates the existing service, and starts it. When the new worker reconnects and versions match, the badge is green **online** again.
 
@@ -339,3 +327,7 @@ curl -s --connect-timeout 1 --max-time 2 -X POST "http://127.0.0.1:9191/hook/com
 ```
 
 The job is done when every row is **in sync** and `C:\Workspace\Demo` contains the sibling clones. Daily refresh after that can use **Fetch**. Restore and dependency Update need those clones (and the NuGet connector) first.
+
+## Pairing
+
+A fresh Worker install asks for a one-time pairing code. **Show pairing code** on the Worker page shows it. GrayMoon Desktop enters that code for you.

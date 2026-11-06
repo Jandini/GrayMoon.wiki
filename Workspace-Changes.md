@@ -165,3 +165,17 @@ When every repo is clean, the page shows **No changes**. Outgoing (unpushed) com
 ![Notification on Changes: commits ready to push](screenshots/workspace-notification-agent-tracking.png)
 
 The same card appears on [Worker](App-Worker#live-git-tracking) and other pages. If the commit is pushed outside GrayMoon, the Worker updates the counts and the card goes away.
+
+## While the page stays open
+
+An open Changes page keeps its workspace active, so edits, staging, and commits are noticed without leaving the page. A full status scan runs about every 5 minutes.
+
+When a context has more than about 1,500 changed paths, Changes opens with the Staged and Changed sections expanded and each repository collapsed. Expanding a repository or folder loads the first page of that level.
+
+## Markdown preview
+
+A Markdown file can show **Source** or **Preview**. Preview has **Changes**, **After**, and **Before**. An added file offers only **After**. Find on the page includes Mermaid labels in Preview. A `{STAGE_NUMBER}`-style brace is kept as text.
+
+## On Commit
+
+The commit control is **Commit Staged** or **Commit All**, then the AI provider, then a chevron. **Generate commit message** starts ticked. **Push committed** starts unticked. See [AI commit and pull request text](AI-Commit-and-Pull-Request-Text).

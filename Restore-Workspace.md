@@ -38,3 +38,7 @@ Missing repositories or connectors are listed before you restore. A missing conn
 Restoring the same definition twice into a new name creates another workspace record. Do not do that unless you want a separate copy. GrayMoon and MezzoRecovery in these docs were not created this way.
 
 ![Workspaces, including Restore from repository](screenshots/workspaces.png)
+
+## Definition file
+
+**Restore** stays disabled until GrayMoon has finished reading the definition. The preflight stops on a missing file, invalid JSON, a newer schema, or an unknown profile. The App and the Worker versions must match. The result panel appears only when something needs action. Success with nothing to fix opens the workspace.
