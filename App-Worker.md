@@ -136,4 +136,8 @@ Desktop can also ask at startup: **The GrayMoon Worker needs an update.** **Not 
 
 **Show pairing code** shows the code a new Worker must enter. **Reinstall the Worker to finish securing GrayMoon.** means the installed Worker is not paired with this App yet.
 
+## Why the Worker is paired
+
+The Worker holds your GitHub and NuGet tokens and is the only thing that touches git on your machine, so GrayMoon protects the connection to it with a secret: the App generates one on first start, and the Worker must present it on every hub connection and on the few requests that read a connector token or a Workspace's capabilities. GrayMoon Desktop hands the secret to the Worker automatically during an elevated install; a manual or Docker install pairs it with the one-time code above instead. This, together with GrayMoon checking where its API and real-time connections come from, is what stops another program or a web page open in the same browser from using GrayMoon's local API to read your tokens or push code on your behalf. A Worker installed before this feature keeps working (with the "Reinstall..." notice) until it reconnects with the secret.
+
 If a repository already has its own hook of the same name, GrayMoon renames that file aside and installs its hook. If the rename fails, the existing hook is left in place and that event shows up on the next Sync. `reference-transaction` (git 2.28 or later) adds or removes a branch in the lists when you create or delete it outside GrayMoon. The listener is `http://127.0.0.1:9191`.

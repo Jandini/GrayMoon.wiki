@@ -106,3 +106,5 @@ Title **Add Connector** or **Edit Connector**. Large dialog.
 ## Delete modal
 
 "Are you sure you want to delete **{name}**?" Cancel / **Delete** (red). Enter confirms delete. Escape cancels.
+
+A connector cannot be deleted while a [Feature](Workspace-Features) worktree still uses one of its repositories: "Remove the Features that use this connector's repositories first." Refreshing a connector's repository list never drops a repository a Feature is using, even if it no longer matches the connector.
