@@ -19,6 +19,20 @@ docker run -d --restart unless-stopped --name graymoon -p 8384:8384 -v graymoon:
 
 Open http://localhost:8384 in your browser.
 
+### Opening GrayMoon from another machine
+
+By default the container accepts browser pages only from the machine it runs on (`http://localhost:8384`). To use it from other machines, pass every host name or address people type in the browser in `GRAYMOON_AllowedHosts`, separated by `;`, and keep `localhost`:
+
+```bash
+docker run -d --restart unless-stopped --name graymoon -p 8384:8384 -v graymoon:/app/db -e "GRAYMOON_AllowedHosts=localhost;nas.local;192.168.1.10" jandini/graymoon:latest
+```
+
+Without the variable, a page opened under another name loads but stays disconnected, and the container log shows a warning that names the variable. Once it is set, a name that is not in the list gets a 400 response. Behind a reverse proxy, list the public host name.
+
+### Pairing the Worker
+
+GrayMoon refuses a Worker that is not paired. On the **Worker** page click **Show pairing code**, run the install command, and paste the code when asked (it is valid for 10 minutes and works once). A Worker installed with an older version without a code shows as offline: reinstall it the same way. See [Why the Worker is paired](App-Worker#why-the-worker-is-paired).
+
 ### Token encryption key (recommended outside local play)
 
 Connector tokens are encrypted at rest. To set your own key, pass `TokenKey` as any password-like value (it is hashed into a key automatically). Advanced users can pass a Base64-encoded key instead:
