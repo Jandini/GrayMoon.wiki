@@ -32,7 +32,7 @@ The subtitle states the default path: *Creates a new branch across all workspace
 
 This dialog does **not** open the separate **Push** / synchronized-push confirmation. When **Push changes** is checked, synchronized push is implied.
 
-If the name already exists in one or more repos, a warning: **Proceed** (check out the existing branch there, then continue update/push) or **Cancel**.
+If the name already exists in one or more repos, a warning: **Proceed** (check out the existing branch there, then continue update/push) or **Cancel**. After the run an amber warning names the repositories where the branch already existed: it was checked out as it is and was not created from the base branch, and the update and push ran on it.
 
 Filled for this run (`new-feature-demo`, based on default `main`, both checkboxes on):
 

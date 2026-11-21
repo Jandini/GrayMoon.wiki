@@ -196,7 +196,9 @@ A clean install shows **0 workspaces** / **No workspaces found. Add your first w
 ![Add Workspace](screenshots/setup-add-workspace-modal.png)
 
 - **Workspace Name** - `Demo` (focused on open). The path updates live.
-- **Workspace Path** - read-only `{Root Path}\{Name}` - here `C:\Workspace\Demo`.
+- **Workspace Location** - read-only `{Root Path}\{Name}` - here `C:\Workspace\Demo`.
+
+Add Workspace creates a new workspace, so the folder must not exist yet or must be empty. If it exists and has content, the modal says "This folder already exists and is not empty. Use Import from disk to add it as a Workspace." and **Save** stays disabled. The arrow next to **Add Workspace** opens **Restore from repository** and **Import from disk**; see [Restore from repository](Restore-Workspace) and [Import from disk](Import-Workspace).
 
 ![Demo path](screenshots/setup-add-workspace-demo-filled.png)
 

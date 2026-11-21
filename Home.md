@@ -33,7 +33,7 @@ You also need **working connectors** (GitHub, and NuGet if you publish packages)
 1. Install the Worker (Administrator PowerShell; a Windows user password is required once).
 2. Add connectors, turn them **Active**, and confirm **OK**.
 3. Fetch repositories from GitHub into the catalog.
-4. Create a workspace and pick the repositories you need, or [restore one from a repository](Restore-Workspace) that already contains `graymoon.json`.
+4. Create a workspace and pick the repositories you need, or [restore one from a repository](Restore-Workspace) that already contains `graymoon.json`, or [import a folder](Import-Workspace) that is already on this computer.
 5. **Sync** to clone them all under your workspace root path.
 6. Create or switch a feature branch across every selected repository.
 7. Run dependency or version updates when packages drift.

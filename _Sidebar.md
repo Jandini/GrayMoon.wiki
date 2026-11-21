@@ -12,6 +12,7 @@
 * [Home page](App-Home)
 * [Workspaces](App-Workspaces)
 * [Restore from repository](Restore-Workspace)
+* [Import from disk](Import-Workspace)
 * [Repository Catalog](App-Repository-Catalog)
 * [Connectors](App-Connectors)
 * [Worker](App-Worker)

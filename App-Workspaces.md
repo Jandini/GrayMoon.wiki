@@ -8,8 +8,20 @@ List of all workspaces. Opening a workspace name switches the sidebar to the [wo
 - Title: **Workspaces**
 - Subtitle count: `N workspace(s)` or `N workspace(s) found` when a search is active; `0 workspaces` when empty.
 - [Filter search](Shared-Chrome#filter-search-shared) - placeholder "Search workspaces…". Disabled when there are no workspaces.
-- **Restore from repository** - opens [Restore Workspace](Restore-Workspace). Use this when a repository already contains `graymoon.json`.
-- **Add Workspace** (blue) - opens the Add Workspace modal. Creating a workspace requires a connected Worker and a configured workspace root path (Settings).
+- **Add Workspace** (blue) - opens the Add Workspace modal. It creates a new workspace in a folder that does not exist yet or is empty. Creating a workspace requires a connected Worker and a configured workspace root path (Settings).
+- The arrow next to **Add Workspace** opens a menu with the two other ways in:
+  - **Restore from repository** - opens [Restore Workspace](Restore-Workspace). Use this when a repository already contains `graymoon.json` and nothing is on this computer yet.
+  - **Import from disk** - opens [Import Workspace](Import-Workspace). Use this when the folder with the repositories is already on this computer.
+
+Escape or a click outside closes the menu.
+
+![Add Workspace menu](screenshots/workspaces-add-menu.png)
+
+| | Folder before | Definition comes from | Clones |
+| --- | --- | --- | --- |
+| Add Workspace | none, or empty | the dialog | the Workspace repository if you chose one; the others at the first Sync |
+| Import from disk | exists, with repositories | the folder's `graymoon.json`, or the dialog when it has none | only repositories that are missing on disk |
+| Restore from repository | none, or empty | the remote repository | everything |
 
 ## Search fields
 
@@ -35,6 +47,7 @@ Load failure: red alert with triangle icon.
 | Path | Absolute folder: `{root}\{WorkspaceName}` (or the workspace's own root) | Display only; truncated with ellipsis |
 | Repos | Count of linked repositories | Display only |
 | Projects | Sum of `.csproj` project counts across those repos | Display only |
+| Read only | Whether repositories of the workspace are read only, for example **None** or **Some** | Display only |
 | Actions | **Edit**, **Repositories**, **Remove** | See below |
 
 Columns are resizable.
@@ -49,19 +62,29 @@ Columns are resizable.
 ### Row actions
 
 - **Edit** - opens Edit Workspace modal (same fields as Add). Rename and root changes stay disabled while the workspace still has Features.
-- **Remove** - confirmation titled **Remove Workspace**: "Remove workspace **{name}**?" and "Only the GrayMoon workspace will be removed. Repositories on disk will stay untouched." If the workspace has Features, you must check the acknowledgement: removing the workspace loses track of those Features, and the folders on disk are left in place. Buttons: Cancel, **Remove** (red, spinner while removing). Escape cancels, Enter confirms.
+- **Remove** - confirmation titled **Remove Workspace**: "Remove workspace **{name}**?" and "Only the GrayMoon workspace is removed. Repositories and folders on disk stay. GrayMoon removes the Git hooks it installed in them." Buttons: Cancel, **Remove** (red, spinner while removing). Escape cancels, Enter confirms. See [Removing a workspace](#removing-a-workspace).
 - **Repositories** - opens the select-repositories modal for that workspace (not the nested Repositories page). Title: "Select repositories for {name}".
 
 ## Add / Edit Workspace modal
 
 - Title: **Add Workspace** or **Edit Workspace**.
+- Tabs: **Details**, **Type**, **Options**, **Repo**, **Lock**. The name and location are on **Details**.
 - **Workspace Name** (required, focused on open). Typing updates the path live.
-- **Workspace Path** (read-only) - computed from Settings root path + name.
-- Yellow warning if that directory already exists: "The workspace directory exists with N repository/repositories."
+- **Workspace Location** (read-only) - computed from Settings root path + name.
+- Add only: if that folder already exists and is not empty, the modal shows "This folder already exists and is not empty. Use Import from disk to add it as a Workspace." and **Save** stays disabled. A folder that could not be checked blocks Save as well. Use [Import from disk](Import-Workspace) for a folder that is already there.
 - Red error if Worker is offline ("Worker is not available. Please start the GrayMoon Worker to add workspaces.") or root path is missing ("Workspace root path is not configured. Go to Settings...").
 - Save is disabled while the Worker is disconnected (create only), while saving, or while the directory check is in flight.
 - Escape cancels, Enter saves.
-- After save, if matching clone URLs already exist in the catalog, **Import Repositories** modal: "Found N repositories in this workspace that match your existing repositories by URL." **No** / **Yes, import**.
+
+## Removing a workspace
+
+**Remove** takes the workspace out of GrayMoon and removes the Git hooks GrayMoon installed in its repositories. Repositories, folders, branches and files on disk stay. A hook of your own that GrayMoon had replaced is put back, and a message says for which repositories.
+
+- The Worker must be running, because it removes the hooks. When it is not, the dialog says "The GrayMoon Worker is not running. Start it to remove this workspace: it has to remove the Git hooks from the repositories." and **Remove** is disabled.
+- A workspace that still has Features cannot be removed. The dialog names them; remove the Features first.
+- If a hook cannot be removed in one of the repositories, nothing is removed. The dialog stays open and names the repository and the file.
+
+After the removal, a commit in one of those folders no longer reaches GrayMoon, and the folders can be moved or deleted. The same clean-up runs when you remove one repository from a workspace or switch the Workspace repository off.
 
 ## Select repositories modal
 
@@ -87,8 +110,8 @@ Clicking the workspace **name** (not the Repositories action button) goes to `/w
 
 The workspace name stays on this computer. A different name alone does not rewrite `graymoon.json`.
 
-When the workspace has Features, **Remove** says that removing the workspace loses track of its Features, and stays disabled until that acknowledgement is ticked.
+When the workspace has Features, **Remove** is disabled and the dialog asks you to remove the Features first.
 
 ## Workspace repository
 
-The workspace folder can itself be a Git repository. On Repositories its row is in the **Workspace** group. `graymoon.json` in that folder is the definition: repositories, profile, and version files. When the file and the database differ, the page offers **Write Workspace definition to disk** or **Dismiss**. Adopting an existing folder keeps `graymoon.json` and imports its `versionFiles`.
+The workspace folder can itself be a Git repository. On Repositories its row is in the **Workspace** group. `graymoon.json` in that folder is the definition: repositories, profile, and version files. When the file and the database differ, the page offers **Write Workspace definition to disk** or **Dismiss**. [Import from disk](Import-Workspace) keeps the `graymoon.json` of an existing folder and imports its `versionFiles`.

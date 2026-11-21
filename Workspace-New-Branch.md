@@ -24,6 +24,8 @@ Title: `{WorkspaceName} Branch` (here **MezzoRecovery Branch**). Tabs: **New Bra
 
 If the name already exists in one or more repos, a warning asks to **Proceed** (check out the existing branch there) or **Cancel**.
 
+Where the branch already existed, nothing is created: the existing branch is checked out as it is, so it is not based on what you chose in **Based on** and may be older. After the job an amber warning names those repositories, for example "Branch 'new-branch-demo' already existed in 2 repositories (api, web). It was checked out as it is and was not created from the base branch." The same warning appears for **New Branch** on one repository and for [Prepare Workspace](Workspace-Prepare-Workspace). A branch that cannot be created for another reason (a base that does not exist, local changes in the way) is shown as an error on that repository, which stays on the branch it was on.
+
 Filled for this run (`new-branch-demo`, based on default `main`):
 
 ![New Branch filled](screenshots/workspace2-new-branch-modal-filled.png)

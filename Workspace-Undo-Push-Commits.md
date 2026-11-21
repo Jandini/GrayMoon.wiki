@@ -1,6 +1,6 @@
 Open this from **Repositories**.
 
-**Undo Push Commits** rolls back local commits that have **not been pushed to origin yet**. The branch pointer resets to `origin/<branch>`; remote history is unchanged. Use this when you committed on the wrong branch (for example **main**), do not want those commits on origin, or **cannot push** because the default branch is protected.
+**Undo Push Commits** rolls back local commits that have **not been pushed to origin yet**. A branch that is on the remote resets to `origin/<branch>`. A branch that was never pushed (a new Feature branch, for example) has no such ref: it goes back to the commit where it left its base branch, which is the Feature's parent branch or otherwise the default branch. Remote history is unchanged, and nothing is pushed. Use this when you committed on the wrong branch (for example **main**), do not want those commits on origin, or **cannot push** because the default branch is protected.
 
 Full protected-branch scenario (commit on main -> failed Push -> undo keep changes -> single-repo feature branch -> PR): [Protected branch and push failure](Workspace-Protected-Branch-and-Push-Failure).
 
@@ -44,7 +44,7 @@ Click the **Push Updated** caret. **Undo Push Commits** is the last item.
 | Menu item | What it does |
 | --- | --- |
 | Level N Only / Update Only / Update Files / Push Only | Normal update and push workflow |
-| **Undo Push Commits** | Reset every repo with outgoing commits back to **origin** (local only) |
+| **Undo Push Commits** | Take the outgoing commits off every repo that has them (local only; nothing is pushed) |
 
 Primary **Push Updated** still runs update-then-push. Use the caret when you need to undo instead.
 
@@ -54,7 +54,8 @@ The modal lists each affected repository and its outgoing commit count.
 
 ![Undo Push Commits modal](screenshots/workspace2-undo-push-modal.png)
 
-- **Reset target:** `origin` for the current branch (here `origin/main`).
+- The text says: all outgoing commits will be undone; a branch that is on the remote goes back to its `origin` branch, a branch that was never pushed goes back to where it left its base branch, and nothing is pushed.
+- **Reset target:** `origin` for the current branch (here `origin/main`). For a branch that was never pushed, the commit where it left its base branch. If no base branch can be found, the undo fails for that repository and changes nothing.
 - **Keep changes** (checked by default): mixed reset - commits removed, file edits stay in the working tree as unstaged changes. Use this to move the work onto a feature branch via [Changes](Workspace-Changes) without losing edits.
 - **Keep changes** unchecked: hard reset - commits and edits are discarded. A red warning is shown.
 - **Proceed** runs resets in parallel under the [loading overlay](Shared-Chrome#loading-overlay). Each repo sends a sync notification when done so commits badges update without a manual **Sync**.

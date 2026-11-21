@@ -1,8 +1,8 @@
-Open this from **Workspaces**: **Restore from repository**, next to **Add Workspace**.
+Open this from **Workspaces**: the arrow next to **Add Workspace**, then **Restore from repository**.
 
 Use it when a Git repository already holds a GrayMoon workspace definition (`graymoon.json`). GrayMoon reads that file, creates the local workspace record, and checks the folder under the Settings root path. It does not delete repositories that are already on disk.
 
-Do not use this to clone an ordinary product repo. For a new empty workspace, use **Add Workspace**.
+Do not use this to clone an ordinary product repo. For a new empty workspace, use **Add Workspace**. For a folder that is already on this computer, use [Import from disk](Import-Workspace).
 
 ## Dialog
 
@@ -37,7 +37,7 @@ Missing repositories or connectors are listed before you restore. A missing conn
 
 Restoring the same definition twice into a new name creates another workspace record. Do not do that unless you want a separate copy. GrayMoon and MezzoRecovery in these docs were not created this way.
 
-![Workspaces, including Restore from repository](screenshots/workspaces.png)
+![Workspaces, with Restore from repository in the Add Workspace menu](screenshots/workspaces-add-menu.png)
 
 ## Definition file
 

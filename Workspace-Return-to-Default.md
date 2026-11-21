@@ -104,6 +104,16 @@ A second job: overlay **Synchronizing to default branch...**, then **Synchronize
 
 After every repo finishes, workspace dependency / file-version stats are recomputed once. A toast reports **Synced N of M repositories to default branch.** (or the failure count). Per-repo errors land as a row **Error:** banner and an error toast.
 
+### When a branch cannot be deleted
+
+A delete in step 2 or step 5 can fail: GitHub refuses the remote delete (no permission, a protected branch), or Git will not delete the local branch. That does not stop the return. The repository still ends on the default branch and is pulled, and it is not marked with an error.
+
+GrayMoon then shows an amber warning that names the repository and the branch that is still there, with the reason from Git, for example "MezzoRecovery.Agent: returned to the default branch, but the remote branch 'new-branch-demo' was not deleted (remote: Permission denied)." With several repositories the warning gives the count and the first one. Delete the branch yourself in the [per-repo branch dialog](Workspace-Repository-Branch-Management) or on GitHub.
+
+The same warning appears after a level rewind, after a merge with **Return to default branch** ticked, and after **Merge PRs...**.
+
+Repositories that were left out because they are on a tag or read only are named in a short message when there is nothing else to report.
+
 Uncommitted local changes that `git checkout` would overwrite fail **that repo only**; the others still switch. Use [Changes](Workspace-Changes) (or stash / commit) and retry the failed rows.
 
 It does **not** rewrite commits on `main`. It does **not** delete **other** feature branches you are not currently on. After this rollback, `new-branch-demo` is gone locally and on origin, but `new-feature-demo` from the earlier [Prepare Workspace](Workspace-Prepare-Workspace) demo can still exist until you delete it separately.
