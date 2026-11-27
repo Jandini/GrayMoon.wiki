@@ -23,7 +23,7 @@ Copy: **Run this PowerShell command as Administrator to install the GrayMoon Wor
 irm http://127.0.0.1:8384/api/worker/install | iex
 ```
 
-**Copy** puts that on the clipboard. The Worker is a self-contained program, so the host needs no .NET runtime to run it.
+**Copy** puts that on the clipboard. The Windows service needs the **.NET 10 x64 runtime** on the host (**Download the .NET 10 runtime** on the same tab).
 
 ## PowerShell (Administrator)
 

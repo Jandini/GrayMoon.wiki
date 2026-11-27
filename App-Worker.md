@@ -23,7 +23,7 @@ The default tab depends on connection:
 - Read-only command box: `irm {appBase}/api/worker/install | iex`
 - **Copy** copies that command. Clipboard failures show an error toast (denied, needs HTTPS, or connection lost).
 - Note: the script downloads, installs, and starts the service.
-- The Worker is a self-contained program: the host needs no .NET runtime to run it. (GitVersion and package restore on the host still use the .NET SDK, see the Host tab.)
+- Note: Windows service requires .NET 10 x64 runtime, with a **Download the .NET 10 runtime** link.
 - Footer: "You can download and run the worker executable manually." **Download** starts a browser download of the worker binary.
 
 A **fresh** Windows install always prompts for the current user's password so `GrayMoonWorker` can run as that account. You must enter the password; the service will not install without it. The installer then grants **Log on as a service** and starts the service. First-day walkthrough: [getting-started/00-worker.md](Getting-Started#install-the-worker).
@@ -87,7 +87,7 @@ Visible only when the worker is connected (including version mismatch). Two-colu
 | Label | Value |
 | --- | --- |
 | Worker | Worker semver, or gray **not installed** badge |
-| Dotnet | Host .NET version |
+| Dotnet | Host .NET version, or **Download .NET 10 runtime** link if missing |
 | Git | Git version, or **not installed** badge + **Copy** of `winget install --id Git.Git -e --source winget` |
 | GitVersion | GitVersion.Tool version, or a copyable `dotnet tool install --global GitVersion.Tool --version 5.*` command |
 
